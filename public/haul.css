@@ -36,16 +36,17 @@
 #haul table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}
 #haul :is(th,td){text-align:right;padding:13px 10px;border-bottom:1px solid var(--h-soft)}
 #haul th{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none}
-#haul td:last-child{font-weight:600}
+#haul .h-ledger td:last-child{font-weight:600}
 #haul tr:last-child td{border-bottom:none}
 #haul :is(th,td):first-child{text-align:left;padding-left:0}
 #haul :is(th,td):last-child{padding-right:0}
 #haul .h-resources table{margin-top:11px}
-#haul .h-resources td:last-child{font-size:15px}
-#resources svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;fill:none;vertical-align:middle;margin:-3px 10px 0 0}
-#resources .metal{color:#d4b984}
-#resources .crystal{color:#9cc8e9}
-#resources .deuterium{color:var(--h-teal)}
+#haul #resources th{color:inherit;font-size:inherit}
+#haul #resources tr:last-child>*{border-bottom:none;font-weight:600;font-size:15px}
+#resource-head svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;fill:none;vertical-align:middle;margin:-3px 10px 0 0}
+#resource-head .metal{color:#d4b984}
+#resource-head .crystal{color:#9cc8e9}
+#resource-head .deuterium{color:var(--h-teal)}
 .h-chart{margin-top:16px;padding-bottom:36px}
 #bars{display:flex;margin-top:18px;height:120px;font-size:12px;color:var(--muted)}
 #bars p,#empty{text-align:center;margin:auto;color:var(--muted);font-size:15px}
@@ -89,8 +90,8 @@
   #haul :is(input,select){font-size:13px;padding:8px}
   #haul #plot button,#bars{font-size:10px}
   #haul .h-resources :is(th,td){padding-inline:3px;font-size:12px}
-  #haul .h-resources td:last-child{font-size:12px}
-  #resources svg{display:none}
+  #haul #resources tr:last-child>*{font-size:12px}
+  #resource-head svg{display:none}
   #total{font-size:clamp(26px,9vw,40px)}
   #haul .h-ledger table{font-size:13px}
 }

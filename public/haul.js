@@ -23,6 +23,8 @@
     crystal:'M12 2 7 9 9 19 12 22 16 18 17 8Z M12 2 12 22 M7 9 12 12 17 8 M7 9 3 6 4 16 9 19 M17 8 21 6 20 15 16 18',
     deuterium:'M14 6 19 16 M10 6 5 16 M7 18H17 M9.5 4.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0 M2 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0 M17 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0'
   };
+  $('resource-head').insertAdjacentHTML('beforeend', Object.entries(names).map(([k,name])=>
+    '<th scope="col"><svg aria-hidden="true" viewBox="0 0 24 24" class="'+k+'"><path d="'+icons[k]+'"/></svg>'+name+'</th>').join(''));
   let days=1, page=0, sortKey='at', direction=-1, rows=[], selected=[], complete=false;
   const size=25;
   const blank = () => ({metal:0,crystal:0,deuterium:0,total:0,count:0});
@@ -41,9 +43,9 @@
     $('split').lastElementChild.style.width=(all.total?100*harvest.total/all.total:0)+'%';
     $('sources').innerHTML=[['raid',raid],['harvest',harvest]].map(([type,v])=>
       '<div><span class="h-'+type+'">'+fmt(v.count)+' '+type+(v.count===1?'':'s')+'</span><strong>'+fmt(v.total)+'</strong></div>').join('');
-    $('resources').innerHTML=Object.entries(names).map(([k,name])=>
-      '<tr><td><svg aria-hidden="true" viewBox="0 0 24 24" class="'+k+'"><path d="'+icons[k]+'"/></svg>'+name+'</td>'+
-      [raid,harvest,all].map(v=>'<td>'+fmt(v[k])+'</td>').join('')+'</tr>').join('');
+    $('resources').innerHTML=[['Raided',raid],['Recycled',harvest],['Total',all]].map(([label,values])=>
+      '<tr><th scope="row">'+label+'</th>'+
+      Object.keys(names).map(k=>'<td>'+fmt(values[k])+'</td>').join('')+'</tr>').join('');
   }
 
   function chart(first,last) {
