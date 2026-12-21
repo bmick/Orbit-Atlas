@@ -37,7 +37,6 @@
     }
     const {raid,harvest,all}=sums;
     $('total').textContent=fmt(all.total);
-    $('equiv').textContent=fmt(all.metal/3+all.crystal/2+all.deuterium)+' deut equivalent · 3:2:1';
     $('split').firstElementChild.style.width=(all.total?100*raid.total/all.total:0)+'%';
     $('split').lastElementChild.style.width=(all.total?100*harvest.total/all.total:0)+'%';
     $('sources').innerHTML=[['raid',raid],['harvest',harvest]].map(([type,v])=>

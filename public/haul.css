@@ -25,7 +25,7 @@
 .h-total{background:linear-gradient(115deg,color-mix(in srgb,var(--h-amber) 5%,var(--panel)),var(--panel))}
 .h-kicker{color:var(--h-amber);text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:650}
 #total{display:block;font-size:clamp(28px,3.55vw,52px);letter-spacing:-.045em;font-weight:600;line-height:1.3;margin:4px 0 0;overflow-wrap:anywhere}
-#equiv,#sources span,.h-key,#count,#pager{color:var(--muted);font-size:13px;font-weight:400}
+#sources span,.h-key,#count,#pager{color:var(--muted);font-size:13px;font-weight:400}
 #split{display:flex;margin:22px 0 14px;height:7px;border-radius:10px;background:var(--line);overflow:hidden}
 #split div:first-child,.h-raid:before,#plot i:last-of-type{background:var(--h-amber)}
 #split div:last-child,.h-harvest:before,#plot i:first-child{background:var(--h-teal)}
