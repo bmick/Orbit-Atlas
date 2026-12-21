@@ -50,7 +50,7 @@
 
   function chart(first,last) {
     $('tooltip').hidden=true;
-    const hourly=Math.abs(days)===1;
+    const hourly=days===1;
     const step=hourly?1:Math.ceil((last-first+1)/40);
     const len=hourly?24:Math.ceil((last-first+1)/step);
     const buckets=Array.from({length:len},(_,i)=>{
@@ -117,9 +117,8 @@
 
   let first,last;
   function render(resetPage = true) {
-    const now=localParts(Date.now()).day;
-    last=days<0?now-1:now;
-    first=days===0?rows.reduce((a,b)=>Math.min(b.day,a),last):last-Math.abs(days)+1;
+    last=localParts(Date.now()).day;
+    first=days===0?rows.reduce((a,b)=>Math.min(b.day,a),last):last-days+1;
     selected=rows.filter(r=>r.day>=first&&r.day<=last);
     $('date').textContent=(days===0?'Season to date':(first!==last?humanDay(first)+' – ':'')+humanDay(last,{month:'short',day:'numeric',year:'numeric'}))+' · Pacific time';
     if (resetPage) page=0;
