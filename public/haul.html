@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haul · Orbit Atlas</title>
+  <link rel="stylesheet" href="/atlas.css">
+  <link rel="stylesheet" href="/haul.css">
+  <script defer src="/nav.js"></script>
+  <script defer src="/haul.js"></script>
+</head>
+<body>
+<header id="nav"></header>
+<main id="haul">
+  <div class="h-title">
+    <div>
+      <h1>My haul</h1>
+      <p id="date"></p>
+    </div>
+    <div id="period" role="group" aria-label="Reporting period">
+      <button data-days="1" aria-pressed="true">Today</button>
+      <button data-days="-1" aria-pressed="false">Yesterday</button>
+      <button data-days="7" aria-pressed="false">7 days</button>
+      <button data-days="0" aria-pressed="false">Season</button>
+    </div>
+  </div>
+  <p id="sync-state" role="status">Loading your reports…</p>
+  <section id="report" hidden>
+    <div class="h-summary">
+      <section class="h-card h-total">
+        <div class="h-kicker">Gross haul</div>
+        <strong id="total"></strong>
+        <span id="equiv"></span>
+        <div id="split"><div></div><div></div></div>
+        <div id="sources"></div>
+      </section>
+      <section class="h-card h-resources">
+        <h2>Resources collected</h2>
+        <div class="h-scroll">
+          <table>
+            <thead><tr><th>Resource</th><th>Raided</th><th>Recycled</th><th>Total</th></tr></thead>
+            <tbody id="resources"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <section class="h-card h-chart">
+      <div class="h-chart-title"><h2 id="granularity">Haul by hour</h2>
+        <div class="h-key"><span class="h-raid">Raided</span><span class="h-harvest">Recycled</span></div>
+      </div>
+      <div id="bars" aria-label="Resources collected"></div>
+      <div id="tooltip" role="tooltip" hidden></div>
+    </section>
+    <p class="h-note">Gross haul includes solo raid loot and confirmed collections, before fuel and losses. Debris counts only when harvested.</p>
+    <section class="h-card h-ledger">
+      <div class="h-toolbar">
+        <h2>Report ledger <span id="count"></span></h2>
+        <div class="h-filters">
+          <input type="search" id="search" placeholder="Player, planet or coordinates" aria-label="Search ledger by player, planet or coordinates">
+          <select id="filter" aria-label="Filter ledger">
+            <option value="">All reports</option>
+            <option value="raid">Raids</option>
+            <option value="harvest">Harvests</option>
+          </select>
+        </div>
+      </div>
+      <div class="h-scroll">
+        <table>
+          <thead><tr>
+            <th><button data-sort="at">Time</button></th>
+            <th>Source</th><th>Target</th>
+            <th><button data-sort="metal">Metal</button></th>
+            <th><button data-sort="crystal">Crystal</button></th>
+            <th><button data-sort="deuterium">Deuterium</button></th>
+            <th><button data-sort="total">Total</button></th>
+          </tr></thead>
+          <tbody id="ledger"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden></p>
+      <div id="pager" hidden>
+        <button id="prev">Previous</button><span id="page"></span><button id="next">Next</button>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

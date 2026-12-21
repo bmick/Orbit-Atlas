@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>Intelligence · Orbit Atlas</title>
+  <link rel="stylesheet" href="/atlas.css">
+  <link rel="stylesheet" href="/intel.css">
+  <script src="/nav.js" defer></script>
+  <script src="/intel.js" defer></script>
+</head>
+<body>
+<header id="nav"></header>
+<main id="intel">
+  <div class="ia-heading">
+    <div>
+      <div class="ia-kicker">Intelligence</div>
+      <h1 id="ia-title">Galaxy</h1>
+    </div>
+    <p id="ia-intro"></p>
+  </div>
+  <div id="ia-tools" hidden>
+    <div class="ia-filters">
+      <label class="ia-find">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input id="ia-query" type="search" aria-label="Find by player, world or coordinates" placeholder="Player, world or 1:53:8" autocomplete="off">
+      </label>
+      <select id="ia-age" aria-label="Observation age">
+        <option value="0">All observations</option>
+        <option value="1">Last hour</option>
+        <option value="24">Last 24 hours</option>
+        <option value="72">Last 3 days</option>
+        <option value="168">Last 7 days</option>
+      </select>
+      <label id="ia-origin-box" title="Show targets in this galaxy within a number of systems">
+        From <input id="ia-origin" type="text" inputmode="text" aria-label="Origin galaxy and system" placeholder="1:53" maxlength="18">
+        ± <input id="ia-radius" type="number" min="0" max="99999" placeholder="∞" aria-label="Maximum distance in systems">
+      </label>
+      <button id="ia-reset" type="button">Reset</button>
+    </div>
+  </div>
+  <p id="ia-state" role="status">Reading observations…</p>
+  <section id="ia-content" aria-label="Results"></section>
+  <p class="ia-foot">Espionage · 28 days <span>Phalanx · 7 days</span> Observation times are local.</p>
+</main>
+</body>
+</html>
