@@ -350,21 +350,32 @@
     if (next < Infinity) landingTimer = setTimeout(updateLandings, Math.min(next-now, 2147483647));
   }
 
-  function scans(list) {
-    return list.slice().sort((a,b)=>b.at-a.at).map(scan=>`<section class="ia-card">
-      <div class="ia-headline"><strong>${esc(scan.coords)}${scan.by==='Alliance'?' · Alliance':''}</strong><span class="ia-note">${esc(date(scan.at))} · ${age(scan.at)}</span></div>
-      ${scan.rows.map(row=>{
-        const from = coord(row.endpoints?.effective_origin), to = coord(row.endpoints?.effective_destination);
-        const manifest = Array.isArray(row.ships) ? row.ships.map(s=>`${fmt(s.count)} ${human(s.ship_type)}`).join(' · ') : '';
-        const at = Number(row.deadline?.at);
-        const landing = Number.isFinite(at) && at > 0 ? ` data-landing="${at}"` : '';
-        return `<div class="ia-event"${landing}><span>${esc(row.owner?.name)} · ${esc(row.mission || row.kind)} · ${esc(row.phase)}</span>
-          <span>${from} → ${to}</span>
-          ${row.deadline?.at ? `<span><b>${esc(row.deadline.kind)}</b> ${esc(date(row.deadline.at))}</span>`:''}
-          ${manifest?`<span>${manifest}</span>`:''}
-          ${['crashed','missed'].includes(row.intercept)?`<strong class="ia-result ${row.intercept}">${row.intercept}</strong>`:''}</div>`;
-      }).join('') || '<span class="ia-note">No movements observed</span>'}
-      </section>`).join('');
+  function scans(list, term='') {
+    // Split multi-flight scans before sorting so other arrivals can fall between them.
+    const events = list.flatMap(scan => {
+      const rows = scan.rows.length ? scan.rows : [null];
+      return rows.filter(row => !term || scan.coords.includes(term) ||
+        row?.owner?.name?.toLowerCase().includes(term)).map(row => {
+        const at = Number(row?.deadline?.at);
+        return {scan,row,at:Number.isFinite(at) && at>0 ? at : 0};
+      });
+    });
+    return events.sort((a,b)=>b.at-a.at || b.scan.at-a.scan.at).map(({scan,row,at})=>{
+      const observed = `<span class="ia-note">Scan ${esc(scan.coords)}${scan.by==='Alliance'?' · Alliance':''} · ${esc(date(scan.at))} · ${age(scan.at)}</span>`;
+      if(!row) return `<section class="ia-card"><div class="ia-headline"><strong>No movements observed</strong>${observed}</div></section>`;
+      const from = coord(row.endpoints?.effective_origin), to = coord(row.endpoints?.effective_destination);
+      const manifest = Array.isArray(row.ships) ? row.ships.map(s=>
+        `<span><strong>${fmt(s.count)}</strong> ${human(s.ship_type)}</span>`).join('') : '';
+      return `<section class="ia-card ia-flight"${at ? ` data-landing="${at}"` : ''}>
+        <div class="ia-headline"><strong>${esc(row.owner?.name || '??')} · ${esc(row.mission || row.kind)} · ${esc(row.phase)} · ${from} → ${to}</strong>${observed}</div>
+        <div class="ia-event">
+          <div class="ia-arrival"><span>${esc(row.deadline?.kind || 'Arrival')}</span>
+            <strong>${at ? esc(date(at)) : '??'}</strong><strong>${to}</strong></div>
+          <div class="ia-manifest">${manifest || '??'}</div>
+          ${['crashed','missed'].includes(row.intercept)?`<strong class="ia-result ${row.intercept}">${row.intercept}</strong>`:''}
+        </div>
+      </section>`;
+    }).join('');
   }
 
   // The horizontal scroll container clips sticky positioning on narrow screens.
@@ -418,7 +429,7 @@
       html = filtered ? empty('No matches','Change your search or reset the filters.') :
         empty(flightView?'No recent scans':'No recent espionage',data.syncing?'Reports are still importing.':'');
     } else if (flightView) {
-      html = scans(targets);
+      html = scans(targets,term);
     } else {
       html = table(targets,view);
     }
