@@ -37,7 +37,8 @@ body:not(.login-page)>main,#nav{width:min(100%,1260px);max-width:none;margin:aut
  #pull span{display:none}
  #pull{padding:10px}
 }
-.login-page main{width:min(92%,420px);padding-top:clamp(36px,14vh,160px)}
+.login-page{display:grid;place-items:center;min-height:100dvh}
+.login-page main{width:min(92%,420px);padding-block:24px}
 .login-page .home{text-decoration:none;font-size:14px}
 #login{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,36px);box-shadow:0 22px 70px #0004}
 #login h1{font: bold 29px Georgia;margin:14px 0 26px}
