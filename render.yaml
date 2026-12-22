@@ -1,13 +1,11 @@
 databases:
   - name: atlas-db
-    plan: 0.1c-256mb
     diskSizeGB: 10
     ipAllowList: []
 services:
   - type: web
     name: orbit-atlas
     runtime: node
-    plan: 0.5c-512mb
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /health
