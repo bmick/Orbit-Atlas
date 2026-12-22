@@ -5,11 +5,17 @@ import {gunzipSync,gzipSync} from 'node:zlib';
 const universe='d0cc4915-5e59-4b1b-a223-df1e2048ef18';
 const feedBase='https://orbitimperium.com/v1/public/universes/'+universe+'/';
 const assets=['app.mjs','comparison.mjs','coordinates.mjs','player-search.mjs','leaderboard.mjs','rank-history.mjs','style.css','favicon.svg'];
-const schedules={players:'00:15, 06:15, 12:15, 18:15 UTC',planets:'00:15 UTC daily'};
-const sixHours=6*3600_000;
-const offset=15*60_000;
+const schedules={players:'Midnight Pacific daily',planets:'00:15 UTC daily'};
+const pacificClock=new Intl.DateTimeFormat('en-US',{
+  timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'2-digit',minute:'2-digit'
+});
+const day=86400000, offset=15*60000;
 export function slotFor(now) {
-  return Math.floor((now-offset)/sixHours)*sixHours+offset;
+  // Never substitute a daytime score reading for a missed midnight pull.
+  return pacificClock.format(now)==='00:00' ? Math.floor(now/60000)*60000 : null;
+}
+function planetSlot(now){
+  return Math.floor((now-offset)/day)*day+offset;
 }
 
 export function normalize(feed,d) {
@@ -97,17 +103,8 @@ async function collect(pool,feed,slot,now,request) {
 }
 export async function runDue(pool,now=Date.now(),request=fetch) {
   const current=slotFor(now);
-  // A catch-up after a restart can read only the latest upstream edition.
-  // A delayed midnight slot may still be due, even if a later slot is current.
-  const previous=await pool.query('SELECT MAX(slot) AS slot FROM atlas_public_runs');
-  const last=Number(previous.rows[0].slot);
-  const midnight=current-current%86400000+offset;
-  if(last && last<=midnight && midnight<current) {
-    await collect(pool,'players',midnight,now,request);
-    await collect(pool,'planets',midnight,now,request);
-  }
-  await collect(pool,'players',current,now,request);
-  if(current===midnight)await collect(pool,'planets',current,now,request);
+  if(current!==null)await collect(pool,'players',current,now,request);
+  await collect(pool,'planets',planetSlot(now),now,request);
 }
 
 export async function archive(pool,latestOnly=false) {
@@ -136,7 +133,7 @@ export async function mount(app,pool) {
   if(process.env.RECON_SYNC!=='off'){
     let busy=false,processed;
     const tick=async()=>{
-      const now=Date.now(),slot=slotFor(now);
+      const now=Date.now(),slot=slotFor(now)??planetSlot(now);
       if(busy || slot===processed)return;
       busy=true;
       try{await runDue(pool,now);processed=slot}
