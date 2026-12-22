@@ -204,6 +204,11 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 
 .ia-result {margin-left:auto;border:1px solid currentColor;border-radius:5px;padding:4px 9px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#60dcb4}
 .ia-result.missed {color:#ff8989}
+.ia-event.ia-landed, .ia-event.ia-landed b {color:#99a2ad}
+.ia-landed .ia-result {filter:saturate(.55)}
+.ia-card:has(>.ia-landed):not(:has(>.ia-event:not(.ia-landed))) {
+  background:#191e25;border-color:#30363d;color:#a4abb4;--ia-muted:#949da7;
+}
 
 .ia-score:empty {display:none}
 .ia-score>div {display:flex;justify-content:space-between;color:var(--ia-muted);font-size:11px}

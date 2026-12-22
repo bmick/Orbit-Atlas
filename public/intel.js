@@ -337,13 +337,28 @@
     return scan.rows.some(row=>!Array.isArray(row.ships) || !row.ships.length ||
       row.ships.some(ship=>ship.ship_type!=='EspionageProbe' && Number(ship.count)!==0));
   }
+  let landingTimer;
+  function updateLandings() {
+    clearTimeout(landingTimer);
+    const now = Date.now();
+    let next = Infinity;
+    for (const row of document.querySelectorAll('#ia-content [data-landing]')) {
+      const at = Number(row.dataset.landing);
+      row.classList.toggle('ia-landed', at <= now);
+      if (at > now) next = Math.min(next, at);
+    }
+    if (next < Infinity) landingTimer = setTimeout(updateLandings, Math.min(next-now, 2147483647));
+  }
+
   function scans(list) {
     return list.slice().sort((a,b)=>b.at-a.at).map(scan=>`<section class="ia-card">
       <div class="ia-headline"><strong>${esc(scan.coords)}${scan.by==='Alliance'?' · Alliance':''}</strong><span class="ia-note">${esc(date(scan.at))} · ${age(scan.at)}</span></div>
       ${scan.rows.map(row=>{
         const from = coord(row.endpoints?.effective_origin), to = coord(row.endpoints?.effective_destination);
         const manifest = Array.isArray(row.ships) ? row.ships.map(s=>`${fmt(s.count)} ${human(s.ship_type)}`).join(' · ') : '';
-        return `<div class="ia-event"><span>${esc(row.owner?.name)} · ${esc(row.mission || row.kind)} · ${esc(row.phase)}</span>
+        const at = Number(row.deadline?.at);
+        const landing = Number.isFinite(at) && at > 0 ? ` data-landing="${at}"` : '';
+        return `<div class="ia-event"${landing}><span>${esc(row.owner?.name)} · ${esc(row.mission || row.kind)} · ${esc(row.phase)}</span>
           <span>${from} → ${to}</span>
           ${row.deadline?.at ? `<span><b>${esc(row.deadline.kind)}</b> ${esc(date(row.deadline.at))}</span>`:''}
           ${manifest?`<span>${manifest}</span>`:''}
@@ -408,6 +423,7 @@
       html = table(targets,view);
     }
     $('#ia-content').innerHTML = html;
+    if (flightView) updateLandings();
     alignHeader();
   }
 
