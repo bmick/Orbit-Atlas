@@ -110,6 +110,10 @@
 .ia-manifest {flex:1 1 320px}
 .ia-manifest strong {color:var(--ships);font-size:18px}
 .ia-manifest span {overflow-wrap:anywhere}
+.ia-salvage {display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:13px;color:var(--ia-muted)}
+.ia-salvage strong {font-size:16px;color:var(--ia-accent);margin-left:3px}
+.ia-landed .ia-salvage strong {color:var(--ia-ink)}
+@media(min-width:1000px){.ia-manifest {flex-basis:220px}}
 @media(max-width:600px){
   .ia-arrival {gap:4px 10px}
   .ia-arrival span {margin-right:2px}

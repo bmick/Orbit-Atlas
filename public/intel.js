@@ -350,6 +350,16 @@
     if (next < Infinity) landingTimer = setTimeout(updateLandings, Math.min(next-now, 2147483647));
   }
 
+  const debrisFmt = new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2});
+  function salvage(row) {
+    if(!row.ships && row.kind!=='Fleet')return '';
+    const e=row.estimate;
+    if(!e)return '<div class="ia-salvage">Est. debris ?? · Recyclers ??</div>';
+    const hint = `${fmt(e.total)} total · ${fmt(e.metal)} metal · ${fmt(e.crystal)} crystal · ${fmt(e.deuterium)} deuterium`;
+    return `<div class="ia-salvage" title="${esc(hint)}">
+      <span>Est. debris <strong>${debrisFmt.format(e.total)}</strong></span>
+      <span>Recyclers <strong>${fmt(e.recyclers)}</strong></span></div>`;
+  }
   function scans(list, term='') {
     // Split multi-flight scans before sorting so other arrivals can fall between them.
     const events = list.flatMap(scan => {
@@ -372,6 +382,7 @@
           <div class="ia-arrival"><span>${esc(row.deadline?.kind || 'Arrival')}</span>
             <strong class="ia-destination">${to}</strong><strong>${at ? esc(date(at)) : '??'}</strong></div>
           <div class="ia-manifest">${manifest || '??'}</div>
+          ${salvage(row)}
           ${['crashed','missed'].includes(row.intercept)?`<strong class="ia-result ${row.intercept}">${row.intercept}</strong>`:''}
         </div>
       </section>`;
