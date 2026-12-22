@@ -3,6 +3,9 @@ import {randomUUID} from 'node:crypto'
 export async function init(db){
  await db.query('CREATE TABLE IF NOT EXISTS connections(login text PRIMARY KEY, scope text UNIQUE NOT NULL, player text NOT NULL, updated bigint, complete boolean DEFAULT false, cursor text, retry bigint)')
  await db.query('CREATE TABLE IF NOT EXISTS reports(scope text, id text, kind text, at bigint, expires bigint, body jsonb NOT NULL, PRIMARY KEY(scope,id))')
+ // Only explicitly contributed intel and approved readers; never infer access from a public tag.
+ await db.query('CREATE TABLE IF NOT EXISTS alliance_readers (scope text, alliance text, PRIMARY KEY(scope,alliance))')
+ await db.query('CREATE TABLE IF NOT EXISTS alliance_intel (alliance text, scope text, id text, PRIMARY KEY(alliance,scope,id), FOREIGN KEY(scope,id) REFERENCES reports(scope,id) ON DELETE CASCADE)')
  await db.query('CREATE INDEX IF NOT EXISTS expiry ON reports(expires)')
 }
 export async function save(db,scope,d){
@@ -13,12 +16,18 @@ export async function save(db,scope,d){
  await db.query('INSERT INTO reports VALUES ($1,$2,$3,$4,$5,$6::jsonb) ON CONFLICT DO NOTHING',[scope,h.id,p.kind,at,expires,JSON.stringify(d)])
 }
 export async function load(db,scope,haul){
- const kinds=haul?['Combat','Harvested']:['Espionage','Phalanx']
- return (await db.query('SELECT body FROM reports WHERE scope=$1 AND kind IN ($2,$3) AND (expires IS NULL OR expires>$4) ORDER BY at DESC',[scope,...kinds,Date.now()])).rows.map(r=>r.body)
+ if(haul)return (await db.query("SELECT body FROM reports WHERE scope=$1 AND kind IN ('Combat','Harvested') ORDER BY at DESC",[scope])).rows.map(r=>r.body)
+ const {rows}=await db.query(`SELECT r.body, r.scope=$1 AS personal FROM reports r
+   WHERE r.kind IN ('Espionage','Phalanx') AND r.expires>$2 AND (r.scope=$1 OR (
+     split_part(r.scope,'/',1)=split_part($1::text,'/',1) AND split_part(r.scope,'/',2)=split_part($1::text,'/',2)
+     AND EXISTS (SELECT 1 FROM alliance_intel i JOIN alliance_readers a ON a.alliance=i.alliance
+                 WHERE a.scope=$1 AND i.scope=r.scope AND i.id=r.id)))
+   ORDER BY r.at DESC, personal DESC`,[scope,Date.now()])
+ return rows.map(r=>({...r.body,source:r.personal?'You':'Alliance'}))
 }
-export async function sync(db,login,user){
+export async function sync(db,login,user,latestOnly=false){
  const prev=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
- if(prev?.retry>Date.now())return
+ if(prev?.retry>Date.now())return {retry:Number(prev.retry)}
  if(!/^[a-f0-9-]{36}$/.test(user.universe))throw Error('Invalid universe')
  const url='https://orbitimperium.com/v1/universes/'+user.universe+'/'
  async function call(path,body){
@@ -54,6 +63,11 @@ export async function sync(db,login,user){
  }
  // Revisit the head even during a long backfill, and periodically walk older pages.
  let {next,fresh}=await page(null)
+ if(latestOnly){
+  // Preserve the scheduled importer's backfill cursor and completeness checks.
+  await db.query('UPDATE connections SET updated=$2 WHERE login=$1',[login,Date.now()])
+  return {count:fresh,more:!!next&&fresh===50}
+ }
  const history=prev?.cursor
  if(history&&next&&!fresh)next=history
  else if(prev?.complete && !fresh && !history && new Date().getUTCHours()!==0)next=null

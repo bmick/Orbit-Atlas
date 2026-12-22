@@ -3,6 +3,7 @@ import {auth} from './auth.mjs'
 import {mkdir} from 'node:fs/promises'
 import {init,load,sync} from './store.mjs'
 import {haul,intel} from './model.mjs'
+import {refreshQueue} from './refresh.mjs'
 import {mount} from './recon/index.mjs'
 const env=process.env, production=env.NODE_ENV==='production'||!!env.RENDER
 if(production&&!env.DATABASE_URL)throw Error('DATABASE_URL required')
@@ -26,8 +27,12 @@ app.get('/health',async(req,res)=>{await db.query('SELECT 1');res.send('ok')})
 await mount(app,db)
 app.get('/',(req,res)=>res.redirect('/recon/'))
 
-const running=new Set(),paused=new Set(),retry=new Map()
+const {running,paused,run,pull}=refreshQueue((login,manual)=>sync(db,login,users[login],manual))
 auth(app,users,production)
+app.post('/api/refresh',async(req,res)=>{
+ const state=await pull(req.login)
+ res.status(state.paused?403:state.retry?429:state.failed?502:200).json(state)
+})
 app.get(/\.(css|js)$/,express.static('public'))
 for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  const login=req.login,c=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
@@ -36,15 +41,6 @@ for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
 })
 app.use((err,req,res,next)=>{console.error('Request failed',err.code||err.name);res.sendStatus(500)})
 app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Atlas ready on port',env.PORT||3010))
-async function run(login,user){
- if(running.has(login)||paused.has(login)||retry.get(login)>Date.now())return
- running.add(login)
- try{await sync(db,login,user)}catch(e){
-  if([401,403].includes(e.status))paused.add(login)
-  if(e.retry)retry.set(login,e.retry)
-  console.error('Private sync failed',e.status||e.name)
- }finally{running.delete(login)}
-}
-Object.entries(users).forEach(([name,u],i)=>{
- setTimeout(()=>{void run(name,u);setInterval(()=>run(name,u),300000).unref()},i*3000)
+Object.entries(users).forEach(([name],i)=>{
+ setTimeout(()=>{void run(name);setInterval(()=>run(name),300000).unref()},i*3000)
 })

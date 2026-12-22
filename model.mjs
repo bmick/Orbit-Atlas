@@ -32,12 +32,12 @@ export function haul(reports,player){
 }
 export function intel(reports,now=Date.now()){
  const bodies=new Map(),flights=[]
- for(const {payload:p,header:h,player_names:names} of reports){
+ for(const {payload:p,header:h,player_names:names,source} of reports){
   const at=p.observed_at??p.observation?.report?.at??h.observed_at
   if(!ttl[p.kind]||at+ttl[p.kind]<=now)continue
   if(p.kind==='Phalanx'){
    const r=p.observation?.report
-   if(r)flights.push({coords:coords(r.target.coordinates),at,rows:r.rows})
+   if(r)flights.push({by:source,coords:coords(r.target.coordinates),at,rows:r.rows})
    continue
   }
   const b=p.target, key=b.kind+':'+coords(b.coordinates)
@@ -47,16 +47,16 @@ export function intel(reports,now=Date.now()){
    t={id:b.body,owner:b.owner,coords:coords(b.coordinates),kind:b.kind.toLowerCase(),at}
    bodies.set(key,t)
   }
-  if(at>=t.at)Object.assign(t,{name:b.name,player:names?.[b.owner]??'Unknown',at})
+  if(at>=t.at)Object.assign(t,{name:b.name,by:source,player:names?.[b.owner]??'Unknown',at})
   for(const k of ['resources','fleet','defenses','buildings','research']){
    const s=p[k]
    if(s?.visibility!=='Known'||s.value==null||t[k]?.at>=at)continue
    let data=s.value
    if(k==='resources')data=amounts(data)
    if(Array.isArray(data))data=Object.fromEntries(data.map(i=>[i.item.id,Number(i.count)]))
-   t[k]={at,data,by:'You'}
+   t[k]={at,data,by:source||'You'}
   }
  }
- const targets=[...bodies.values()].map(({owner,...t})=>({...t,debris:debris(t.fleet?.data)}))
+ const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))
  return {targets,flights}
 }

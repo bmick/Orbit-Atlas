@@ -147,11 +147,15 @@
     if(!$('report').hidden)timer=setTimeout(()=>chart(first,last),120);
   });
 
+  let poll, request=0;
   async function load() {
+    clearTimeout(poll);
+    const id=++request;
     try {
       const response=await fetch('/api/haul',{cache:'no-store'});
       if(!response.ok) throw new Error(response.status);
       const data=await response.json();
+      if(id!==request)return;
       rows=data.rows.map(r=>{
         const {metal,crystal,deuterium}=r;
         if(![metal,crystal,deuterium,r.at].every(Number.isFinite)||!['raid','harvest'].includes(r.kind)) throw new Error('invalid row');
@@ -166,7 +170,7 @@
       ].filter(Boolean).join(' ');
       $('report').hidden=false;
       render(false);
-      setTimeout(load, data.syncing ? 30000 : 300000);
+      poll=setTimeout(load, data.syncing ? 30000 : 300000);
     } catch (e) {
       $('sync-state').classList.add('partial');
       const locked=['401','403'].includes(e.message);
@@ -182,5 +186,6 @@
       $('sync-state').append(retry);
     }
   }
+  window.addEventListener('atlas-refresh',load);
   load();
 })();

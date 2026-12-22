@@ -3,7 +3,7 @@
   const $ = selector => document.querySelector(selector);
   const root = $('#intel');
   const params = new URLSearchParams(location.search);
-  const view = ['player', 'prime', 'phalanx'].includes(params.get('view')) ? params.get('view') : 'galaxy';
+  const view = params.get('view')==='phalanx' ? 'phalanx' : 'prime';
   const requestedPlayer = params.get('player');
   const num = new Intl.NumberFormat('en-US');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +25,7 @@
   function source(s) {
     return s ? `<span class="ia-note">${esc(s.by || 'You')} · ${age(s.at)}</span>` : '<span class="ia-note">Unknown</span>';
   }
-  const link = name => `/intel?view=player&amp;player=${encodeURIComponent(name)}`;
+  const link = owner => owner ? `/recon/#player/${encodeURIComponent(owner)}` : "/recon/#players";
   const empty = (title, desc) => `<div class="ia-empty"><strong>${esc(title)}</strong><p>${esc(desc)}</p></div>`;
   const orb = t => `<i class="ia-orb ${t.kind==='moon' ? 'moon' : 'b'+ (+t.coords.split(':')[2]%5)}" aria-hidden="true"></i>`;
   const title = t => `${esc(t.name || t.kind)}${t.kind==='moon'?' · Moon':''}`;
@@ -52,7 +52,7 @@
     return `<div class="ia-group"><div class="ia-headline"><strong>${human(k)}</strong>${source(section)}</div>${content}</div>`;
   }
   function detail(t) {
-    return `<div class="ia-headline"><div class="ia-life">${orb(t)}<div><strong>${title(t)}</strong><div class="ia-note">${esc(t.coords)} · <a href="${link(t.player)}">${esc(t.player)}</a></div></div></div>
+    return `<div class="ia-headline"><div class="ia-life">${orb(t)}<div><strong>${title(t)}</strong><div class="ia-note">${esc(t.coords)} · <a href="${link(t.owner)}">${esc(t.player)}</a></div></div></div>
       <button aria-label="Close intelligence" type="button" data-ia-close>×</button></div>
       <div class="ia-details">${fields.map(k=>section(t,k)).join('')}</div>`;
   }
@@ -74,16 +74,17 @@
   function show(node, pin=false) {
     if (!node || (!pin && pinned)) return;
     const t = data.targets[Number(node.dataset.iaIndex)];
-    if (!t) return;
+    const group = node.dataset.iaPlayer ? byOwner.get(node.dataset.iaPlayer) : null;
+    if (!t && !group) return;
     clearTimeout(hideTimer);
     if (pin && pinned && anchor === node) return hide();
     pinned = pin;
     if (anchor === node) return;
     anchor = node;
-    pop.innerHTML = detail(t);
+    pop.innerHTML = group ? `<div class="ia-headline"><strong>${esc(group[0].player)}</strong><button type="button" aria-label="Close intelligence" data-ia-close>×</button></div>${profile(group[0].player,group,true)}` : detail(t);
     pop.hidden = false;
     pop.scrollTop = 0;
-    const r = node.getBoundingClientRect();
+    const r = (node.querySelector(".location-details .location-top, .ia-jump") || node).getBoundingClientRect();
     const w = pop.offsetWidth, h = pop.offsetHeight;
     const left = r.right+12+w <= innerWidth-12 ? r.right+12 : r.left-w-12;
     pop.style.left = Math.max(12,left)+'px';
@@ -92,7 +93,7 @@
   function maybeHide() {
     if (!pinned) hideTimer = setTimeout(hide, 170);
   }
-  const trigger = '[data-ia-index]';
+  const trigger = '[data-ia-index],[data-ia-player]';
   document.addEventListener('pointerover', e=>{
     if (e.pointerType==='mouse' && e.target.closest(trigger)) show(e.target.closest(trigger));
   });
@@ -112,7 +113,7 @@
   pop.addEventListener('pointerenter',()=>clearTimeout(hideTimer));
   pop.addEventListener('pointerleave',maybeHide);
   document.addEventListener('keydown',e=>{if (e.key==='Escape') hide()});
-  document.addEventListener('scroll',e=>{if (!pop.contains(e.target) && !pinned) hide()},true);
+  document.addEventListener('scroll',e=>{if (!pop.contains(e.target) && !pinned && !anchor?.matches(":hover")) hide()},true);
   window.addEventListener('resize',hide);
   window.addEventListener('hashchange',hide);
 
@@ -122,11 +123,11 @@
   function value(n,s) {
     return `${fmt(n)}<small>${s ? age(s.at) : 'Unknown'}</small>`;
   }
-  function profile(name, list) {
+  function profile(name, list,compact=false) {
     const latest = key => list.filter(t=>t[key]).sort((a,b)=>b[key].at-a[key].at)[0];
     const fleet = latest('fleet'), stock = latest('resources'), tech = latest('research');
     const timeline = (t,key,n,label) => `<div>${stat(label,n)}<div class="ia-note">${t ? esc(t.coords)+' · '+age(t[key].at) : 'Unknown'}</div></div>`;
-    return `<section class="ia-profile"><div class="ia-ident"><small>Last seen</small><h2><a href="${link(name)}">${esc(name)}</a></h2></div>
+    return `<section class="ia-profile">${compact?'':`<div class="ia-ident"><small>Last seen</small><h2><a href="${link(list[0].owner)}">${esc(name)}</a></h2></div>`}
       ${timeline(fleet,'fleet',fleet?.ships,'Fleet · ships')}${timeline(stock,'resources',stock?.stock,'Resources')}
       ${tech ? `<div class="ia-stat"><small>Weapons / Shield / Armour</small><b>${['weapon','shield','armo'].map(prefix=>fmt(Object.entries(tech.research.data).find(([k])=>k.toLowerCase().startsWith(prefix))?.[1])).join(' / ')}</b>${source(tech.research)}</div>` : ''}</section>
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
@@ -153,7 +154,7 @@
     const rows = sorted.map(t=>{
       const cells = {
         coords:world(t),
-        player:`<a href="${link(t.player)}">${esc(t.player)}</a>`,
+        player:`<a href="${link(t.owner)}">${esc(t.player)}</a>`,
         stock:value(t.stock,t.resources),
         loot:fmt(t.loot),
         ships:value(t.ships,t.fleet),
@@ -174,7 +175,7 @@
   }
   function scans(list) {
     return list.slice().sort((a,b)=>b.at-a.at).map(scan=>`<section class="ia-card">
-      <div class="ia-headline"><strong>${esc(scan.coords)}</strong><span class="ia-note">${esc(date(scan.at))} · ${age(scan.at)}</span></div>
+      <div class="ia-headline"><strong>${esc(scan.coords)}${scan.by==='Alliance'?' · Alliance':''}</strong><span class="ia-note">${esc(date(scan.at))} · ${age(scan.at)}</span></div>
       ${scan.rows.map(row=>{
         const from = coord(row.endpoints?.effective_origin), to = coord(row.endpoints?.effective_destination);
         const manifest = Array.isArray(row.ships) ? row.ships.map(s=>`${fmt(s.count)} ${human(s.ship_type)}`).join(' · ') : '';
@@ -209,7 +210,7 @@
     const statText = invalid ? 'Use galaxy:system, e.g. 1:53.' : radius && !origin ? 'Enter an origin to limit distance.' : '';
     $('#ia-state').textContent = [
       `${fmt(count)} ${flightView?'scan':'world'}${count===1?'':'s'}`,
-      flightView ? 'Historical observations, not live movements' : 'Hover or tap a world for details',
+
       state,statText
     ].filter(Boolean).join(' · ');
     let html;
@@ -219,50 +220,40 @@
         empty(flightView?'No recent scans':'No recent espionage',data.syncing?'Reports are still importing.':'Only existing reports are shown. Atlas never orders new scans.');
     } else if (flightView) {
       html = scans(targets);
-    } else if (view==='player') {
-      const grouped = new Map();
-      for (const t of targets) {
-        if (!grouped.has(t.player)) grouped.set(t.player,[]);
-        grouped.get(t.player).push(t);
-      }
-      const groups = [...grouped].sort(([a],[b])=>a.localeCompare(b));
-      html = groups.map(([name,list])=>`<article class="ia-person">${profile(name,list)}${table(list,'profile')}</article>`).join('');
     } else {
-      const intro = view==='prime' ? '<p class="ia-desc">Target value = <b>all observed resources</b> + <strong>50% of fleet cost</strong>, including deuterium. No defenses. This is not the likely haul. Missing data leaves a target unranked.</p>' : '';
-      html = intro+table(targets,view);
+      html = table(targets,view);
     }
     $('#ia-content').innerHTML = html;
   }
 
   // Recon is public. Hydrate separate, private hints only after an authenticated
   // same-origin request. Never join using coordinates alone: colonies can change.
-  function decorateRecon() {
-    for (const el of document.querySelectorAll('[data-ia-body]:not([data-ia-index])')) {
-      const t = byId.get(el.dataset.iaBody);
-      if (!t) continue;
-      const cell = el.querySelector('.location-name,td:last-child');
-      if (!cell) continue;
-      el.dataset.iaIndex = t.index;
+  const byOwner=new Map();
+  const observer=new MutationObserver(decorateRecon);
+  function decorateRecon(){
+    const container=$('#view');
+    for(const el of container.querySelectorAll('[data-ia-body]:not([data-ia-index])')){
+      const t=byId.get(el.dataset.iaBody);
+      if(!t || t.owner!==el.dataset.iaPlanetOwner)continue;
+      const cell=el.querySelector('.location-name,td:last-child');
+      if(!cell)continue;
+      el.dataset.iaIndex=t.index;
       cell.insertAdjacentHTML('beforeend',` <button class="ia-jump" type="button" aria-label="Inspect ${title(t)}">Intel</button>`);
     }
-    for (const panel of document.querySelectorAll('[data-ia-profile]:empty')) {
-      const name = panel.dataset.iaProfile;
-      const list = data.targets.filter(t=>t.player===name && (t.kind==='moon' || panel.dataset.iaWorlds.split(',').includes(t.id)));
-      if (!list.length) continue;
-      panel.className = 'ia-inline';
-      panel.innerHTML = '<div class="ia-label">Latest intelligence</div>'+profile(name,list)+table(list,'profile');
+    for(const el of container.querySelectorAll('a[href^="#player/"],[data-player-match]')){
+      const id=el.dataset.iaOwner || decodeURIComponent(el.hash.slice(8));
+      if(byOwner.has(id))el.dataset.iaPlayer=id;
+    }
+    for(const panel of container.querySelectorAll('[data-ia-profile]:empty')){
+      const list=(byOwner.get(panel.dataset.iaOwner)||[]).filter(t=>t.kind==='moon'||panel.dataset.iaWorlds.split(',').includes(t.id));
+      if(!list.length)continue;
+      panel.className='ia-inline';
+      panel.innerHTML='<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list)+table(list,'profile');
     }
   }
-  if (root) {
-    const titleText = {galaxy:'Galaxy',player:'Players',prime:'Prime targets',phalanx:'Phalanx'}[view];
-    document.title = titleText+' · Orbit Atlas';
-    $('#ia-title').textContent = titleText;
-    $('#ia-intro').textContent = {
-      galaxy:'Latest known intel by world. Each section keeps its own observation time.',
-      player:'The most recently observed fleet and resources for each player, with details by world.',
-      prime:'Ranked by the resources last seen and the debris a full fleet crash could produce.',
-      phalanx:'Saved scans of fleet movements. Times shown are local.'
-    }[view];
+  if(root){
+    document.title=(view==='phalanx'?'Phalanx':'Prime Targets')+' · Orbit Atlas';
+    document.querySelector('.ia-switch a[href$="'+view+'"]').setAttribute('aria-current','page');
     $('#ia-query').value = requestedPlayer || '';
     $('#ia-tools').addEventListener('input',draw);
     $('#ia-reset').onclick = ()=>{
@@ -279,7 +270,10 @@
       draw();
     };
   }
+  let timer, request=0;
   async function load() {
+    clearTimeout(timer);
+    const id=++request;
     try {
       const response = await fetch('/api/intel',{cache:'no-store',credentials:'same-origin',headers:root ? {} : {'x-atlas-overlay':'1'}});
       if (response.status===401 || response.status===403) {
@@ -291,21 +285,37 @@
       }
       if (!response.ok) throw new Error('Import unavailable');
       const rows = await response.json();
+      if(id!==request)return;
+      hide();
       data = {...rows, targets:rows.targets.map(targetTotals)};
       byId.clear();
-      for (const target of data.targets) byId.set(target.id,target);
+      byOwner.clear();
+      for(const target of data.targets){
+        byId.set(target.id,target);
+        if(!byOwner.has(target.owner))byOwner.set(target.owner,[]);
+        byOwner.get(target.owner).push(target);
+      }
       if (root) {
         $('#ia-tools').hidden=false;
         draw();
-        if (data.syncing) setTimeout(load,30000);
+        if (data.syncing) timer=setTimeout(load,30000);
       } else {
+        observer.disconnect();
+        for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
+        for(const el of document.querySelectorAll('#view .ia-jump'))el.remove();
+        for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
+          delete el.dataset.iaIndex;
+          delete el.dataset.iaPlayer;
+        }
         decorateRecon();
-        new MutationObserver(decorateRecon).observe($('#view'),{childList:true,subtree:true});
+        observer.observe($('#view'),{childList:true,subtree:true});
       }
     } catch {
       if (root) $('#ia-state').textContent='Could not load observations. Reload to try again.';
     }
   }
-  load();
+  window.addEventListener('atlas-refresh',load);
+  if(root)load();
+  else window.addEventListener('atlas-login',load,{once:true});
 })();
 

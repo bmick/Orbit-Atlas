@@ -1,7 +1,21 @@
 {
- const path=location.pathname
- const view=new URLSearchParams(location.search).get('view')||'galaxy'
- const pages=[['Recon','/recon/'],['My haul','/haul'],['Galaxy','/intel'],['Players','/intel?view=player'],['Prime targets','/intel?view=prime'],['Phalanx','/intel?view=phalanx']]
- const current=path==='/intel'?pages.findIndex((p,i)=>i>1&&(new URL(p[1],location.href).searchParams.get('view')||'galaxy')===view):1
- document.getElementById('nav').innerHTML='<nav><a class="brand" href="/"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="24" ry="6" transform="rotate(-32 24 24)"/><circle fill="currentColor" cx="40" cy="10" r="3"/></svg>Orbit Atlas</a><div>'+pages.map(([name,url],i)=>'<a href="'+url+'" '+(i===current?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div></nav>'
+  const header=document.getElementById('nav')
+  header.innerHTML=`<div class="atlas-top">
+    <a class="atlas-brand" href="/recon/"><img src="/recon/favicon.svg" alt="" width="40" height="40"><span>Orbit Atlas<small>ANDROMEDA</small></span></a>
+    <aside class="atlas-account"><a id="sign-in" href="/login">Log in</a></aside>
+  </div>
+  <nav aria-label="Views">
+    <a href="/recon/#galaxy">Galaxies</a><a href="/recon/#rankings">High scores</a><a href="/recon/#players">Players</a>
+    <a hidden href="/haul">My Haul</a><a hidden href="/intel">Intelligence</a>
+  </nav>`
+  function highlight(){
+    const hash=location.hash||'#galaxy'
+    for(const a of header.querySelectorAll('nav a')){
+      const active=a.hash ? location.pathname.startsWith('/recon') && (hash===a.hash || a.hash==='#players' && /^#players?[/?]/.test(hash)) : a.pathname===location.pathname.replace(/\.html$/,'')
+      if(active)a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+    }
+  }
+  highlight()
+  addEventListener('hashchange',highlight)
 }

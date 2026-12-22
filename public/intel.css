@@ -115,8 +115,3 @@
 .ia-jump {padding:1px 6px;margin:0 4px}
 .ia-pop :is(button,a):focus-visible {outline:2px solid var(--ia-accent)}
 @media(max-width:760px){.ia-grid td:first-child,.ia-grid th:first-child{position:sticky;left:0;background:var(--ia-panel);box-shadow:1px 0 var(--ia-line);z-index:1}}
-
-nav[aria-label="Views"] {overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}
-nav[aria-label="Views"] .ia-first {margin-left:auto}
-nav[aria-label="Views"] a[href^="/"] {color:var(--teal)}
-@media(max-width:670px){nav[aria-label="Views"]{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;padding-bottom:0}nav[aria-label="Views"] .ia-first {margin-left:0}nav[aria-label="Views"] a {padding:9px 0;font-size:13px}}
