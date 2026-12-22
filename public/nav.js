@@ -1,7 +1,7 @@
 {
   const header=document.getElementById('nav')
   header.innerHTML=`<div class="atlas-top">
-    <a class="atlas-brand" href="/recon/"><img src="/recon/favicon.svg" alt="" width="40" height="40"><span>Orbit Atlas<small>ANDROMEDA</small></span></a>
+    <a class="atlas-brand" href="/recon/"><img src="/recon/favicon.svg" alt="" width="40" height="40"><span>Orbit Archives<small>ANDROMEDA</small></span></a>
     <aside class="atlas-account"><a id="sign-in" href="/login">Log in</a></aside>
   </div>
   <nav aria-label="Views">

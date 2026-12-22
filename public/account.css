@@ -5,7 +5,7 @@ body:not(.login-page)>main,#nav{width:min(100%,1260px);max-width:none;margin:aut
 #nav [hidden]{display:none}
 .atlas-top,.atlas-brand,.atlas-account,#nav nav,#pull{display:flex;align-items:center}
 .atlas-top{justify-content:space-between;padding-bottom:19px;border-bottom:1px solid var(--line)}
-.atlas-brand{gap:12px;font:bold 24px/1.1 system-ui;color:var(--text);letter-spacing:-.8px;text-decoration:none}
+.atlas-brand{gap:12px;white-space:nowrap;font:bold 24px/1.1 system-ui;color:var(--text);letter-spacing:-.8px;text-decoration:none}
 .atlas-brand small{display:block;color:var(--muted);letter-spacing:2.3px;font:600 10px/1.4 system-ui;margin-top:4px}
 #nav nav{justify-content:flex-start;gap:28px;border-bottom:1px solid var(--line);margin:0;overflow:auto;white-space:nowrap;flex-wrap:nowrap}
 #nav nav a{padding:15px 0;border-bottom:2px solid transparent;color:var(--muted);font-weight:550;text-decoration:none}
@@ -33,7 +33,7 @@ body:not(.login-page)>main,#nav{width:min(100%,1260px);max-width:none;margin:aut
  #nav nav:has(a[href="/intel"]:not([hidden])){flex-wrap:wrap;gap:0 18px}
  #nav nav a{padding:11px 0}
  .atlas-account{gap:8px}
- .atlas-brand{font-size:20px;gap:8px}
+ .atlas-brand{font-size:clamp(16px,5.25vw,20px);gap:8px}
  #pull span{display:none}
  #pull{padding:10px}
 }
@@ -41,7 +41,7 @@ body:not(.login-page)>main,#nav{width:min(100%,1260px);max-width:none;margin:aut
 .login-page main{width:min(92%,420px);padding-block:24px}
 .login-page .home{text-decoration:none;font-size:14px}
 #login{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,36px);box-shadow:0 22px 70px #0004}
-#login h1{font: bold 29px Georgia;margin:14px 0 26px}
+#login h1{font: bold clamp(21px,6.5vw,27px)/1.2 Georgia;text-wrap:balance;margin:14px 0 26px}
 #login label{display:block;margin:16px 0;color:#c5d5e4}
 #login input,#login button{display:block;width:100%;padding:13px;border-radius:8px}
 #login input{margin-top:6px;background:var(--bg);border:1px solid #41566b;color:white}

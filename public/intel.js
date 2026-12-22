@@ -217,7 +217,7 @@
     if (!count) {
       const filtered = (flightView ? data.flights : data.targets).length>0;
       html = filtered ? empty('No matches','Change your search or reset the filters.') :
-        empty(flightView?'No recent scans':'No recent espionage',data.syncing?'Reports are still importing.':'Only existing reports are shown. Atlas never orders new scans.');
+        empty(flightView?'No recent scans':'No recent espionage',data.syncing?'Reports are still importing.':'');
     } else if (flightView) {
       html = scans(targets);
     } else {
@@ -295,7 +295,7 @@
     }
   }
   if(root){
-    document.title=(view==='phalanx'?'Phalanx':'Prime Targets')+' · Orbit Atlas';
+    document.title=(view==='phalanx'?'Phalanx':'Prime Targets')+' · Orbit Archives';
     document.querySelector('.ia-switch a[href$="'+view+'"]').setAttribute('aria-current','page');
     $('#ia-query').value = requestedPlayer || '';
     $('#ia-tools').addEventListener('input',draw);

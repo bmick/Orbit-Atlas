@@ -8,7 +8,7 @@ import {mount} from './recon/index.mjs'
 const env=process.env, production=env.NODE_ENV==='production'||!!env.RENDER
 if(production&&!env.DATABASE_URL)throw Error('DATABASE_URL required')
 const users=JSON.parse(env.ATLAS_USERS||'{}')
-for(const u of Object.values(users))if(typeof u.password!=='string'||u.password.length<16)throw Error('Use a unique random Atlas password of at least 16 characters')
+for(const u of Object.values(users))if(typeof u.password!=='string'||u.password.length<16)throw Error('Use a unique random Orbit Archives password of at least 16 characters')
 if(!production)env.RECON_SYNC??='off'
 if(!env.DATABASE_URL)await mkdir('data',{recursive:true,mode:0o700})
 const db=env.DATABASE_URL?new (await import('pg')).Pool({connectionString:env.DATABASE_URL,max:4}):new (await import('@electric-sql/pglite')).PGlite('data/db')
@@ -40,7 +40,7 @@ for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  res.json({...(type==='haul'?{rows:haul(items,c?.player)}:intel(items)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
 })
 app.use((err,req,res,next)=>{console.error('Request failed',err.code||err.name);res.sendStatus(500)})
-app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Atlas ready on port',env.PORT||3010))
+app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Archives ready on port',env.PORT||3010))
 Object.entries(users).forEach(([name],i)=>{
  setTimeout(()=>{void run(name);setInterval(()=>run(name),300000).unref()},i*3000)
 })

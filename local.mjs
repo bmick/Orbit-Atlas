@@ -9,7 +9,7 @@ if(process.env.RENDER||process.env.DATABASE_URL)throw Error('Local-only launcher
 const universe='d0cc4915-5e59-4b1b-a223-df1e2048ef18'
 const quiet=new Writable({write(c,e,done){done()}})
 const rl=createInterface({input:process.stdin,output:quiet,terminal:true})
-console.log('Orbit Atlas • Andromeda\nPaste your read-only Orbit key (hidden) and press Enter, or leave blank for public Recon only.')
+console.log('Orbit Archives • Andromeda\nPaste your read-only Orbit key (hidden) and press Enter, or leave blank for public Recon only.')
 const key=(await rl.question('')).trim()
 rl.close()
 const password=randomBytes(18).toString('hex')

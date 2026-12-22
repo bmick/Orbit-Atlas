@@ -1,4 +1,4 @@
-# Orbit Atlas
+# [Orbit Archives](https://orbitarchives.com/)
 
 Read-only companion for Orbit Imperium's Andromeda universe. This repository contains the app and **public** Recon data only. The original tracker is unchanged.
 
@@ -14,7 +14,7 @@ Open [localhost:3010](http://127.0.0.1:3010). First startup seeds the database; 
 
     {"reader":{"universe":"d0cc4915-5e59-4b1b-a223-df1e2048ef18","password":"REPLACE WITH A UNIQUE RANDOM PASSWORD","key":"REPLACE WITH NEW READ-ONLY KEY"}}
 
-Use a new unique random Atlas password (at least 16 characters) and a new Orbit key per user. Revoke any keys previously pasted in chat. Only a trusted operator should administer this pilot. Use HTTPS. Click Log in and use the Atlas username and password. Accounts are operator-provisioned; add separate entries to ATLAS_USERS for additional players. Sessions expire after 24 hours or a server restart. Log out before switching users. Don't reuse a login for a different empire or epoch. Do not enable extra instances until the private importer has distributed job leases. A binding change stops the import; manually configure a new login for a new season. Production needs DATABASE_URL (supplied by Render). Check /health, then /recon/latest and the database table atlas_public_runs. Verify new timestamps after the next scheduled collection. Do not turn off an existing writer until migration is verified.
+Use a new unique random Orbit Archives password (at least 16 characters) and a new Orbit key per user. Revoke any keys previously pasted in chat. Only a trusted operator should administer this pilot. Use HTTPS. Click Log in and use the Orbit Archives username and password. Accounts are operator-provisioned; add separate entries to ATLAS_USERS for additional players. Sessions expire after 24 hours or a server restart. Log out before switching users. Don't reuse a login for a different empire or epoch. Do not enable extra instances until the private importer has distributed job leases. A binding change stops the import; manually configure a new login for a new season. Production needs DATABASE_URL (supplied by Render). Check /health, then /recon/latest and the database table atlas_public_runs. Verify new timestamps after the next scheduled collection. Do not turn off an existing writer until migration is verified.
 
 ## Features and limits
 
