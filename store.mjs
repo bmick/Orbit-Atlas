@@ -18,11 +18,12 @@ export async function save(db,scope,d){
 export async function load(db,scope,haul){
  if(haul)return (await db.query("SELECT body FROM reports WHERE scope=$1 AND kind IN ('Combat','Harvested') ORDER BY at DESC",[scope])).rows.map(r=>r.body)
  const {rows}=await db.query(`SELECT r.body, r.scope=$1 AS personal FROM reports r
-   WHERE r.kind IN ('Espionage','Phalanx') AND r.expires>$2 AND (r.scope=$1 OR (
+   WHERE (r.scope=$1 AND r.kind='Combat' AND r.at>$3)
+      OR r.kind IN ('Espionage','Phalanx') AND r.expires>$2 AND (r.scope=$1 OR (
      split_part(r.scope,'/',1)=split_part($1::text,'/',1) AND split_part(r.scope,'/',2)=split_part($1::text,'/',2)
      AND EXISTS (SELECT 1 FROM alliance_intel i JOIN alliance_readers a ON a.alliance=i.alliance
                  WHERE a.scope=$1 AND i.scope=r.scope AND i.id=r.id)))
-   ORDER BY r.at DESC, personal DESC`,[scope,Date.now()])
+   ORDER BY r.at DESC, personal DESC`,[scope,Date.now(),Date.now()-ttl.Phalanx])
  return rows.map(r=>({...r.body,source:r.personal?'You':'Alliance'}))
 }
 export async function bind(db,login,user,setup=false){

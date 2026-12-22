@@ -1,4 +1,4 @@
-export function validSystem(galaxy,system){return galaxy===1&&Number.isSafeInteger(system)&&system>=1&&system<=99}
+export function validSystem(galaxy,system){return galaxy===1&&Number.isSafeInteger(system)&&system>=1&&system<=100}
 export function parseCoordinates(value){
  const text=String(value).trim();
  const m=/^(?:\[\s*(\d+)\s*:\s*(\d+)\s*:\s*(\d+)\s*\]|(\d+)\s*:\s*(\d+)\s*:\s*(\d+))$/.exec(text);

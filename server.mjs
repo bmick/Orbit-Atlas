@@ -48,7 +48,7 @@ app.get(/\.(css|js|webp)$/,express.static('public'))
 for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  const login=req.login,c=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
  const items=c?await load(db,c.scope,type==='haul'):[]
- res.json({...(type==='haul'?{rows:haul(items,c?.player)}:intel(items)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
+ res.json({...(type==='haul'?{rows:haul(items,c?.player)}:intel(items,Date.now(),c?.player)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
 })
 app.use((err,req,res,next)=>{console.error('Request failed',err.code||err.name);res.sendStatus(500)})
 app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Archives ready on port',env.PORT||3010))

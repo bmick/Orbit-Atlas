@@ -40,3 +40,18 @@ test('private scopes, retention and duplicate imports',async()=>{
  assert.equal((await load(db,'u/e/bob',false)).length,0)
  }finally{await db.close()}
 })
+
+test('phalanx separates close arrivals, repeated observations and unconfirmed outcomes',()=>{
+ const eta=now-600000
+ const row={owner:{id:'B'},mission:'Deploy',phase:'Outbound',deadline:{at:eta},
+  endpoints:{effective_destination:{coordinates,kind:'Planet'}},ships:[{ship_type:'LargeCargo',count:'10'}]}
+ const scan={header:{},payload:{kind:'Phalanx',observation:{report:{at:eta-1000,target:{coordinates},
+  rows:[row,row,{...row,deadline:{at:eta+270000}},{...row,deadline:{at:now}}]}}}}
+ const defender=n=>({owner:'B',side:'Defender',units:n?[{item:{kind:'Ship',id:'LargeCargo'},count:String(n)}]:[]})
+ const battle=(at,n,left)=>({header:{},payload:{kind:'Combat',at,mission:'Attack',target:coordinates,target_kind:'Planet',
+  participants:[{owner:'A',side:'Attacker'},defender(n)],survivors:[defender(left)]}})
+ const results=(...reports)=>intel([scan,...reports],now,'A').flights[0].rows.map(r=>r.intercept)
+ assert.deepEqual(results(battle(eta+2000,10,0),battle(eta+271000,0,0)),['crashed','crashed','missed',undefined])
+ assert.ok(results(battle(eta-1,10,0),battle(eta+500,10,2)).every(x=>!x))
+ assert.ok(results().every(x=>!x))
+})

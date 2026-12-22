@@ -30,14 +30,56 @@ export function haul(reports,player){
  }
  return rows.sort((a,b)=>b.at-a.at)
 }
-export function intel(reports,now=Date.now()){
+// Match a timed intercept, not an unrelated raid later that day.
+function markIntercepts(flights,reports,player,now){
+ if(!player)return
+ const battles=reports.map(r=>r.payload).filter(p=>p.kind==='Combat'&&p.mission==='Attack'&&
+   p.at<=now&&p.participants?.some(a=>a.side==='Attacker'&&a.owner===player))
+   .sort((a,b)=>a.at-b.at)
+ const matches=new Map()
+ for(const scan of flights)for(const row of scan.rows){
+  const dest=row.endpoints?.effective_destination, eta=row.deadline?.at, owner=row.owner?.id
+  if(!dest?.coordinates||!owner||!eta||!row.ships?.length||
+     !(row.phase==='Returning'||(row.phase==='Outbound'&&row.mission==='Deploy')))continue
+  const combat=battles.find(p=>p.at>=eta&&p.at-eta<=120000&&p.target_kind===dest.kind&&
+    p.target&&coords(p.target)===coords(dest.coordinates)&&
+    p.participants.some(a=>a.side==='Defender'&&a.owner===owner))
+  if(!combat)continue
+  // Multiple scans of the same flight must not multiply the ships required.
+  if(!matches.has(combat))matches.set(combat,new Map())
+  const group=matches.get(combat)
+  const key=JSON.stringify([owner,eta,row.endpoints.effective_origin?.body,row.ships])
+  if(!group.has(key))group.set(key,[])
+  group.get(key).push(row)
+ }
+ for(const [combat,group] of matches){
+  const required=new Map()
+  for(const [row] of group.values())for(const s of row.ships){
+   const key=row.owner.id+':'+s.ship_type
+   required.set(key,(required.get(key)||0)+Number(s.count))
+  }
+  for(const rows of group.values()){
+   const row=rows[0], owner=row.owner.id
+   const units=side=>side?.filter(a=>a.side==='Defender'&&a.owner===owner)
+   const before=units(combat.participants),after=units(combat.survivors)
+   if(!before.every(a=>Array.isArray(a.units)))continue
+   const count=(side,type)=>side.flatMap(a=>a.units).reduce((n,u)=>
+     n+(u.item.kind==='Ship'&&u.item.id===type?Number(u.count):0),0)
+   const absent=row.ships.every(s=>count(before,s.ship_type)===0)
+   const destroyed=after?.length&&after.every(a=>Array.isArray(a.units))&&row.ships.every(s=>
+     count(before,s.ship_type)-count(after,s.ship_type)>=required.get(owner+':'+s.ship_type))
+   if(absent||destroyed)for(const r of rows)r.intercept=absent?'missed':'crashed'
+  }
+ }
+}
+export function intel(reports,now=Date.now(),player){
  const bodies=new Map(),flights=[]
  for(const {payload:p,header:h,player_names:names,source} of reports){
   const at=p.observed_at??p.observation?.report?.at??h.observed_at
   if(!ttl[p.kind]||at+ttl[p.kind]<=now)continue
   if(p.kind==='Phalanx'){
    const r=p.observation?.report
-   if(r)flights.push({by:source,coords:coords(r.target.coordinates),at,rows:r.rows})
+   if(r)flights.push({by:source,coords:coords(r.target.coordinates),at,rows:r.rows.map(row=>({...row}))})
    continue
   }
   const b=p.target, key=b.kind+':'+coords(b.coordinates)
@@ -58,5 +100,6 @@ export function intel(reports,now=Date.now()){
   }
  }
  const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))
+ markIntercepts(flights,reports,player,now)
  return {targets,flights}
 }
