@@ -91,8 +91,13 @@
   handle.type = 'button';
   handle.textContent = '‹';
   document.body.append(drawer,handle);
-  let selected;
+  let selected, foldTimer;
+  function cancelFold() {
+    clearTimeout(foldTimer);
+    foldTimer = undefined;
+  }
   function fold(reset=false) {
+    cancelFold();
     drawer.classList.remove('open','locked');
     drawer.inert = true;
     if(reset){
@@ -103,6 +108,7 @@
   }
   function inspect(row, lock=false) {
     if(!lock && drawer.classList.contains('locked')) return;
+    cancelFold();
     if(row!==selected){
       const t = data.targets[row.dataset.iaIndex];
       selected = row;
@@ -122,10 +128,12 @@
     const row = e.target.closest('.location-row[data-ia-index]');
     if(!row || e.target.closest('.location-owner,a') ||
        e.clientX >= document.documentElement.clientWidth-drawer.offsetWidth){
-      if(drawer.classList.contains('open')) fold();
+      if(drawer.classList.contains('open') && foldTimer===undefined)
+        foldTimer = setTimeout(()=>fold(),500);
       return;
     }
     if(row!==selected || !handle.hidden) inspect(row);
+    else if(foldTimer!==undefined) cancelFold();
   });
   // The original position button redraws the system, detaching the selected row.
   document.addEventListener('click',e=>{
