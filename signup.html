@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account · Orbit Archives</title>
+<link rel="icon" type="image/svg+xml" href="/recon/favicon.svg">
+<link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/account.css">
+<script defer src="/account.js"></script></head>
+<body class="login-page">
+<main>
+<a class="home" href="/recon/">← Back to Recon</a>
+<form method="post" action="/signup" id="login">
+<img src="/recon/favicon.svg" alt="" width="48" height="48">
+<h1>Create an account</h1>
+
+<label>Username<input name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,31}" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus><small>3–32 characters · letters, numbers, _ or -</small></label>
+<label>Password<input type="password" name="password" autocomplete="new-password" minlength="15" maxlength="128" required><small>At least 15 characters</small></label>
+<label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required></label>
+<p role="alert" hidden></p>
+<button type="submit">Create account</button>
+<p class="switch-auth">Already registered? <a href="/login">Log in</a></p>
+</form></main></body></html>

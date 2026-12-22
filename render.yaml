@@ -18,6 +18,8 @@ services:
         fromDatabase:
           name: atlas-db
           property: connectionString
+      - key: ARCHIVES_KEY_SECRET
+        generateValue: true
       - key: ATLAS_USERS
         sync: false
       - key: RECON_SYNC

@@ -1,3 +1,4 @@
+import {accounts} from './accounts.mjs'
 import {setupKeys} from './keys.mjs'
 import express from 'express'
 import {auth} from './auth.mjs'
@@ -8,7 +9,7 @@ import {refreshQueue} from './refresh.mjs'
 import {mount} from './recon/index.mjs'
 const env=process.env, production=env.NODE_ENV==='production'||!!env.RENDER
 if(production&&!env.DATABASE_URL)throw Error('DATABASE_URL required')
-const users=JSON.parse(env.ATLAS_USERS||'{}')
+const users=Object.assign(Object.create(null),JSON.parse(env.ATLAS_USERS||'{}'))
 for(const u of Object.values(users))if(typeof u.password!=='string'||u.password.length<16)throw Error('Use a unique random Orbit Archives password of at least 16 characters')
 if(!production)env.RECON_SYNC??='off'
 if(!env.DATABASE_URL)await mkdir('data',{recursive:true,mode:0o700})
@@ -29,8 +30,15 @@ await mount(app,db)
 app.get('/',(req,res)=>res.redirect('/recon/'))
 
 const {running,paused,run,pull}=refreshQueue((login,manual)=>sync(db,login,users[login],manual))
-auth(app,users,production,login=>!users[login].key)
-await setupKeys(app,db,users,{run,paused})
+const registry=await accounts(db,users,env.ARCHIVES_KEY_SECRET)
+auth(app,users,production,login=>!users[login].key,registry)
+const scheduled=new Set()
+function schedule(login){
+ if(scheduled.has(login))return
+ scheduled.add(login)
+ setInterval(()=>run(login),300000).unref()
+}
+await setupKeys(app,db,users,{run,paused,schedule})
 app.use('/api',(req,res,next)=>users[req.login].key?next():res.status(409).json({setup:true}))
 app.post('/api/refresh',async(req,res)=>{
  const state=await pull(req.login)
@@ -44,6 +52,6 @@ for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
 })
 app.use((err,req,res,next)=>{console.error('Request failed',err.code||err.name);res.sendStatus(500)})
 app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Archives ready on port',env.PORT||3010))
-Object.entries(users).forEach(([name],i)=>{
- setTimeout(()=>{void run(name);setInterval(()=>run(name),300000).unref()},i*3000)
+Object.keys(users).filter(name=>users[name].key).forEach((name,i)=>{
+ setTimeout(()=>{void run(name);schedule(name)},i*3000)
 })

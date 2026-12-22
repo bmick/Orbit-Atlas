@@ -49,3 +49,6 @@ body:not(.login-page)>main,#nav{width:min(100%,1260px);max-width:none;margin:aut
 #login button{margin-top:24px;font-size:16px}
 #login [role=alert]{color:#ffa69c}
 #login button{display:block;width:100%}
+#login small{display:block;margin-top:6px;color:var(--muted)}
+#login .switch-auth{text-align:center;margin:18px 0 0;color:var(--muted);font-size:14px}
+#login a{text-underline-offset:3px}

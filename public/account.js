@@ -2,10 +2,18 @@
   const form=document.querySelector('#login')
   if(form){
     const params=new URLSearchParams(location.search)
-    form.elements.next.value=params.get('next')||'/haul'
+    if(form.elements.next)form.elements.next.value=params.get('next')||'/haul'
     if(params.has('error')){
       const alert=form.querySelector('[role=alert]')
-      alert.textContent=params.get('error')==='limit'?'Too many attempts. Try again in 10 minutes.':'Incorrect username or password.'
+      const messages=new Map([
+        ['limit','Too many attempts. Try again in 10 minutes.'],
+        ['username','Start with a letter or number and use 3–32 letters, numbers, underscores or hyphens.'],
+        ['password','Choose a password with 15–128 characters.'],
+        ['mismatch','The passwords did not match.'],
+        ['busy','Registration is busy. Try again shortly.'],
+        ['taken','That username is unavailable. Choose another or log in.']
+      ])
+      alert.textContent=messages.get(params.get('error'))||'Incorrect username or password.'
       alert.hidden=false
     }
   }else{

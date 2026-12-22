@@ -15,17 +15,17 @@ function destination(value){
   return '/haul'
 }
 
-export function auth(app,users,production,needsKey=()=>false){
+export function auth(app,users,production,needsKey=()=>false,accounts){
   // One Render instance. Restarting it also revokes outstanding sessions.
-  const sessions=new Map(), attempts=new Map()
+  const sessions=new Map(), attempts=new Map(),signups=new Map()
   const cookie=production?'__Host-atlas':'atlas'
   const flags={httpOnly:true,secure:production,sameSite:'lax',path:'/'}
   const token=req=>req.headers.cookie?.split(/;\s*/).find(c=>c.startsWith(cookie+'='))?.slice(cookie.length+1)
   setInterval(()=>{
-    for(const map of [sessions,attempts])
+    for(const map of [sessions,attempts,signups])
       for(const [key,row] of map)if(row.until<=Date.now())map.delete(key)
   },60000).unref()
-  app.use(['/welcome','/welcome.html','/login','/logout','/session','/api','/haul','/intel','/haul.html','/intel.html'],(req,res,next)=>{
+  app.use(['/signup','/welcome','/welcome.html','/login','/logout','/session','/api','/haul','/intel','/haul.html','/intel.html'],(req,res,next)=>{
     res.set('Cache-Control','private, no-store')
     const session=sessions.get(token(req))
     if(session?.until>Date.now())req.login=session.login
@@ -40,12 +40,45 @@ export function auth(app,users,production,needsKey=()=>false){
     res.set('Content-Security-Policy',"default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
     res.sendFile(loginPage)
   })
-  app.post('/login',express.urlencoded({extended:false,limit:'4kb'}),(req,res)=>{
+  function signIn(req,res,login,dest){
+    sessions.delete(token(req))
+    const id=randomBytes(32).toString('hex')
+    sessions.set(id,{login,until:Date.now()+lifetime})
+    res.cookie(cookie,id,{...flags,maxAge:lifetime}).redirect(303,needsKey(login)?'/welcome':dest)
+  }
+  const address=req=>production?req.headers['x-forwarded-for']?.split(',').at(-1).trim()||req.ip:req.ip
+  const form=express.urlencoded({extended:false,limit:'4kb'})
+  app.get('/signup',(req,res)=>{
+    if(req.login)return res.redirect(needsKey(req.login)?'/welcome':'/haul')
+    if(!accounts?.enabled)return res.status(503).send('Registration is temporarily unavailable.')
+    res.set('Content-Security-Policy',"default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+    res.sendFile(fileURLToPath(new URL('./signup.html',import.meta.url)))
+  })
+  app.post('/signup',form,async(req,res)=>{
+    if(req.login)return res.redirect(303,'/welcome')
+    if(!accounts?.enabled)return res.sendStatus(503)
+    const ip=address(req)
+    let attempt=signups.get(ip)
+    if(!attempt||attempt.until<=Date.now()){
+      attempt={count:0,until:Date.now()+600000}
+      signups.set(ip,attempt)
+    }
+    const deny=error=>res.redirect(303,'/signup?error='+error)
+    if(++attempt.count>8)return deny('limit')
+    const {username,password,confirm}=req.body??{}
+    const name=typeof username==='string'?username.trim():''
+    if(password!==confirm)return deny('mismatch')
+    const error=await accounts.register(name,password)
+    if(error)return deny(error)
+    signIn(req,res,name.toLowerCase(),'/welcome')
+  })
+  app.post('/login',form,async(req,res)=>{
     const {username,password,next}=req.body??{}
-    const login=typeof username==='string'?username.trim():''
+    const name=typeof username==='string'?username.trim():''
+    const login=Object.hasOwn(users,name)?name:name.toLowerCase()
     const dest=destination(next)
     const deny=error=>res.redirect(303,'/login?'+new URLSearchParams({error,next:dest}))
-    const ip=production?req.headers['x-forwarded-for']?.split(',').at(-1).trim()||req.ip:req.ip
+    const ip=address(req)
     const now=Date.now()
     let attempt=attempts.get(ip)
     if(!attempt || attempt.until<=now){
@@ -54,16 +87,14 @@ export function auth(app,users,production,needsKey=()=>false){
     }
     if(attempt.count>=12)return deny('limit')
     const user=Object.hasOwn(users,login)?users[login]:null
-    const matches=timingSafeEqual(digest(typeof password==='string'?password:''),digest(user?.password??''))
-    if(!matches || !user){
-      attempt.count++
+    attempt.count++
+    const value=typeof password==='string'?password:''
+    const matches=user&&!user.registered?timingSafeEqual(digest(value),digest(user.password)):await accounts?.verify(login,value)
+    if(matches!==true || !user){
       return deny('invalid')
     }
     attempts.delete(ip)
-    sessions.delete(token(req))
-    const id=randomBytes(32).toString('hex')
-    sessions.set(id,{login,until:now+lifetime})
-    res.cookie(cookie,id,{...flags,maxAge:lifetime}).redirect(303,needsKey(login)?'/welcome':dest)
+    signIn(req,res,login,dest)
   })
   app.post('/logout',(req,res)=>{
     sessions.delete(token(req))

@@ -1,3 +1,4 @@
+import {accounts} from './accounts.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import express from 'express'
@@ -14,9 +15,12 @@ test('beta login, private binding, first import and restart',async t=>{
   const password='example-only-123456789'
   const users={alice:{password},bob:{password},existing:{password,key:'managed'}}
   const app=express()
-  auth(app,users,false,name=>!users[name].key)
+  const secret='test-only-key-material'.repeat(2)
+  const registry=await accounts(db,users,secret)
+  auth(app,users,false,name=>!users[name].key,registry)
   const queue=refreshQueue(name=>sync(db,name,users[name]))
-  await setupKeys(app,db,users,queue)
+  const scheduled=new Set()
+  await setupKeys(app,db,users,{...queue,schedule:login=>scheduled.add(login)})
   const server=app.listen(0,'127.0.0.1')
   t.after(()=>server.close())
   await new Promise(resolve=>server.once('listening',resolve))
@@ -53,8 +57,26 @@ test('beta login, private binding, first import and restart',async t=>{
   assert.equal(users.bob.key,undefined)
   const row=(await db.query('select sealed from orbit_keys')).rows[0]
   assert.ok(!row.sealed.includes(key))
+  const signup=(username,confirm=password,source=origin)=>request(origin+'/signup',{method:'POST',headers:{origin:source},body:new URLSearchParams({username,password,confirm}),redirect:'manual'})
+  assert.equal((await signup('newbie',password,'https://elsewhere.example')).status,403)
+  assert.equal((await signup('Newbie','wrong')).headers.get('location'),'/signup?error=mismatch')
+  assert.equal((await signup('ALICE')).headers.get('location'),'/signup?error=taken')
+  const signed=await signup('Newbie')
+  assert.equal(signed.headers.get('location'),'/welcome')
+  assert.equal((await signup('newbie')).headers.get('location'),'/signup?error=taken')
+  const cookie=signed.headers.get('set-cookie').split(';')[0]
+  assert.equal((await post(cookie,'newbie',key)).status,409)
+  assert.equal((await post(cookie,'newbie',key+'other')).status,202)
+  await queue.running.get('newbie')
+  assert.ok(scheduled.has('newbie'))
+  assert.equal(users.newbie.password,undefined)
+  assert.equal((await request(origin+'/login',{method:'POST',headers:{origin},body:new URLSearchParams({username:'newbie',password:'wrong'}),redirect:'manual'})).headers.has('set-cookie'),false)
+  await login('newbie')
   const restarted={alice:{password},bob:{password}}
+  const restored=await accounts(db,restarted,secret)
+  assert.equal(await restored.verify('newbie',password),true)
   await setupKeys(express(),db,restarted,queue)
+  assert.equal(restarted.newbie.key,key+'other')
   assert.equal(restarted.alice.key,key)
   assert.equal(restarted.bob.key,undefined)
   await login('alice')
