@@ -204,3 +204,13 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 
 .ia-result {margin-left:auto;border:1px solid currentColor;border-radius:5px;padding:4px 9px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#60dcb4}
 .ia-result.missed {color:#ff8989}
+
+.ia-score:empty {display:none}
+.ia-score>div {display:flex;justify-content:space-between;color:var(--ia-muted);font-size:11px}
+.ia-score>div:first-child {font-size:12px;color:var(--ia-ink)}
+.ia-score strong {color:var(--ia-accent)}
+.ia-score svg {display:block;width:100%;height:clamp(44px,7vh,70px);margin:4px 0}
+.ia-score + .ia-details {grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));column-gap:16px}
+.ia-score + .ia-details .ia-headline {flex-wrap:wrap;gap:2px 6px}
+.ia-score + .ia-details .ia-group {margin-top:8px;padding-top:7px}
+.ia-score + .ia-details .ia-line {padding:2px 0;gap:6px}

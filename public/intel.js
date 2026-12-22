@@ -75,9 +75,54 @@
       : '<div class="ia-note">None observed</div>';
     return `<div class="ia-group"><div class="ia-headline"><strong>${human(k)}</strong>${source(section)}</div>${content}</div>`;
   }
+  const scores = new Map();
+  async function loadScores(){
+    try {
+      const response = await fetch('/recon/data');
+      if(!response.ok) return;
+      const {snapshots} = await response.json();
+      snapshots.sort((a,b)=>a.sampled_at-b.sampled_at);
+      const latest = snapshots.at(-1);
+      for(const s of snapshots){
+        if(s.universe!==latest.universe || s.epoch!==latest.epoch) continue;
+        for(const p of s.players){
+          if(p.points==null || !Number.isFinite(Number(p.points))) continue;
+          if(!scores.has(p.player)) scores.set(p.player,[]);
+          scores.get(p.player).push({time:Number(s.sampled_at),points:Number(p.points)});
+        }
+      }
+      // The pointer may have crossed several rows while Recon was loading.
+      const slot = drawer.querySelector('.ia-score');
+      if(slot && selected) slot.innerHTML = scoreChart(data.targets[selected.dataset.iaIndex].owner);
+    } catch {
+      // Keep espionage usable when the public archive is unavailable.
+      scores.clear();
+    }
+  }
+  function scoreChart(owner){
+    const history = scores.get(owner);
+    if(!history?.length) return '';
+    const first = history[0], last = history.at(-1);
+    const label = `<div>Score history <strong>${fmt(last.points)} pts</strong></div>`;
+    if(history.length===1) return label;
+    const values = history.map(p=>p.points);
+    const low = Math.min(...values), high = Math.max(...values);
+    const span = last.time-first.time || 1;
+    const xy = history.map(p=>[
+      3+354*(p.time-first.time)/span,
+      high===low ? 30 : 56-52*(p.points-low)/(high-low)
+    ].map(n=>n.toFixed(1)));
+    const day = t=>new Date(t).toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric'});
+    return label+`<svg viewBox="0 0 360 60" preserveAspectRatio="none" role="img" aria-label="Score history from ${fmt(first.points)} to ${fmt(last.points)} points">
+      <path d="M3 4H357 M3 30H357 M3 56H357" stroke="var(--ia-line)"/>
+      <polyline points="${xy.join(' ')}" fill="none" stroke="#66c8b1" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      ${xy.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#d9b878"><title>${esc(date(history[i].time))}: ${fmt(values[i])} pts</title></circle>`).join('')}
+      </svg><div><span>${day(first.time)}</span><span>${day(last.time)}</span></div>`;
+  }
   function detail(t, sidebar=false) {
     return `<div class="ia-headline">${sidebar ? '<button type="button" data-fold aria-label="Close intelligence">→</button>' : ''}<div class="ia-life">${orb(t)}<div><strong>${title(t)}</strong><div class="ia-note">${esc(t.coords)} · <a href="${link(t.owner)}">${esc(t.player)}</a></div></div></div>
       ${sidebar ? '' : '<button aria-label="Close intelligence" type="button" data-ia-close>×</button>'}</div>
+      ${sidebar && root ? `<div class="ia-score">${scoreChart(t.owner)}</div>` : ''}
       <div class="ia-details">${fields.map(k=>section(t,k)).join('')}</div>`;
   }
 
@@ -425,6 +470,7 @@
   }
   if(root){
     if(view==='prime'){
+      loadScores();
       new ResizeObserver(alignHeader).observe($('#ia-content'));
       window.addEventListener('scroll',()=>{
         if($('#ia-content .ia-pan')) alignHeader();
