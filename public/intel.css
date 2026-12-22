@@ -30,6 +30,13 @@
 .ia-foot {display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 30px}
 .ia-board,.ia-profile,.ia-card,.ia-empty {background:var(--ia-panel);border:1px solid var(--ia-line);border-radius:11px}
 .ia-board {overflow:auto}
+#intel .ia-board:not(.ia-pan) {overflow:clip}
+#intel .ia-grid thead {
+  position:sticky;top:0;z-index:3;background:var(--ia-panel);
+  box-shadow:0 1px var(--ia-line),0 5px 10px #0002;
+}
+#intel .ia-pan thead {position:relative}
+#intel .ia-grid tbody tr {cursor:pointer}
 :is(#intel,.ia-inline) .ia-grid {width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:0}
 .ia-grid td,.ia-grid th {border:0;border-bottom:1px solid var(--ia-line);padding:13px 15px;vertical-align:middle;text-align:right}
 .ia-grid th {background:#0002;font-size:12px;letter-spacing:.025em;font-weight:500;color:var(--ia-muted)}

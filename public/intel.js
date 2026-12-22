@@ -123,9 +123,10 @@
     drawer.classList.add('open');
   }
   handle.onclick = ()=>inspect(selected,true);
-  document.addEventListener('pointermove',e=>{
+  const drawerRow = '.location-row[data-ia-index], .ia-grid tr[data-ia-index]';
+  function previewRow(e){
     if(e.pointerType!=='mouse' || drawer.classList.contains('locked')) return;
-    const row = e.target.closest('.location-row[data-ia-index]');
+    const row = e.target.closest(drawerRow);
     if(!row || e.target.closest('.location-owner,a') ||
        e.clientX >= document.documentElement.clientWidth-drawer.offsetWidth){
       if(drawer.classList.contains('open') && foldTimer===undefined)
@@ -134,10 +135,13 @@
     }
     if(row!==selected || !handle.hidden) inspect(row);
     else if(foldTimer!==undefined) cancelFold();
-  });
+  }
+  document.addEventListener('pointermove',previewRow);
+  // Scrolling can put another world under a stationary pointer.
+  if(root) document.addEventListener('pointerover',previewRow);
   // The original position button redraws the system, detaching the selected row.
   document.addEventListener('click',e=>{
-    const row = e.target.closest('.location-row[data-ia-index]');
+    const row = e.target.closest(drawerRow);
     if(!row || e.target.closest('.location-owner,a')) return;
     e.stopPropagation();
     inspect(row,true);
@@ -160,7 +164,7 @@
     pop.replaceChildren();
   }
   function show(node, pin=false) {
-    if (!node || node.closest('.location-row') || (!pin && pinned)) return;
+    if (!node || node.closest(drawerRow) || (!pin && pinned)) return;
     const t = data.targets[Number(node.dataset.iaIndex)];
     const group = node.dataset.iaPlayer ? byOwner.get(node.dataset.iaPlayer) : null;
     if (!t && !group) return;
@@ -216,7 +220,7 @@
   window.addEventListener('hashchange',hide);
 
   function world(t, expandable) {
-    return `<button type="button" class="ia-world" ${expandable ? 'aria-expanded="false"' : 'data-ia-index="'+t.index+'"'} aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}</small></span></button>`;
+    return `<button type="button" class="ia-world" ${expandable ? 'aria-expanded="false"' : ''} aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}</small></span></button>`;
   }
   function value(n,s) {
     return `${fmt(n)}<small>${s ? age(s.at) : 'Unknown'}</small>`;
@@ -265,7 +269,7 @@
           <span class="ia-bar" aria-hidden="true"><i style="width:${100*t.stock/max}%"></i><i style="width:${100*t.salvage/max}%"></i></span>`
       };
       const details = profileRow ? `<tr hidden><td colspan="${columns.length}"><div class="ia-details">${section(t,'fleet')}${section(t,'defenses')}</div></td></tr>` : '';
-      return `<tr${profileRow?' data-expand':''}>${columns.map(([k])=>`<td class="${['coords','player'].includes(k)?'ia-left':''}">${cells[k]}</td>`).join('')}</tr>${details}`;
+      return `<tr${profileRow?' data-expand':' data-ia-index="'+t.index+'"'}>${columns.map(([k])=>`<td class="${['coords','player'].includes(k)?'ia-left':''}">${cells[k]}</td>`).join('')}</tr>${details}`;
     }).join('');
     return `<div class="ia-board"><table class="ia-grid"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -289,7 +293,25 @@
       </section>`).join('');
   }
 
+  // The horizontal scroll container clips sticky positioning on narrow screens.
+  // Move the real header there so sorting and column widths stay in sync.
+  function alignHeader(){
+    const table = $('#ia-content table');
+    if(!table) return;
+    const board = table.parentElement;
+    const wide = table.offsetWidth > board.clientWidth;
+    board.classList.toggle('ia-pan',wide);
+    const head = table.tHead;
+    if(!wide){
+      head.style.transform = '';
+      return;
+    }
+    const {top,height} = table.getBoundingClientRect();
+    const offset = Math.max(0,Math.min(-top,height-head.offsetHeight));
+    head.style.transform = 'translateY('+offset+'px)';
+  }
   function draw() {
+    fold(true);
     hide();
     const term = $('#ia-query').value.trim().toLowerCase().replace(/[[\]]/g,'');
     const origin = $('#ia-origin').value.trim().replace(/[[\]]/g,'');
@@ -326,6 +348,7 @@
       html = table(targets,view);
     }
     $('#ia-content').innerHTML = html;
+    alignHeader();
   }
 
   // Recon is public. Hydrate separate, private hints only after an authenticated
@@ -401,6 +424,12 @@
     }
   }
   if(root){
+    if(view==='prime'){
+      new ResizeObserver(alignHeader).observe($('#ia-content'));
+      window.addEventListener('scroll',()=>{
+        if($('#ia-content .ia-pan')) alignHeader();
+      },{passive:true});
+    }
     document.title=(view==='phalanx'?'Phalanx':'Prime Targets')+' · Orbit Archives';
     document.querySelector('.ia-switch a[href$="'+view+'"]').setAttribute('aria-current','page');
     $('#ia-query').value = requestedPlayer || '';
@@ -440,6 +469,7 @@
         hide();
         if(!root)clearRecon();
         if (root) {
+          fold(true);
           $('#ia-state').textContent='Private intelligence';
           $('#ia-content').innerHTML = empty('Sign in to view intelligence','Connect your Orbit account to see your own observations.');
         }
