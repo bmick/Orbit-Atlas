@@ -337,15 +337,37 @@
     return scan.rows.some(row=>!Array.isArray(row.ships) || !row.ships.length ||
       row.ships.some(ship=>ship.ship_type!=='EspionageProbe' && Number(ship.count)!==0));
   }
+  const recentFlightWindow = 24 * hour;
+  function playerFlights(owner) {
+    const cutoff = Date.now() - recentFlightWindow;
+    const matches = [];
+    for (const scan of data.flights) {
+      const rows = scan.rows.filter(row => row.owner?.id === owner &&
+        Number(row.deadline?.at) > cutoff && hasFleetActivity({rows:[row]}));
+      if (rows.length) matches.push({...scan,rows});
+    }
+    return matches.length
+      ? `<div data-player-flights><div class="ia-label">Phalanx</div>${scans(matches)}</div>`
+      : '';
+  }
   let landingTimer;
   function updateLandings() {
     clearTimeout(landingTimer);
     const now = Date.now();
     let next = Infinity;
-    for (const row of document.querySelectorAll('#ia-content [data-landing]')) {
+    for (const row of document.querySelectorAll('#ia-content [data-landing], [data-player-flights] [data-landing]')) {
       const at = Number(row.dataset.landing);
       row.classList.toggle('ia-landed', at <= now);
       if (at > now) next = Math.min(next, at);
+      else if (!root) {
+        const expires = at + recentFlightWindow;
+        if (expires > now) next = Math.min(next, expires);
+        else {
+          const group = row.closest('[data-player-flights]');
+          row.remove();
+          if (group && !group.querySelector('[data-landing]')) group.remove();
+        }
+      }
     }
     if (next < Infinity) landingTimer = setTimeout(updateLandings, Math.min(next-now, 2147483647));
   }
@@ -516,9 +538,12 @@
     }
     for(const panel of container.querySelectorAll('[data-ia-profile]:empty')){
       const list=(byOwner.get(panel.dataset.iaOwner)||[]).filter(t=>t.kind==='moon'||panel.dataset.iaWorlds.split(',').includes(t.id));
-      if(!list.length)continue;
+      const flights=playerFlights(panel.dataset.iaOwner);
+      if(!list.length && !flights)continue;
       panel.className='ia-inline';
-      panel.innerHTML='<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list)+table(list,'profile');
+      const intel=list.length ? '<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list)+table(list,'profile') : '';
+      panel.innerHTML=flights+intel;
+      if(flights)updateLandings();
     }
   }
   if(root){
@@ -550,6 +575,7 @@
     };
   }
   function clearRecon(){
+    clearTimeout(landingTimer);
     fold(true);
     observer.disconnect();
     for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
