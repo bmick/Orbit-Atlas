@@ -1,0 +1,33 @@
+.atlas-account{margin-left:auto;flex:none}
+.atlas-account form{display:flex;align-items:center;gap:12px;margin:0}
+.atlas-account span{color:#bfcedc;max-width:10em;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.atlas-account a,#nav .atlas-account a,.atlas-account button,#login button{
+ display:inline-block;background:#eac887;color:#091522;border:1px solid #eac887;border-radius:8px;
+ padding:9px 16px;font:650 14px/1.3 system-ui;text-decoration:none;white-space:nowrap;cursor:pointer}
+.atlas-account button{background:transparent;color:#eac887}
+.atlas-account :is(a,button):hover,#nav .atlas-account a:hover,#login button:hover{background:#ffe1a9;color:#091522}
+header:has(.atlas-account)>.status{margin-left:auto}
+header>.status+.atlas-account{margin-left:0}
+.login-page main{width:min(92%,420px);padding-top:clamp(36px,14vh,160px)}
+.login-page .home{text-decoration:none;font-size:14px}
+#login{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,36px);box-shadow:0 22px 70px #0004}
+#login h1{font: bold 29px Georgia;margin:14px 0 26px}
+#login label{display:block;margin:16px 0;color:#c5d5e4}
+#login input,#login button{display:block;width:100%;padding:13px;border-radius:8px}
+#login input{margin-top:6px;background:var(--bg);border:1px solid #41566b;color:white}
+#login input:focus{outline:2px solid var(--cyan)}
+#login button{margin-top:24px;font-size:16px}
+#login [role=alert]{color:#ffa69c}
+@media(max-width:1050px){
+ #nav nav{display:flex;flex-wrap:wrap;gap:4px;padding-top:12px}
+ #nav nav>div{order:3;width:100%}
+ #nav nav>div a{padding:12px 0}
+}
+@media(max-width:680px){
+ header>.status:has(+.atlas-account){display:none}
+ header:has(>.atlas-account){gap:6px}
+ .atlas-account form{gap:6px}
+ .atlas-account span{max-width:5em;font-size:12px}
+ .atlas-account a,.atlas-account button{padding:8px 10px}
+}
+@media(max-width:420px){.atlas-account span{display:none}}

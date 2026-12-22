@@ -14,7 +14,7 @@ Open [localhost:3010](http://127.0.0.1:3010). First startup seeds the database; 
 
     {"reader":{"universe":"d0cc4915-5e59-4b1b-a223-df1e2048ef18","password":"REPLACE WITH A UNIQUE RANDOM PASSWORD","key":"REPLACE WITH NEW READ-ONLY KEY"}}
 
-Use a new unique random Atlas password (at least 16 characters) and a new Orbit key per user. Revoke any keys previously pasted in chat. Only a trusted operator should administer this pilot. Use HTTPS. This is HTTP Basic authentication with operator-provisioned users, not open registration. Don't reuse a login for a different empire or epoch. Do not enable extra instances until the private importer has distributed job leases. A binding change stops the import; manually configure a new login for a new season. Production needs DATABASE_URL (supplied by Render). Check /health, then /recon/latest and the database table atlas_public_runs. Verify new timestamps after the next scheduled collection. Do not turn off an existing writer until migration is verified.
+Use a new unique random Atlas password (at least 16 characters) and a new Orbit key per user. Revoke any keys previously pasted in chat. Only a trusted operator should administer this pilot. Use HTTPS. Click Log in and use the Atlas username and password. Accounts are operator-provisioned; add separate entries to ATLAS_USERS for additional players. Sessions expire after 24 hours or a server restart. Log out before switching users. Don't reuse a login for a different empire or epoch. Do not enable extra instances until the private importer has distributed job leases. A binding change stops the import; manually configure a new login for a new season. Production needs DATABASE_URL (supplied by Render). Check /health, then /recon/latest and the database table atlas_public_runs. Verify new timestamps after the next scheduled collection. Do not turn off an existing writer until migration is verified.
 
 ## Features and limits
 
@@ -27,4 +27,4 @@ Use a new unique random Atlas password (at least 16 characters) and a new Orbit 
 
 ## Verification
 
-Run `npm test` for the data model, scope isolation, expiry, public seed migration, scheduling, rate limits and rollover. For a deployment smoke test, confirm public pages work signed out, private endpoints return 401, and only the expected player's records appear after login. Keep the original Recon instance available as a fallback.
+Run `npm test` for the data model, scope isolation, expiry, public seed migration, scheduling, rate limits and rollover. For a deployment smoke test, confirm public pages work signed out, private pages redirect to login and private APIs return 401, and only the expected player's records appear after login. Keep the original Recon instance available as a fallback.

@@ -1,5 +1,5 @@
 import express from 'express'
-import {timingSafeEqual,createHash} from 'node:crypto'
+import {auth} from './auth.mjs'
 import {mkdir} from 'node:fs/promises'
 import {init,load,sync} from './store.mjs'
 import {haul,intel} from './model.mjs'
@@ -19,7 +19,7 @@ await purge()
 setInterval(()=>purge().catch(()=>console.error('Retention job failed')),60000).unref()
 app.use((req,res,next)=>{
  if(!production&&!['localhost','127.0.0.1','[::1]'].includes(req.hostname))return res.sendStatus(403)
- res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'})
+ res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY'})
  next()
 })
 app.get('/health',async(req,res)=>{await db.query('SELECT 1');res.send('ok')})
@@ -27,20 +27,8 @@ await mount(app,db)
 app.get('/',(req,res)=>res.redirect('/recon/'))
 
 const running=new Set(),paused=new Set(),retry=new Map()
-const digest=x=>createHash('sha256').update(x).digest()
-app.use(['/api','/haul','/haul.html','/intel','/intel.html'],(req,res,next)=>{
- res.set('Cache-Control','private, no-store')
- if(!Object.keys(users).length)return res.status(401).send('Private views require a configured Orbit connection. Public rankings: /recon/')
- const auth=req.headers.authorization||''
- const s=auth.startsWith('Basic ')?Buffer.from(auth.slice(6),'base64').toString():''
- const split=s.indexOf(':'),login=s.slice(0,split)
- if(split>0&&Object.hasOwn(users,login)&&timingSafeEqual(digest(users[login].password),digest(s.slice(split+1)))){
-  req.login=login;return next()
- }
- if(!req.headers['x-atlas-overlay'])res.set('WWW-Authenticate','Basic realm="Orbit Atlas"')
- res.sendStatus(401)
-})
-app.use(express.static('public',{extensions:['html']}))
+auth(app,users,production)
+app.get(/\.(css|js)$/,express.static('public'))
 for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  const login=req.login,c=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
  const items=c?await load(db,c.scope,type==='haul'):[]
