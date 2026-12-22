@@ -43,9 +43,34 @@
   let order = view==='prime' ? 'score' : 'at', direction = -1;
   const byId = new Map();
 
+  // Orbit's report-buildings and report-research order differs from the catalog.
+  const lunar = ['LunarBase','SensorPhalanx','JumpGate'];
+  const reportOrder = {
+    buildings: [
+      'MetalMine','CrystalMine','DeuteriumSynthesizer',
+      'SolarPlant','FusionReactor',
+      'MetalStorage','CrystalStorage','DeuteriumTank',
+      'RoboticsFactory','NaniteFactory','Shipyard','ResearchLab',
+      'Terraformer','MissileSilo','AllianceDepot',...lunar
+    ],
+    research: [
+      'WeaponsTechnology','ShieldingTechnology','ArmourTechnology','EspionageTechnology',
+      'CombustionDrive','ImpulseDrive','HyperspaceDrive',
+      'EnergyTechnology','LaserTechnology','IonTechnology','HyperspaceTechnology','PlasmaTechnology',
+      'ComputerTechnology','Astrophysics','IntergalacticResearchNetwork','GravitonTechnology'
+    ]
+  };
+  function reportRows(kind,k,data) {
+    const rows=Object.entries(data).filter(([,n])=>k==='resources'||n>0);
+    const order=reportOrder[k];
+    if(!order)return rows;
+    const rank=id=>order.includes(id)?order.indexOf(id):order.length;
+    return rows.filter(([id])=>kind!=='planet'||k!=='buildings'||!lunar.includes(id))
+      .sort(([a],[b])=>rank(a)-rank(b)||(a<b?-1:a>b?1:0));
+  }
   function section(t, k) {
     const section = t[k];
-    const rows = section && Object.entries(section.data).filter(([,n])=>k==='resources' || n>0);
+    const rows = section && reportRows(t.kind,k,section.data);
     const content = !rows ? '' : rows.length
       ? rows.map(([name,n])=>`<div class="ia-line"><span>${human(name)}</span><b>${fmt(n)}</b></div>`).join('')
       : '<div class="ia-note">None observed</div>';
