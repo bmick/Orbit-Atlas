@@ -323,6 +323,11 @@
     const c = point?.coordinates;
     return c ? `${esc(c.galaxy)}:${esc(c.system)}:${esc(c.position)}${point.kind==='Moon'?' ☾':''}` : '??';
   }
+  function hasFleetActivity(scan) {
+    // A hidden manifest may contain a fleet. Only suppress confirmed quiet scans.
+    return scan.rows.some(row=>!Array.isArray(row.ships) || !row.ships.length ||
+      row.ships.some(ship=>ship.ship_type!=='EspionageProbe' && Number(ship.count)!==0));
+  }
   function scans(list) {
     return list.slice().sort((a,b)=>b.at-a.at).map(scan=>`<section class="ia-card">
       <div class="ia-headline"><strong>${esc(scan.coords)}${scan.by==='Alliance'?' · Alliance':''}</strong><span class="ia-note">${esc(date(scan.at))} · ${age(scan.at)}</span></div>
@@ -364,9 +369,10 @@
     const radius = $('#ia-radius').value;
     const hours = +$('#ia-age').value;
     const flightView = view==='phalanx';
+    const hideQuiet = flightView && !$('#ia-show-all-scans').checked;
     const cutoff = Date.now() - (hours || (flightView ? 7 : 28)*24)*hour;
     const targets = (flightView ? data.flights : data.targets).filter(t=>{
-      if (t.at < cutoff) return false;
+      if (t.at < cutoff || (hideQuiet && !hasFleetActivity(t))) return false;
       if (requestedPlayer && term===requestedPlayer.toLowerCase() && view==='player' && requestedPlayer!==t.player) return false;
       const [tg,ts] = t.coords.split(':').map(Number);
       if (origin && (tg!==g || (s && radius && Math.abs(s-ts)>Number(radius)))) return false;
@@ -479,9 +485,11 @@
     document.title=(view==='phalanx'?'Phalanx':'Prime Targets')+' · Orbit Archives';
     document.querySelector('.ia-switch a[href$="'+view+'"]').setAttribute('aria-current','page');
     $('#ia-query').value = requestedPlayer || '';
+    $('#ia-scan-options').hidden = view!=='phalanx';
     $('#ia-tools').addEventListener('input',draw);
     $('#ia-reset').onclick = ()=>{
-      for (const input of document.querySelectorAll('#ia-tools input')) input.value = '';
+      for (const input of document.querySelectorAll('#ia-tools input:not([type=checkbox])')) input.value = '';
+      $('#ia-show-all-scans').checked = false;
       $('#ia-age').value='0';
       if (params.has('player')) history.replaceState(null,'','/intel?view='+view);
       draw();
