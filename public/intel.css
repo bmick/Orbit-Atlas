@@ -97,17 +97,22 @@
 .ia-inline .ia-label {margin-bottom:8px}
 .ia-jump {display:inline-flex;align-items:center;gap:6px;color:var(--ia-accent,#ecc67d);border:0;background:none;font:inherit;font-size:12px;cursor:pointer}
 .ia-jump:before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.ia-flight {--arrival:#78e2b1;--ships:#85bdff}
+.ia-route {font-size:14px;font-weight:400;overflow-wrap:anywhere}
+.ia-flight {--destination:#ffb36b;--arrival:#78e2b1;--ships:#85bdff}
 .ia-event {border-top:1px solid var(--ia-line);padding-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
 .ia-arrival,.ia-manifest {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:13px}
-.ia-arrival span {color:var(--ia-muted)}
+.ia-arrival span {color:var(--ia-ink)}
+.ia-arrival .ia-destination {color:var(--destination);white-space:nowrap}
+@media(min-width:761px){
+  .ia-arrival {display:grid;grid-template-columns:64px 100px 218px}
+}
 .ia-arrival strong {color:var(--arrival);font-size:19px}
 .ia-manifest {flex:1 1 320px}
 .ia-manifest strong {color:var(--ships);font-size:18px}
 .ia-manifest span {overflow-wrap:anywhere}
 @media(max-width:600px){
   .ia-arrival {gap:4px 10px}
-  .ia-arrival span {width:100%}
+  .ia-arrival span {margin-right:2px}
   .ia-arrival strong {font-size:17px}
 }
 @media(max-width:760px){
@@ -214,7 +219,7 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 
 .ia-result {margin-left:auto;border:1px solid currentColor;border-radius:5px;padding:4px 9px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#60dcb4}
 .ia-result.missed {color:#ff8989}
-.ia-flight.ia-landed {--arrival:#abb6bf;--ships:#a4b0bd}
+.ia-flight.ia-landed {--destination:#abb6bf;--ia-ink:#a4abb4;--arrival:#abb6bf;--ships:#a4b0bd}
 .ia-landed .ia-result {filter:saturate(.55)}
 .ia-card.ia-landed {
   background:#191e25;border-color:#30363d;color:#a4abb4;--ia-muted:#949da7;

@@ -367,10 +367,10 @@
       const manifest = Array.isArray(row.ships) ? row.ships.map(s=>
         `<span><strong>${fmt(s.count)}</strong> ${human(s.ship_type)}</span>`).join('') : '';
       return `<section class="ia-card ia-flight"${at ? ` data-landing="${at}"` : ''}>
-        <div class="ia-headline"><strong>${esc(row.owner?.name || '??')} · ${esc(row.mission || row.kind)} · ${esc(row.phase)} · ${from} → ${to}</strong>${observed}</div>
+        <div class="ia-headline"><span class="ia-route">${esc(row.owner?.name || '??')} · ${esc(row.mission || row.kind)} · ${esc(row.phase)} · ${from} → ${to}</span>${observed}</div>
         <div class="ia-event">
           <div class="ia-arrival"><span>${esc(row.deadline?.kind || 'Arrival')}</span>
-            <strong>${at ? esc(date(at)) : '??'}</strong><strong>${to}</strong></div>
+            <strong class="ia-destination">${to}</strong><strong>${at ? esc(date(at)) : '??'}</strong></div>
           <div class="ia-manifest">${manifest || '??'}</div>
           ${['crashed','missed'].includes(row.intercept)?`<strong class="ia-result ${row.intercept}">${row.intercept}</strong>`:''}
         </div>
