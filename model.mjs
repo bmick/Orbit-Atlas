@@ -30,6 +30,48 @@ export function haul(reports,player){
  }
  return rows.sort((a,b)=>b.at-a.at)
 }
+function flightKey(row){
+ const {effective_origin:from,effective_destination:to}=row.endpoints??{}
+ if(!row.owner?.id||!from?.coordinates||!to?.coordinates||!row.deadline?.at||
+    !row.mission||!row.phase||!row.ships?.length)return
+ const endpoint=p=>p && [p.kind,p.body,coords(p.coordinates)]
+ return JSON.stringify([row.owner.id,row.mission,row.phase,row.deadline.kind,row.deadline.at,
+  endpoint(from),endpoint(to),endpoint(row.endpoints.original_origin),endpoint(row.endpoints.original_destination),
+  row.ships.map(s=>[s.ship_type,String(s.count)]).sort()])
+}
+function salvageEstimate(ships){
+ if(!ships?.length)return null
+ const fleet=Object.create(null)
+ for(const s of ships){
+  const n=Number(s.count)
+  if(s.count==null||!Number.isSafeInteger(n)||n<0)return null
+  fleet[s.ship_type]=(fleet[s.ship_type]??0)+n
+ }
+ const field=debris(fleet)
+ if(!field)return null
+ const total=field.metal+field.crystal+field.deuterium
+ return {...field,total,recyclers:Math.ceil(total/20000)}
+}
+function latestFlights(scans){
+ const seen=new Map(), result=[]
+ for(const scan of scans.sort((a,b)=>b.at-a.at)){
+  // Match across scans only. A pair flying together can have identical manifests.
+  const occurrences=new Map()
+  const rows=scan.rows.filter(row=>{
+   const key=flightKey(row)
+   if(key){
+    const n=(occurrences.get(key)??0)+1
+    occurrences.set(key,n)
+    if(n<=(seen.get(key)??0))return false
+    seen.set(key,n)
+   }
+   if(row.ships)row.estimate=salvageEstimate(row.ships)
+   return true
+  })
+  if(rows.length||!scan.rows.length)result.push({...scan,rows})
+ }
+ return result
+}
 // Match a timed intercept, not an unrelated raid later that day.
 function markIntercepts(flights,reports,player,now){
  if(!player)return
@@ -45,10 +87,10 @@ function markIntercepts(flights,reports,player,now){
     p.target&&coords(p.target)===coords(dest.coordinates)&&
     p.participants.some(a=>a.side==='Defender'&&a.owner===owner))
   if(!combat)continue
-  // Multiple scans of the same flight must not multiply the ships required.
+  // Fully identified flights have already been deduplicated; preserve simultaneous twins.
   if(!matches.has(combat))matches.set(combat,new Map())
   const group=matches.get(combat)
-  const key=JSON.stringify([owner,eta,row.endpoints.effective_origin?.body,row.ships])
+  const key=flightKey(row) ? row : JSON.stringify([owner,eta,row.endpoints.effective_origin?.body,row.ships])
   if(!group.has(key))group.set(key,[])
   group.get(key).push(row)
  }
@@ -140,6 +182,7 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
   }
  }
  const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))
- markIntercepts(flights,reports,player,now)
- return {targets,flights}
+ const latest=latestFlights(flights)
+ markIntercepts(latest,reports,player,now)
+ return {targets,flights:latest}
 }

@@ -98,3 +98,18 @@ test('private fleet lead survives expiry until a matching score loss; a later sc
   assert.equal((await readIntel(db,scope,[fresh],null,now+3*day)).targets[0].lastFleet.at,now+2*day)
  }finally{await db.close()}
 })
+
+test('Phalanx keeps latest observation per flight, simultaneous twins and true blank scans',()=>{
+ const origin={coordinates:{...coordinates,system:1},kind:'Planet'}
+ const row={owner:{id:'P'},mission:'Deploy',phase:'Outbound',deadline:{at:now+1000},
+  endpoints:{effective_origin:origin,effective_destination:{coordinates,kind:'Planet'}},
+  ships:[{ship_type:'SmallCargo',count:'1000'},{ship_type:'LargeCargo',count:'200'},{ship_type:'EspionageProbe',count:'3'}]}
+ const scan=(at,rows)=>({header:{},payload:{kind:'Phalanx',observation:{report:{at,target:{coordinates},rows}}}})
+ const latest={...row,ships:row.ships.slice().reverse()}
+ const reports=[scan(now-300,[row,row]),scan(now-100,[latest,latest]),scan(now-200,[row,{...row,deadline:{at:now+2000}}]),scan(now-50,[])]
+ const {flights}=intel(reports,now)
+ assert.deepEqual(flights.map(f=>[f.at,f.rows.length]),[[now-50,0],[now-100,2],[now-200,1]])
+ assert.deepEqual(flights[1].rows[0].estimate,{metal:1600000,crystal:1601500,deuterium:0,total:3201500,recyclers:161})
+ const unknown=scan(now,[{...row,ships:[{ship_type:'Unpriced',count:1}]},{...row,ships:[]}])
+ assert.deepEqual(intel([unknown],now).flights[0].rows.map(r=>r.estimate),[null,null])
+})
