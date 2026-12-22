@@ -25,7 +25,7 @@ export async function load(db,scope,haul){
    ORDER BY r.at DESC, personal DESC`,[scope,Date.now()])
  return rows.map(r=>({...r.body,source:r.personal?'You':'Alliance'}))
 }
-export async function sync(db,login,user,latestOnly=false){
+export async function bind(db,login,user,setup=false){
  const prev=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
  if(prev?.retry>Date.now())return {retry:Number(prev.retry)}
  if(!/^[a-f0-9-]{36}$/.test(user.universe))throw Error('Invalid universe')
@@ -35,17 +35,26 @@ export async function sync(db,login,user,latestOnly=false){
    headers:{authorization:'Bearer '+user.key,'content-type':'application/json'},body:body?JSON.stringify(body):undefined})
   if(!r.ok){
    const s=r.headers.get('retry-after')
-   const retry=Math.max(Date.now()+300000,Number(s)>0?Date.now()+Number(s)*1000:Date.parse(s)||0)
-   await db.query('UPDATE connections SET retry=$1 WHERE login=$2',[retry,login])
-   throw Object.assign(Error('Orbit error'),{status:r.status,retry})
+   const retryAfter=Number(s)>0?Date.now()+Number(s)*1000:Date.parse(s)||0
+   const retry=Math.max(Date.now()+300000,retryAfter)
+   if(!setup)await db.query('UPDATE connections SET retry=$1 WHERE login=$2',[[401,403].includes(r.status)?retryAfter:retry,login])
+   throw Object.assign(Error('Orbit error'),{status:r.status,retry,retryAfter})
   }
   return r.json()
  }
  const {binding:b}=await call('binding?request_id='+randomUUID())
  if(b.universe!==user.universe||!b.epoch||!b.player)throw Error('Binding mismatch')
  const scope=[b.universe,b.epoch,b.player].join('/')
- if(prev&&prev.scope!==scope)throw Error('Changed binding: use a new season login')
+ if(prev&&prev.scope!==scope)throw Object.assign(Error('Changed binding: use a new season login'),{status:409})
  await db.query('INSERT INTO connections(login,scope,player) VALUES($1,$2,$3) ON CONFLICT(login) DO NOTHING',[login,scope,b.player])
+ if((await db.query('SELECT scope FROM connections WHERE login=$1',[login])).rows[0]?.scope!==scope)throw Object.assign(Error('Changed binding'),{status:409})
+ return {prev,scope,b,call}
+}
+export async function sync(db,login,user,latestOnly=false){
+ if(!user.key)return
+ const binding=await bind(db,login,user)
+ if(binding.retry)return binding
+ const {prev,scope,b,call}=binding
  const ctx=()=>({binding:b,request_id:randomUUID()})
  async function page(cursor){
   const {data}=await call('reports',{context:ctx(),cursor,kind:null,limit:50,include_hidden:true})

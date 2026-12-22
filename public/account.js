@@ -18,9 +18,10 @@
       account.innerHTML=`<button id="pull" aria-label="Pull fresh data" title="Pull fresh data">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg><span>Pull fresh data</span></button>
         <details><summary aria-label="Account"><b></b></summary>
-          <form method="post" action="/logout"><strong></strong><button>Log out</button></form>
+          <form method="post" action="/logout"><strong></strong><a href="/welcome">Orbit API key</a><button>Log out</button></form>
         </details><output hidden></output>`
       const menu=account.querySelector('details'),pull=account.querySelector('#pull'),result=account.querySelector('output')
+      if(location.pathname.startsWith('/welcome'))pull.hidden=true
       menu.querySelector('b').textContent=login.slice(0,2).toUpperCase()
       menu.querySelector('strong').textContent=login
       document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
@@ -37,6 +38,7 @@
           if(r.status===401)return location.reload()
           const state=await r.json()
           if(!r.ok){
+            if(state.setup)return location.assign('/welcome')
             result.textContent=state.retry?'Try again after '+new Date(state.retry).toLocaleTimeString():state.paused?'Check your Orbit API key.':'Could not pull reports.'
           }else{
             window.dispatchEvent(new Event('atlas-refresh'))

@@ -1,3 +1,4 @@
+import {setupKeys} from './keys.mjs'
 import express from 'express'
 import {auth} from './auth.mjs'
 import {mkdir} from 'node:fs/promises'
@@ -28,12 +29,14 @@ await mount(app,db)
 app.get('/',(req,res)=>res.redirect('/recon/'))
 
 const {running,paused,run,pull}=refreshQueue((login,manual)=>sync(db,login,users[login],manual))
-auth(app,users,production)
+auth(app,users,production,login=>!users[login].key)
+await setupKeys(app,db,users,{run,paused})
+app.use('/api',(req,res,next)=>users[req.login].key?next():res.status(409).json({setup:true}))
 app.post('/api/refresh',async(req,res)=>{
  const state=await pull(req.login)
  res.status(state.paused?403:state.retry?429:state.failed?502:200).json(state)
 })
-app.get(/\.(css|js)$/,express.static('public'))
+app.get(/\.(css|js|webp)$/,express.static('public'))
 for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  const login=req.login,c=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
  const items=c?await load(db,c.scope,type==='haul'):[]

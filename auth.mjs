@@ -9,13 +9,13 @@ const loginPage=fileURLToPath(new URL('./login.html',import.meta.url))
 function destination(value){
   try {
     const url=new URL(value,'https://atlas.invalid')
-    if(url.origin==='https://atlas.invalid' && ['/haul','/intel','/recon/'].includes(url.pathname))
+    if(url.origin==='https://atlas.invalid' && ['/haul','/intel','/recon/','/welcome'].includes(url.pathname))
       return url.pathname+url.search+url.hash
   } catch {}
   return '/haul'
 }
 
-export function auth(app,users,production){
+export function auth(app,users,production,needsKey=()=>false){
   // One Render instance. Restarting it also revokes outstanding sessions.
   const sessions=new Map(), attempts=new Map()
   const cookie=production?'__Host-atlas':'atlas'
@@ -25,7 +25,7 @@ export function auth(app,users,production){
     for(const map of [sessions,attempts])
       for(const [key,row] of map)if(row.until<=Date.now())map.delete(key)
   },60000).unref()
-  app.use(['/login','/logout','/session','/api','/haul','/intel','/haul.html','/intel.html'],(req,res,next)=>{
+  app.use(['/welcome','/welcome.html','/login','/logout','/session','/api','/haul','/intel','/haul.html','/intel.html'],(req,res,next)=>{
     res.set('Cache-Control','private, no-store')
     const session=sessions.get(token(req))
     if(session?.until>Date.now())req.login=session.login
@@ -35,6 +35,7 @@ export function auth(app,users,production){
   })
   app.get('/session',(req,res)=>res.json({login:req.login??null}))
   app.get('/login',(req,res)=>{
+    if(req.login&&needsKey(req.login))return res.redirect('/welcome')
     if(req.login)return res.redirect(destination(req.query.next))
     res.set('Content-Security-Policy',"default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
     res.sendFile(loginPage)
@@ -62,16 +63,18 @@ export function auth(app,users,production){
     sessions.delete(token(req))
     const id=randomBytes(32).toString('hex')
     sessions.set(id,{login,until:now+lifetime})
-    res.cookie(cookie,id,{...flags,maxAge:lifetime}).redirect(303,dest)
+    res.cookie(cookie,id,{...flags,maxAge:lifetime}).redirect(303,needsKey(login)?'/welcome':dest)
   })
   app.post('/logout',(req,res)=>{
     sessions.delete(token(req))
     res.clearCookie(cookie,flags).redirect(303,'/recon/')
   })
   app.use('/api',(req,res,next)=>req.login?next():res.sendStatus(401))
-  for(const page of ['haul','intel']){
+  for(const page of ['haul','intel','welcome']){
     app.get(['/'+page,'/'+page+'.html'],(req,res)=>{
       if(!req.login)return res.redirect('/login?next='+encodeURIComponent('/'+page+new URL(req.originalUrl,'http://localhost').search))
+      if(page!=='welcome'&&needsKey(req.login))return res.redirect('/welcome')
+      if(page==='welcome')res.set('Content-Security-Policy',"default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
       res.sendFile(fileURLToPath(new URL('./public/'+page+'.html',import.meta.url)))
     })
   }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome · Orbit Archives</title>
+<link rel="icon" href="/recon/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/atlas.css">
+<link rel="stylesheet" href="/account.css">
+<link rel="stylesheet" href="/welcome.css">
+<script defer src="/nav.js"></script>
+<script defer src="/account.js"></script>
+<script defer src="/welcome.js"></script>
+</head>
+<body>
+<header id="nav"></header>
+<main id="welcome">
+<h1>Welcome to Orbit Archives</h1>
+<form id="connect" method="post" action="/api/connection" autocomplete="off">
+<label for="key">Orbit API key</label>
+<div class="entry">
+<input id="key" type="password" placeholder="orbit_key_…" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" disabled>
+<button disabled>Connect &amp; import reports</button>
+</div>
+<p id="status" role="status">Checking your account…</p>
+</form>
+<h2>Get a read-only key in <a href="https://orbitimperium.com/" target="_blank" rel="noopener noreferrer">Orbit Imperium ↗</a></h2>
+<ol>
+<li><h3>Open Settings</h3><p>In Andromeda, open your profile menu and choose <b>Settings</b>.</p>
+<div class="shot menu"><img src="/guide-menu.webp" alt="Orbit profile menu with Settings below Rewards"></div></li>
+<li><h3>Find API keys</h3><p>Under <b>Account</b>, select <b>API keys</b>.</p>
+<div class="shot settings"><img src="/guide-settings.webp" alt="Account menu with API keys selected below Account &amp; session"></div></li>
+<li><h3>Create and copy your key</h3><p>Name it <b>OrbitArchives</b> and select <b>Create key</b>. Copy the new key and <a href="#key">paste it above</a>.</p>
+<div class="shot create"><img src="/guide-create.webp" alt="Key name OrbitArchives beside the Create key button"></div></li>
+</ol>
+</main>
+</body></html>
