@@ -35,8 +35,13 @@
         From <input id="ia-origin" type="text" inputmode="text" aria-label="Origin galaxy and system" placeholder="1:53" maxlength="18">
         ± <input id="ia-radius" type="number" min="0" max="99999" placeholder="∞" aria-label="Maximum distance in systems">
       </label>
+      <div id="ia-prime-actions" hidden>
+        <button type="button" id="ia-filter-toggle" aria-expanded="false" aria-controls="ia-limits">Filters</button>
+        <button type="button" id="ia-easy">Easy targets</button>
+      </div>
       <button id="ia-reset" type="button">Reset</button>
     </div>
+    <div id="ia-limits" hidden></div>
     <label id="ia-scan-options" hidden>
       <input type="checkbox" id="ia-show-all-scans" autocomplete="off"> Show empty and probe-only scans
     </label>

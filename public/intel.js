@@ -428,6 +428,51 @@
     const offset = Math.max(0,Math.min(-top,height-head.offsetHeight));
     head.style.transform = 'translateY('+offset+'px)';
   }
+  const numericColumns = {score:'Target value', stock:'Resources', salvage:'Fleet debris', ships:'Ships', forts:'Defenses'};
+  const comparisons = {
+    '<':(a,b)=>a<b, '≤':(a,b)=>a<=b, '=':(a,b)=>a===b, '≥':(a,b)=>a>=b, '>':(a,b)=>a>b
+  };
+  function expandFilters(open) {
+    $('#ia-limits').hidden=!open;
+    $('#ia-filter-toggle').setAttribute('aria-expanded',String(open));
+  }
+  function setupLimits() {
+    $('#ia-prime-actions').hidden=false;
+    $('#ia-limits').innerHTML=Object.entries(numericColumns).map(([key,label])=>{
+      const initial=key==='ships'||key==='forts' ? '<' : '≥';
+      const options=Object.keys(comparisons).map(op=>
+        `<option${op===initial?' selected':''}>${esc(op)}</option>`).join('');
+      return `<div class="ia-limit" data-key="${key}">
+        <label for="limit-${key}">${label}</label>
+        <select aria-label="${label} comparison">${options}</select>
+        <input id="limit-${key}" type="number" inputmode="numeric" min="0" step="1" placeholder="Any" autocomplete="off">
+      </div>`;
+    }).join('');
+    $('#ia-filter-toggle').onclick=()=>expandFilters($('#ia-limits').hidden);
+    $('#ia-easy').onclick=()=>{
+      for(const key of ['ships','forts']){
+        const input=$('#limit-'+key);
+        input.previousElementSibling.value='<';
+        input.value=key==='ships'?'100':'500';
+      }
+      order='stock';
+      direction=-1;
+      expandFilters(true);
+      draw();
+    };
+  }
+  function columnFilters() {
+    const filters=[];
+    for(const field of document.querySelectorAll('#ia-limits .ia-limit')){
+      const input=field.querySelector('input');
+      if(input.value==='' && !input.validity.badInput)continue;
+      const key=field.dataset.key, limit=input.valueAsNumber;
+      const compare=comparisons[field.querySelector('select').value];
+      filters.push(t=>Number.isFinite(t[key]) && compare(t[key],limit));
+    }
+    $('#ia-filter-toggle').textContent=filters.length ? `Filters (${filters.length})` : 'Filters';
+    return filters;
+  }
   function draw() {
     fold(true);
     hide();
@@ -437,10 +482,12 @@
     const radius = $('#ia-radius').value;
     const hours = +$('#ia-age').value;
     const flightView = view==='phalanx';
+    const limits=flightView ? [] : columnFilters();
     const hideQuiet = flightView && !$('#ia-show-all-scans').checked;
     const cutoff = Date.now() - (hours || (flightView ? 7 : 28)*24)*hour;
     const targets = (flightView ? data.flights : data.targets).filter(t=>{
       if ((t.at < cutoff && !(t.memoryOnly && !hours)) || (hideQuiet && !hasFleetActivity(t))) return false;
+      if (!limits.every(matches=>matches(t))) return false;
       if (requestedPlayer && term===requestedPlayer.toLowerCase() && view==='player' && requestedPlayer!==t.player) return false;
       const [tg,ts] = t.coords.split(':').map(Number);
       if (origin && (tg!==g || (s && radius && Math.abs(s-ts)>Number(radius)))) return false;
@@ -548,6 +595,7 @@
   }
   if(root){
     if(view==='prime'){
+      setupLimits();
       loadScores();
       new ResizeObserver(alignHeader).observe($('#ia-content'));
       window.addEventListener('scroll',()=>{
@@ -563,6 +611,13 @@
       for (const input of document.querySelectorAll('#ia-tools input:not([type=checkbox])')) input.value = '';
       $('#ia-show-all-scans').checked = false;
       $('#ia-age').value='0';
+      if(view==='prime'){
+        for(const select of document.querySelectorAll('#ia-limits select')){
+          select.value=select.querySelector('[selected]').value;
+        }
+        order='score';
+        direction=-1;
+      }
       if (params.has('player')) history.replaceState(null,'','/intel?view='+view);
       draw();
     };

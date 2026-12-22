@@ -245,3 +245,14 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 .ia-grid small.ia-lead,.ia-galaxy-stats .ia-lead {display:block;color:var(--gold);font-size:11px;white-space:nowrap}
 .ia-group>.ia-group {margin-top:10px;border-top:1px solid var(--ia-line);padding-top:8px}
 .ia-group>.ia-group strong {color:var(--gold)}
+
+#ia-prime-actions {display:flex;gap:6px;flex-wrap:wrap}
+#intel #ia-prime-actions button {border:1px solid var(--ia-line);color:var(--ia-ink)}
+#intel #ia-prime-actions #ia-easy {color:var(--ia-accent)}
+#intel #ia-filter-toggle[aria-expanded=true] {background:var(--ia-panel);border-color:var(--ia-ice)}
+#ia-limits {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px;margin-top:14px}
+.ia-limit {display:grid;grid-template-columns:58px minmax(0,1fr);row-gap:5px}
+.ia-limit label {grid-column:1/-1;color:var(--ia-muted);font-size:13px}
+#intel .ia-limit select {padding:0 8px;border-radius:7px 0 0 7px;color:var(--ia-ice)}
+#intel .ia-limit input {width:100%;min-width:0;border-left:0;border-radius:0 7px 7px 0;padding:0 8px}
+#intel .ia-limit:has(input:not(:placeholder-shown)) label {color:var(--ia-ice)}
