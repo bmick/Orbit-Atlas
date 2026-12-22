@@ -7,7 +7,7 @@
   const requestedPlayer = params.get('player');
   const num = new Intl.NumberFormat('en-US');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmt = n => n == null ? '—' : num.format(n);
+  const fmt = n => n == null ? '??' : num.format(n);
   const human = key => esc(key.replace(/([a-z])([A-Z])/g,'$1 $2').replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase()));
   const sum = data => data == null ? null : Object.values(data).reduce((s,v) => s + Number(v), 0);
   const date = t => new Date(t).toLocaleString(undefined, {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
@@ -196,7 +196,7 @@
 
   function coord(point) {
     const c = point?.coordinates;
-    return c ? `${esc(c.galaxy)}:${esc(c.system)}:${esc(c.position)}${point.kind==='Moon'?' ☾':''}` : '—';
+    return c ? `${esc(c.galaxy)}:${esc(c.system)}:${esc(c.position)}${point.kind==='Moon'?' ☾':''}` : '??';
   }
   function scans(list) {
     return list.slice().sort((a,b)=>b.at-a.at).map(scan=>`<section class="ia-card">
@@ -271,7 +271,7 @@
       const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp));
       return `<span title="${esc(hint)}" aria-label="${esc(hint)}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
-        <span class="ia-exact">${fmt(count)}</span><span class="ia-short">${count==null?'—':compact.format(count)}</span>
+        <span class="ia-exact">${fmt(count)}</span><span class="ia-short">${count==null?'??':compact.format(count)}</span>
       </span>`;
     });
     return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';
