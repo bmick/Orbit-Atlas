@@ -229,16 +229,59 @@
   // Recon is public. Hydrate separate, private hints only after an authenticated
   // same-origin request. Never join using coordinates alone: colonies can change.
   const byOwner=new Map();
+  const compact = new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1});
+  const icons = {
+    Metal:'M2 17 6 7 15 4 22 16 14 20Z M2 17 11 13 6 7 M15 4 11 13 14 20 M11 13 22 16',
+    Crystal:'M12 2 7 9 9 19 12 22 16 18 17 8Z M12 2 12 22 M7 9 12 12 17 8 M7 9 3 6 4 16 9 19 M17 8 21 6 20 15 16 18',
+    Deuterium:'M14 6 19 16 M10 6 5 16 M7 18H17 M9.5 4.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0 M2 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0 M17 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0',
+    Ships:'M12 2 22 21 12 16 2 21Z M12 2V16'
+  };
+  function galaxyStats(t){
+    const values=Object.entries(icons).map(([label,path])=>{
+      const ships=label==='Ships';
+      const count=ships?t.ships:t.resources?.data?.[label.toLowerCase()];
+      const stamp=(ships?t.fleet:t.resources)?.at;
+      const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp));
+      return `<span title="${esc(hint)}" aria-label="${esc(hint)}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
+        <span class="ia-exact">${fmt(count)}</span><span class="ia-short">${count==null?'—':compact.format(count)}</span>
+      </span>`;
+    });
+    return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';
+  }
+  function intelButton(t){
+    return `<button class="ia-jump" type="button" aria-label="Inspect ${title(t)}" title="${esc(date(t.at))}"><time datetime="${new Date(t.at).toISOString()}">${since(t.at)}</time></button>`;
+  }
+  function addMoon(row){
+    const coords=row.querySelector('.location-coordinate').textContent;
+    const moon=byOwner.get(row.dataset.iaPlanetOwner)?.find(t=>t.kind==='moon' && t.coords===coords);
+    if(!moon || row.nextElementSibling?.classList.contains('ia-moon-row'))return;
+    row.insertAdjacentHTML('afterend',`<article class="location-row ia-moon-row" data-ia-index="${moon.index}" aria-label="Moon at ${esc(coords)}">
+      <div class="location-details">
+        <span class="location-name"><span class="moon-orb"></span><span class="ia-body-name">${esc(moon.name||'Moon')}</span>${intelButton(moon)}</span>
+        ${galaxyStats(moon)}
+      </div></article>`);
+  }
   const observer=new MutationObserver(decorateRecon);
   function decorateRecon(){
     const container=$('#view');
+    for(const row of container.querySelectorAll('.location-row.occupied'))addMoon(row);
     for(const el of container.querySelectorAll('[data-ia-body]:not([data-ia-index])')){
       const t=byId.get(el.dataset.iaBody);
       if(!t || t.owner!==el.dataset.iaPlanetOwner)continue;
       const cell=el.querySelector('.location-name,td:last-child');
       if(!cell)continue;
       el.dataset.iaIndex=t.index;
-      cell.insertAdjacentHTML('beforeend',` <button class="ia-jump" type="button" aria-label="Inspect ${title(t)}">Intel</button>`);
+      if(el.classList.contains('location-row')){
+        cell.insertAdjacentHTML('afterend',galaxyStats(t));
+        if(!cell.querySelector('.ia-body-name')){
+          const name=document.createElement('span');
+          name.className='ia-body-name';
+          name.append(...cell.childNodes);
+          cell.append(name);
+        }
+      }
+      cell.insertAdjacentHTML('beforeend',intelButton(t));
     }
     for(const el of container.querySelectorAll('a[href^="#player/"],[data-player-match]')){
       const id=el.dataset.iaOwner || decodeURIComponent(el.hash.slice(8));
@@ -270,13 +313,25 @@
       draw();
     };
   }
+  function clearRecon(){
+    observer.disconnect();
+    for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
+    for(const el of document.querySelectorAll('#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
+    for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
+      delete el.dataset.iaIndex;
+      delete el.dataset.iaPlayer;
+    }
+  }
   let timer, request=0;
   async function load() {
     clearTimeout(timer);
     const id=++request;
     try {
       const response = await fetch('/api/intel',{cache:'no-store',credentials:'same-origin',headers:root ? {} : {'x-atlas-overlay':'1'}});
+      if(id!==request)return;
       if (response.status===401 || response.status===403) {
+        hide();
+        if(!root)clearRecon();
         if (root) {
           $('#ia-state').textContent='Private intelligence';
           $('#ia-content').innerHTML = empty('Sign in to view intelligence','Connect your Orbit account to see your own observations.');
@@ -300,13 +355,7 @@
         draw();
         if (data.syncing) timer=setTimeout(load,30000);
       } else {
-        observer.disconnect();
-        for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
-        for(const el of document.querySelectorAll('#view .ia-jump'))el.remove();
-        for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
-          delete el.dataset.iaIndex;
-          delete el.dataset.iaPlayer;
-        }
+        clearRecon();
         decorateRecon();
         observer.observe($('#view'),{childList:true,subtree:true});
       }
@@ -316,6 +365,14 @@
   }
   window.addEventListener('atlas-refresh',load);
   if(root)load();
-  else window.addEventListener('atlas-login',load,{once:true});
+  else {
+    window.addEventListener('atlas-login',load,{once:true});
+    setInterval(()=>{
+      for(const time of document.querySelectorAll('#view .ia-jump time')){
+        const label=since(Date.parse(time.dateTime));
+        if(time.textContent!==label)time.textContent=label;
+      }
+    },60000);
+  }
 })();
 

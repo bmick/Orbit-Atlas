@@ -115,3 +115,52 @@
 .ia-jump {padding:1px 6px;margin:0 4px}
 .ia-pop :is(button,a):focus-visible {outline:2px solid var(--ia-accent)}
 @media(max-width:760px){.ia-grid td:first-child,.ia-grid th:first-child{position:sticky;left:0;background:var(--ia-panel);box-shadow:1px 0 var(--ia-line);z-index:1}}
+
+/* Keep the same column positions across empty slots, planets and moons. */
+.system-list {grid-template-rows:none;grid-auto-rows:minmax(34px,1fr);height:auto;min-height:min(660px,calc(100dvh - var(--navigation-height,70px) - 16px))}
+.system-list .location-details {
+  grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 74px minmax(0,1.15fr);
+  column-gap:14px;align-items:center;
+}
+.system-list .location-top {display:contents}
+.system-list .location-name {display:flex;align-items:center;min-width:0}
+.ia-body-name {overflow:hidden;text-overflow:ellipsis}
+.system-list .ia-jump,.ia-moon-row .moon-orb {flex:none}
+.system-list .location-coordinate {grid-column:3}
+.system-list .location-owner {grid-column:4}
+.system-list .ia-moon-row {padding-left:54px;background:#ffffff03}
+.ia-moon-row .location-name {padding-left:16px;color:#bdcbd6}
+.ia-moon-row .moon-orb {display:inline-block;margin-right:8px;vertical-align:middle}
+.ia-galaxy-stats {
+  display:grid;grid-column:2;grid-template-columns:repeat(3,1fr) .8fr;gap:8px;
+  font-size:13px;font-variant-numeric:tabular-nums;color:var(--text);
+}
+.ia-galaxy-stats>span {display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ia-galaxy-stats svg {width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+.ia-galaxy-stats>span:nth-child(2) svg {stroke:#aacbee}
+.ia-galaxy-stats>span:nth-child(3) svg {stroke:var(--cyan)}
+.ia-galaxy-stats>span:last-child svg {stroke:#becbd9}
+.ia-galaxy-stats .ia-short {display:none}
+@media(max-width:1080px){
+  .ia-galaxy-stats .ia-exact {display:none}
+  .ia-galaxy-stats .ia-short {display:inline}
+  .ia-galaxy-stats {font-size:12px;gap:4px}
+  .ia-galaxy-stats>span {gap:3px}
+  .system-list .location-details {column-gap:8px;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 64px minmax(0,1fr)}
+}
+@media(max-width:800px){
+  .system-list {min-height:0;grid-auto-rows:auto}
+  .system-list .location-details {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:4px}
+  .system-list .location-coordinate {grid-column:2}
+  .system-list .location-owner {grid-column:3;text-align:right}
+  .ia-galaxy-stats {grid-column:1/-1;grid-row:2;max-width:420px}
+  .system-list .location-row {padding:7px 4px;gap:8px}
+  .system-list .ia-moon-row {padding-left:38px}
+  .system-list .ia-moon-row .location-name {grid-column:1/-1}
+  .system-list .ia-jump {font-size:11px;gap:3px;padding:2px 0}
+  .system-list .ia-jump:before {display:none}
+}
+@media(max-width:400px){
+  .ia-galaxy-stats {font-size:11px}
+  .ia-galaxy-stats svg {width:13px;height:13px}
+}
