@@ -132,16 +132,17 @@
 .ia-moon-row .location-name {padding-left:16px;color:#bdcbd6}
 .ia-moon-row .moon-orb {display:inline-block;margin-right:8px;vertical-align:middle}
 .ia-galaxy-stats {
-  display:grid;grid-column:2;grid-template-columns:repeat(3,1fr) .8fr;gap:8px;
+  display:grid;grid-column:2;grid-template-columns:repeat(3,1fr) repeat(2,.7fr);gap:8px;
   font-size:13px;font-variant-numeric:tabular-nums;color:var(--text);
 }
 .ia-galaxy-stats>span {display:flex;align-items:center;gap:6px;white-space:nowrap}
 .ia-galaxy-stats svg {width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
 .ia-galaxy-stats>span:nth-child(2) svg {stroke:#aacbee}
 .ia-galaxy-stats>span:nth-child(3) svg {stroke:var(--cyan)}
-.ia-galaxy-stats>span:last-child svg {stroke:#becbd9}
+.ia-galaxy-stats>span:nth-child(4) svg {stroke:#becbd9}
+.ia-galaxy-stats>span:last-child svg {stroke:#e6a28b}
 .ia-galaxy-stats .ia-short {display:none}
-@media(max-width:1080px){
+@media(max-width:1140px){
   .ia-galaxy-stats .ia-exact {display:none}
   .ia-galaxy-stats .ia-short {display:inline}
   .ia-galaxy-stats {font-size:12px;gap:4px}
@@ -161,6 +162,6 @@
   .system-list .ia-jump:before {display:none}
 }
 @media(max-width:400px){
-  .ia-galaxy-stats {font-size:11px}
+  .ia-galaxy-stats {font-size:11px;gap:2px;grid-template-columns:repeat(5,auto);justify-content:space-between}
   .ia-galaxy-stats svg {width:13px;height:13px}
 }

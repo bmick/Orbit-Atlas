@@ -234,13 +234,15 @@
     Metal:'M2 17 6 7 15 4 22 16 14 20Z M2 17 11 13 6 7 M15 4 11 13 14 20 M11 13 22 16',
     Crystal:'M12 2 7 9 9 19 12 22 16 18 17 8Z M12 2 12 22 M7 9 12 12 17 8 M7 9 3 6 4 16 9 19 M17 8 21 6 20 15 16 18',
     Deuterium:'M14 6 19 16 M10 6 5 16 M7 18H17 M9.5 4.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0 M2 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0 M17 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0 -5 0',
-    Ships:'M12 2 22 21 12 16 2 21Z M12 2V16'
+    Ships:'M12 2 22 21 12 16 2 21Z M12 2V16',
+    Defenses:'M12 2 21 5V11C21 16 17 20 12 22C7 20 3 16 3 11V5Z M12 2V22'
   };
   function galaxyStats(t){
     const values=Object.entries(icons).map(([label,path])=>{
-      const ships=label==='Ships';
-      const count=ships?t.ships:t.resources?.data?.[label.toLowerCase()];
-      const stamp=(ships?t.fleet:t.resources)?.at;
+      const [count,section]=label==='Ships' ? [t.ships,t.fleet]
+        : label==='Defenses' ? [t.forts,t.defenses]
+        : [t.resources?.data?.[label.toLowerCase()],t.resources];
+      const stamp=section?.at;
       const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp));
       return `<span title="${esc(hint)}" aria-label="${esc(hint)}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
