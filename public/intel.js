@@ -67,13 +67,21 @@
     return rows.filter(([id])=>kind!=='planet'||k!=='buildings'||!lunar.includes(id))
       .sort(([a],[b])=>rank(a)-rank(b)||(a<b?-1:a>b?1:0));
   }
+  function fleetLead(t, galaxy=false) {
+    const f=t.lastFleet;
+    if(!f || f.at===t.fleet?.at) return '';
+    const n=fmt(sum(f.data));
+    const hint='Fleet last seen here: '+n+' ships · '+date(f.at);
+    return `<small class="ia-lead" title="${esc(hint)}" aria-label="${esc(hint)}">${galaxy?'↶ '+compact.format(sum(f.data)):'Last here: '+n+' · '+since(f.at)}</small>`;
+  }
   function section(t, k) {
-    const section = t[k];
-    const rows = section && reportRows(t.kind,k,section.data);
+    const observation = t[k];
+    const rows = observation && reportRows(t.kind,k,observation.data);
     const content = !rows ? '' : rows.length
       ? rows.map(([name,n])=>`<div class="ia-line"><span>${human(name)}</span><b>${fmt(n)}</b></div>`).join('')
       : '<div class="ia-note">None observed</div>';
-    return `<div class="ia-group"><div class="ia-headline"><strong>${human(k)}</strong>${source(section)}</div>${content}</div>`;
+    const lead=k==='fleet' && fleetLead(t) ? section({kind:t.kind,lastKnownFleet:t.lastFleet},'lastKnownFleet') : '';
+    return `<div class="ia-group"><div class="ia-headline"><strong>${human(k)}</strong>${source(observation)}</div>${content}${lead}</div>`;
   }
   const scores = new Map();
   async function loadScores(){
@@ -112,7 +120,7 @@
       3+354*(p.time-first.time)/span,
       high===low ? 30 : 56-52*(p.points-low)/(high-low)
     ].map(n=>n.toFixed(1)));
-    const day = t=>new Date(t).toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric'});
+    const day = t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
     return label+`<svg viewBox="0 0 360 60" preserveAspectRatio="none" role="img" aria-label="Score history from ${fmt(first.points)} to ${fmt(last.points)} points">
       <path d="M3 4H357 M3 30H357 M3 56H357" stroke="var(--ia-line)"/>
       <polyline points="${xy.join(' ')}" fill="none" stroke="#66c8b1" stroke-width="2" vector-effect="non-scaling-stroke"/>
@@ -272,10 +280,11 @@
   }
   function profile(name, list,compact=false) {
     const latest = key => list.filter(t=>t[key]).sort((a,b)=>b[key].at-a[key].at)[0];
-    const fleet = latest('fleet'), stock = latest('resources'), tech = latest('research');
+    const lead=latest('lastFleet');
+    const fleet = lead || latest('fleet'), stock = latest('resources'), tech = latest('research');
     const timeline = (t,key,n,label) => `<div>${stat(label,n)}<div class="ia-note">${t ? esc(t.coords)+' · '+age(t[key].at) : 'Unknown'}</div></div>`;
     return `<section class="ia-profile">${compact?'':`<div class="ia-ident"><small>Last seen</small><h2><a href="${link(list[0].owner)}">${esc(name)}</a></h2></div>`}
-      ${timeline(fleet,'fleet',fleet?.ships,'Fleet · ships')}${timeline(stock,'resources',stock?.stock,'Resources')}
+      ${lead ? timeline(lead,'lastFleet',sum(lead.lastFleet.data),'Last known fleet') : timeline(fleet,'fleet',fleet?.ships,'Ships observed')}${timeline(stock,'resources',stock?.stock,'Resources')}
       ${tech ? `<div class="ia-stat"><small>Weapons / Shield / Armour</small><b>${['weapon','shield','armo'].map(prefix=>fmt(Object.entries(tech.research.data).find(([k])=>k.toLowerCase().startsWith(prefix))?.[1])).join(' / ')}</b>${source(tech.research)}</div>` : ''}</section>
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
   }
@@ -306,7 +315,7 @@
         coords:world(t,profileRow),
         player:`<a href="${link(t.owner)}">${esc(t.player)}</a>`,
         stock:value(t.stock,t.resources),
-        ships:count(t.ships,'fleet'),
+        ships:count(t.ships,'fleet')+fleetLead(t),
         forts:count(t.forts,'defenses'),
         at:`${age(t.at)}<small>${esc(t.by || 'You')}</small>`,
         salvage:value(t.salvage,t.fleet),
@@ -372,7 +381,7 @@
     const hideQuiet = flightView && !$('#ia-show-all-scans').checked;
     const cutoff = Date.now() - (hours || (flightView ? 7 : 28)*24)*hour;
     const targets = (flightView ? data.flights : data.targets).filter(t=>{
-      if (t.at < cutoff || (hideQuiet && !hasFleetActivity(t))) return false;
+      if ((t.at < cutoff && !(t.memoryOnly && !hours)) || (hideQuiet && !hasFleetActivity(t))) return false;
       if (requestedPlayer && term===requestedPlayer.toLowerCase() && view==='player' && requestedPlayer!==t.player) return false;
       const [tg,ts] = t.coords.split(':').map(Number);
       if (origin && (tg!==g || (s && radius && Math.abs(s-ts)>Number(radius)))) return false;
@@ -419,10 +428,10 @@
         : label==='Defenses' ? [t.forts,t.defenses]
         : [t.resources?.data?.[label.toLowerCase()],t.resources];
       const stamp=section?.at;
-      const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp));
+      const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp))+(label==='Ships' && fleetLead(t,true)?' · Fleet last seen here: '+fmt(sum(t.lastFleet.data))+' · '+since(t.lastFleet.at):'');
       return `<span title="${esc(hint)}" aria-label="${esc(hint)}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
-        <span class="ia-exact">${fmt(count)}</span><span class="ia-short">${count==null?'??':compact.format(count)}</span>
+        <span><span class="ia-exact">${fmt(count)}</span><span class="ia-short">${count==null?'??':compact.format(count)}</span>${label==='Ships'?fleetLead(t,true):''}</span>
       </span>`;
     });
     return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';

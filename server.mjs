@@ -3,8 +3,8 @@ import {setupKeys} from './keys.mjs'
 import express from 'express'
 import {auth} from './auth.mjs'
 import {mkdir} from 'node:fs/promises'
-import {init,load,sync} from './store.mjs'
-import {haul,intel} from './model.mjs'
+import {init,load,sync,purge,readIntel} from './store.mjs'
+import {haul} from './model.mjs'
 import {refreshQueue} from './refresh.mjs'
 import {mount} from './recon/index.mjs'
 const env=process.env, production=env.NODE_ENV==='production'||!!env.RENDER
@@ -17,9 +17,6 @@ const db=env.DATABASE_URL?new (await import('pg')).Pool({connectionString:env.DA
 await init(db)
 const app=express()
 app.disable('x-powered-by')
-const purge=()=>db.query('DELETE FROM reports WHERE expires <= $1',[Date.now()])
-await purge()
-setInterval(()=>purge().catch(()=>console.error('Retention job failed')),60000).unref()
 app.use((req,res,next)=>{
  if(!production&&!['localhost','127.0.0.1','[::1]'].includes(req.hostname))return res.sendStatus(403)
  res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY'})
@@ -27,6 +24,8 @@ app.use((req,res,next)=>{
 })
 app.get('/health',async(req,res)=>{await db.query('SELECT 1');res.send('ok')})
 await mount(app,db)
+await purge(db)
+setInterval(()=>purge(db).catch(()=>console.error('Retention job failed')),60000).unref()
 app.get('/',(req,res)=>res.redirect('/recon/'))
 
 const {running,paused,run,pull}=refreshQueue((login,manual)=>sync(db,login,users[login],manual))
@@ -48,7 +47,7 @@ app.get(/\.(css|js|webp)$/,express.static('public'))
 for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  const login=req.login,c=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
  const items=c?await load(db,c.scope,type==='haul'):[]
- res.json({...(type==='haul'?{rows:haul(items,c?.player)}:intel(items,Date.now(),c?.player)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
+ res.json({...(type==='haul'?{rows:haul(items,c?.player)}:await readIntel(db,c?.scope,items,c?.player)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
 })
 app.use((err,req,res,next)=>{console.error('Request failed',err.code||err.name);res.sendStatus(500)})
 app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Archives ready on port',env.PORT||3010))

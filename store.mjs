@@ -1,8 +1,9 @@
-import {ttl} from './model.mjs'
+import {ttl,sighting,remember,intel} from './model.mjs'
 import {randomUUID} from 'node:crypto'
 export async function init(db){
  await db.query('CREATE TABLE IF NOT EXISTS connections(login text PRIMARY KEY, scope text UNIQUE NOT NULL, player text NOT NULL, updated bigint, complete boolean DEFAULT false, cursor text, retry bigint)')
  await db.query('CREATE TABLE IF NOT EXISTS reports(scope text, id text, kind text, at bigint, expires bigint, body jsonb NOT NULL, PRIMARY KEY(scope,id))')
+ await db.query('CREATE TABLE IF NOT EXISTS fleet_memory (scope text, owner text, fleet jsonb NOT NULL, PRIMARY KEY(scope,owner))')
  // Only explicitly contributed intel and approved readers; never infer access from a public tag.
  await db.query('CREATE TABLE IF NOT EXISTS alliance_readers (scope text, alliance text, PRIMARY KEY(scope,alliance))')
  await db.query('CREATE TABLE IF NOT EXISTS alliance_intel (alliance text, scope text, id text, PRIMARY KEY(alliance,scope,id), FOREIGN KEY(scope,id) REFERENCES reports(scope,id) ON DELETE CASCADE)')
@@ -87,4 +88,56 @@ export async function sync(db,login,user,latestOnly=false){
   next=result.next
  }
  await db.query('UPDATE connections SET updated=$2,complete=complete OR $3,cursor=$4 WHERE login=$1',[login,Date.now(),!next,next])
+}
+
+const scoreCache=new WeakMap()
+async function losses(db,scope){
+ const [universe,epoch]=scope.split('/')
+ const latest=await db.query("SELECT max(sampled_at) AS at FROM atlas_public_editions WHERE feed='players' AND epoch=$1",[epoch])
+ const key=JSON.stringify([universe,epoch,latest.rows[0].at])
+ if(scoreCache.get(db)?.key===key)return scoreCache.get(db).drops
+ const drops=new Map(), previous=new Map()
+ const {rows}=await db.query(`SELECT payload FROM atlas_public_editions
+  WHERE feed='players' AND epoch=$1 AND payload->>'universe'=$2 ORDER BY sampled_at`,[epoch,universe])
+ for(const {payload:s} of rows)for(const p of s.players){
+  if(p.points==null)continue
+  const points=Number(p.points), decrease=previous.get(p.player)-points
+  if(decrease>0){
+   if(!drops.has(p.player))drops.set(p.player,[])
+   drops.get(p.player).push({at:s.sampled_at,points:decrease})
+  }
+  previous.set(p.player,points)
+ }
+ scoreCache.set(db,{key,drops})
+ return drops
+}
+async function savedFleets(db,scope){
+ return (await db.query('SELECT fleet FROM fleet_memory WHERE scope=$1',[scope])).rows.map(r=>r.fleet)
+}
+export async function readIntel(db,scope,items,player,now=Date.now()){
+ if(!scope)return intel([],now,player)
+ return intel(items,now,player,await losses(db,scope),await savedFleets(db,scope))
+}
+
+// When raw scans expire, retain only the owner's best personal fleet lead.
+// Shared reports still require the live alliance grants in load().
+export async function purge(db,now=Date.now()){
+ const {rows}=await db.query("SELECT scope,body FROM reports WHERE kind='Espionage' AND expires <= $1",[now])
+ const groups=new Map()
+ for(const {scope,body} of rows){
+  const f=sighting(body)
+  if(!f)continue
+  if(!groups.has(scope))groups.set(scope,[])
+  groups.get(scope).push(f)
+ }
+ for(const [scope,expired] of groups){
+  const drops=await losses(db,scope), best=new Map()
+  for(const f of await savedFleets(db,scope))remember(best,f,drops)
+  for(const f of expired)remember(best,f,drops)
+  const changed=expired.filter(f=>best.get(f.owner)===f)
+  if(changed.length)await db.query(`INSERT INTO fleet_memory(scope,owner,fleet)
+   SELECT $1,f->>'owner',f FROM jsonb_array_elements($2::jsonb) f
+   ON CONFLICT(scope,owner) DO UPDATE SET fleet=excluded.fleet`,[scope,JSON.stringify(changed)])
+ }
+ await db.query('DELETE FROM reports WHERE expires <= $1',[now])
 }

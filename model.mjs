@@ -72,7 +72,33 @@ function markIntercepts(flights,reports,player,now){
   }
  }
 }
-export function intel(reports,now=Date.now(),player){
+// A sighting is one mobile fleet, never a sum of observations across worlds.
+export function sighting({payload:p,header,player_names,source}){
+ if(p.kind!=='Espionage'||!p.target?.owner||p.fleet?.visibility!=='Known'||!Array.isArray(p.fleet.value))return
+ const b=p.target, data={}
+ let value=0
+ for(const {item:{id},count} of p.fleet.value){
+  if(id==='SolarSatellite'||id==='Crawler'||!(Number(count)>0))continue
+  data[id]=Number(count)
+  if(Object.hasOwn(costs,id))value+=Number(count)*costs[id].reduce((a,b)=>a+b,0)
+ }
+ if(!value||Object.keys(data).every(k=>k==='EspionageProbe'))return
+ return {owner:b.owner,id:b.body,name:b.name,player:player_names?.[b.owner]??'Unknown',
+  kind:b.kind.toLowerCase(),coords:coords(b.coordinates),at:p.observed_at??header.observed_at,
+  data,value,by:source||'You'}
+}
+// Allow some rebuilding between daily samples. A drop is evidence, not proof.
+export function likelyLost(f,drops){
+ return drops.get(f.owner)?.some(d=>d.at>f.at && d.points*1000>=f.value*0.8)??false
+}
+export function remember(best,f,drops){
+ if(!f||likelyLost(f,drops))return
+ const prev=best.get(f.owner)
+ if(!prev||f.value>prev.value||(f.value===prev.value&&f.at>prev.at))best.set(f.owner,f)
+}
+export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
+ const best=new Map()
+ for(const f of saved)remember(best,f,drops)
  const bodies=new Map(),flights=[]
  for(const {payload:p,header:h,player_names:names,source} of reports){
   const at=p.observed_at??p.observation?.report?.at??h.observed_at
@@ -82,6 +108,8 @@ export function intel(reports,now=Date.now(),player){
    if(r)flights.push({by:source,coords:coords(r.target.coordinates),at,rows:r.rows.map(row=>({...row}))})
    continue
   }
+  const f=sighting({payload:p,header:h,player_names:names,source})
+  remember(best,f,drops)
   const b=p.target, key=b.kind+':'+coords(b.coordinates)
   let t=bodies.get(key)
   if(t&&t.at>at&&(t.id!==b.body||t.owner!==b.owner))continue
@@ -97,6 +125,18 @@ export function intel(reports,now=Date.now(),player){
    if(k==='resources')data=amounts(data)
    if(Array.isArray(data))data=Object.fromEntries(data.map(i=>[i.item.id,Number(i.count)]))
    t[k]={at,data,by:source||'You'}
+   if(k==='fleet'&&f&&likelyLost(f,drops))t[k].uncertain=true
+  }
+ }
+ for(const t of bodies.values())if(t.fleet?.uncertain)delete t.fleet
+ for(const f of best.values()){
+  const key=(f.kind==='moon'?'Moon':'Planet')+':'+f.coords
+  const t=bodies.get(key)
+  if(t&&(t.id!==f.id||t.owner!==f.owner))continue
+  if(t)t.lastFleet=f
+  else {
+   const {data,value,...world}=f
+   bodies.set(key,{...world,lastFleet:f,memoryOnly:true})
   }
  }
  const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {PGlite} from '@electric-sql/pglite'
-import {init,load,save} from './store.mjs'
+import {init,load,save,readIntel,purge} from './store.mjs'
 import {intel,haul,day} from './model.mjs'
 const now=Date.now()
 const coordinates={galaxy:1,system:12,position:3}
@@ -54,4 +54,47 @@ test('phalanx separates close arrivals, repeated observations and unconfirmed ou
  assert.deepEqual(results(battle(eta+2000,10,0),battle(eta+271000,0,0)),['crashed','crashed','missed',undefined])
  assert.ok(results(battle(eta-1,10,0),battle(eta+500,10,2)).every(x=>!x))
  assert.ok(results().every(x=>!x))
+})
+
+function observed(age,n,position=3,metal=0){
+ const r=spy(age,n,'body'+position)
+ Object.assign(r.payload.target,{owner:'P',coordinates:{...coordinates,position}})
+ r.payload.resources={visibility:'Known',value:{metal:String(metal*1e6),crystal:'0',deuterium:'0'}}
+ return r
+}
+test('one mobile lead follows the player without inflating current loot or debris',()=>{
+ const fleet=observed(day,1221,3,1000000), empty=observed(1000,0,3,15), small=observed(500,2,4)
+ const scans=[small,empty,fleet]
+ const lead=rows=>intel(rows,now).targets.filter(t=>t.lastFleet)
+ const [world]=lead(scans)
+ assert.equal(world.lastFleet.data.LargeCargo,1221)
+ assert.equal(world.resources.data.metal,15)
+ assert.equal(world.debris.metal,0)
+ assert.deepEqual(lead([...scans,observed(0,1221,5)]).map(t=>t.coords),['1:12:5'])
+ const sats=observed(0,9000,6)
+ sats.payload.fleet.value[0].item.id='SolarSatellite'
+ assert.deepEqual(lead([sats,...scans]),[world])
+})
+test('private fleet lead survives expiry until a matching score loss; a later scan can restore it',async()=>{
+ const db=new PGlite(),scope='u/e/me'
+ try{
+  await init(db)
+  await db.query('CREATE TABLE atlas_public_editions(feed text,epoch text,sampled_at bigint,payload jsonb)')
+  const sample=(at,points)=>db.query("INSERT INTO atlas_public_editions VALUES ('players','e',$1,$2)",[at,JSON.stringify({universe:'u',sampled_at:at,players:[{player:'P',points}]})])
+  await sample(now-2*day,30000)
+  await sample(now,29900)
+  const report=observed(day,1000,3,1000000)
+  await save(db,scope,report)
+  await purge(db,now+28*day)
+  const read=async s=>(await readIntel(db,s,[],null,now+28*day)).targets
+  const [old]=await read(scope)
+  assert.equal(old.lastFleet.data.LargeCargo,1000)
+  assert.equal(old.resources,undefined)
+  assert.equal(old.debris,null)
+  assert.deepEqual(await read('u/e/other'),[])
+  await sample(now+day,19000)
+  assert.deepEqual(await read(scope),[])
+  const fresh=observed(-2*day,1000)
+  assert.equal((await readIntel(db,scope,[fresh],null,now+3*day)).targets[0].lastFleet.at,now+2*day)
+ }finally{await db.close()}
 })

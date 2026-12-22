@@ -4,14 +4,14 @@
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const compact = new Intl.NumberFormat('en-US', {notation:'compact', maximumFractionDigits:1});
   const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const pacific = options => new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles', ...options});
-  const dayFmt = pacific({year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
-  const timeFmt = pacific({hour:'numeric',minute:'2-digit',second:'2-digit'});
-  const stampFmt = pacific({month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const local = options => new Intl.DateTimeFormat('en-US', options);
+  const dayFmt = local({year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+  const timeFmt = local({hour:'numeric',minute:'2-digit',second:'2-digit'});
+  const stampFmt = local({month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   const humanDay = (day, opts = {month:'short', day:'numeric'}) =>
     new Date(day * 86400000).toLocaleDateString('en-US', {timeZone:'UTC', ...opts});
 
-  // Use Pacific calendar days, not 24-hour offsets across DST changes.
+  // Use local calendar days, not 24-hour offsets across DST changes.
   function localParts(at) {
     const {year, month, day, hour} = Object.fromEntries(dayFmt.formatToParts(at).map(p=>[p.type,p.value]));
     return {day:Date.UTC(+year,+month-1,+day)/86400000, hour:+hour};
@@ -120,7 +120,7 @@
     last=localParts(Date.now()).day;
     first=days===0?rows.reduce((a,b)=>Math.min(b.day,a),last):last-days+1;
     selected=rows.filter(r=>r.day>=first&&r.day<=last);
-    $('date').textContent=(days===0?'Season to date':(first!==last?humanDay(first)+' – ':'')+humanDay(last,{month:'short',day:'numeric',year:'numeric'}))+' · Pacific time';
+    $('date').textContent=(days===0?'Season to date':(first!==last?humanDay(first)+' – ':'')+humanDay(last,{month:'short',day:'numeric',year:'numeric'}));
     if (resetPage) page=0;
     summary();
     chart(first,last);
@@ -166,7 +166,7 @@
       $('sync-state').textContent=[
         !complete?'Partial history · Totals reflect imported reports only.':'',
         data.syncing?'Syncing reports…':'',
-        data.updatedAt?'Updated '+stampFmt.format(data.updatedAt)+' PT':''
+        data.updatedAt?'Updated '+stampFmt.format(data.updatedAt):''
       ].filter(Boolean).join(' ');
       $('report').hidden=false;
       render(false);
