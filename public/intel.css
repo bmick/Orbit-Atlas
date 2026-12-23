@@ -135,16 +135,16 @@
 @media(max-width:760px){.ia-grid td:first-child,.ia-grid th:first-child{position:sticky;left:0;background:var(--ia-panel);box-shadow:1px 0 var(--ia-line);z-index:1}}
 
 /* Galaxy and Prime Targets share a row grid measured against the space beside the drawer. */
-:root {--ia-dock:clamp(330px,30vw,520px)}
+:root {--ia-dock:clamp(330px,30vw,520px);--ia-slide:280ms cubic-bezier(.25,.8,.25,1)}
 @media(min-width:901px) {
   body:has(.ia-prime,#view .system-list)>:is(main,#nav) {
     width:100%;box-sizing:border-box;padding-inline:clamp(14px,1.5vw,32px);
   }
-  .system-list, .ia-sort {transition:margin-right .18s ease-out}
+  :is(.system-list,.ia-sort,.system-toolbar,#intel.ia-prime #ia-tools,#intel.ia-prime .ia-heading) {transition:margin-right var(--ia-slide)}
   body:has(.ia-drawer.open) :is(.system-list,.ia-sort) {margin-right:var(--ia-dock)}
   body:has(.ia-drawer.locked) :is(.system-toolbar,#ia-tools,.ia-heading) {margin-right:var(--ia-dock)}
 }
-@media(prefers-reduced-motion:reduce){.system-list,.ia-sort {transition:none}}
+@media(prefers-reduced-motion:reduce){:is(.system-list,.ia-sort,.system-toolbar,#intel.ia-prime #ia-tools,#intel.ia-prime .ia-heading) {transition:none}}
 .ia-sort {
   position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:4px;
   white-space:nowrap;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);
@@ -158,6 +158,10 @@
   height:auto;min-height:min(660px,calc(100dvh - var(--navigation-height,70px) - 16px));
 }
 .system-list.ia-targets {min-height:0}
+/* Avoid laying out hundreds of offscreen targets on every animation frame. */
+@media(min-width:1220px) {
+  .ia-targets .location-row {content-visibility:auto;contain-intrinsic-block-size:auto 33px}
+}
 .system-list .location-row {
   display:flex;align-items:center;gap:12px;min-height:42px;padding:4px 12px;
   border-bottom:1px solid #344047;line-height:1.3;
@@ -186,7 +190,7 @@
 .ia-total {grid-column:5;text-align:right;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap}
 .ia-total small {display:block;color:var(--muted);font-size:10px;font-weight:400}
 .ia-galaxy-stats {
-  display:grid;grid-column:2;grid-template-columns:repeat(3,1fr) repeat(2,.7fr);gap:8px;
+  display:grid;grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,.7fr));gap:8px;
   font-size:13px;font-variant-numeric:tabular-nums;color:var(--text);
 }
 .ia-galaxy-stats>span {display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -196,21 +200,26 @@
 .ia-galaxy-stats>span:nth-child(4) svg {stroke:#becbd9}
 .ia-galaxy-stats>span:last-child svg {stroke:#e6a28b}
 .system-list :is(.ia-short,.ia-tiny) {display:none}
-@container worlds (max-width:1120px) {
+/* Use the viewport for row geometry. The moving drawer must never trigger a
+   different grid, font size or line count halfway through its transition. */
+@media(max-width:1700px) {
   .system-list .location-row {padding-inline:4px;gap:7px}
   .system-list .ia-moon-row {padding-left:37px}
-  .location-row .location-details {column-gap:6px;grid-template-columns:minmax(0,1.3fr) minmax(410px,3fr) 56px minmax(0,1fr) var(--total-track,)}
+  .location-row .location-details {column-gap:6px;grid-template-columns:minmax(0,1.3fr) minmax(410px,2.75fr) 56px minmax(0,1fr) var(--total-track,)}
   .ia-targets .location-details {--total-track:82px}
   .system-list .location-owner,.ia-total,.ia-galaxy-stats {font-size:12px}
   .ia-galaxy-stats {gap:4px}
   .ia-galaxy-stats>span {gap:3px}
   .ia-galaxy-stats svg {width:13px;height:13px}
-  .system-list .ia-exact {display:none}
-  .system-list .ia-short {display:inline}
   .system-list .location-name {font-size:12px}
   .system-list .ia-jump:before {display:none}
 }
-@container worlds (max-width:810px) {
+/* Only change the digits inside fixed tracks as available space changes. */
+@container worlds (max-width:1120px) {
+  .system-list .ia-exact {display:none}
+  .system-list .ia-short {display:inline}
+}
+@media(max-width:1219px) {
   .location-row .location-details {grid-template-columns:minmax(0,1.5fr) 56px minmax(0,1fr) var(--total-track,);row-gap:4px}
   .system-list .location-coordinate {grid-column:2}
   .system-list .location-owner {grid-column:3}
@@ -218,7 +227,7 @@
   .ia-galaxy-stats {grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,auto);justify-content:space-between}
   .system-list .ia-moon-row .location-name {grid-column:1/-1}
 }
-@container worlds (max-width:510px) {
+@media(max-width:540px) {
   .location-row .location-details {grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px}
   .system-list .location-name {grid-column:1/3}
   .system-list .location-coordinate {grid-column:3;grid-row:1;text-align:right}
@@ -235,7 +244,7 @@
 .ia-pop.ia-drawer {
   inset:0 0 0 auto;width:var(--ia-dock);max-width:100vw;max-height:none;
   border-radius:14px 0 0 14px;padding:0 18px 24px;
-  transform:translateX(100%);transition:transform .18s ease-out;
+  transform:translateX(100%);transition:transform var(--ia-slide);
   pointer-events:none;box-shadow:none;
 }
 .ia-drawer.open {transform:translateX(0);box-shadow:-10px 0 32px #0004}
