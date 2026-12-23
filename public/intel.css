@@ -423,3 +423,40 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
   body:not(.recon-intel) .quick-preview > :nth-child(n+3) {grid-column:2}
   body:not(.recon-intel) .quick-preview {grid-template-rows:auto auto 1fr}
 }
+
+/* Both plots follow the Players view as the intelligence drawer slides. */
+.planet-timeline {display:flex;flex-direction:column;container-type:inline-size}
+.pt-body {flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 26px}
+.pt-key,.pt-detail {font-size:12px;color:var(--muted);text-align:center}
+.pt-key {display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.pt-key span::before {content:"";display:inline-block;width:16px;height:9px;margin-right:6px;background:#9edaff;border-radius:2px}
+.pt-key span:first-child::before {width:9px;border-radius:50%;background:var(--gold)}
+.pt-key span:nth-child(3)::before {background:#77b3de}
+.pt-scale {position:relative;height:20px;margin-bottom:40px}
+.pt-track,.pt-track i,.pt-track::after {position:absolute;inset:0}
+.pt-track {background:#253743;border-radius:4px;overflow:hidden}
+.pt-track i {background:linear-gradient(rgb(18 78 137 / var(--depth)),rgb(18 78 137 / var(--depth))),#9edaff}
+.pt-track::after {content:"";top:50%;height:1px;background:#658498;pointer-events:none}
+.pt-ticks span {position:absolute;top:100%;transform:translateX(-50%);font:11px system-ui;color:var(--muted)}
+.pt-ticks span::before {content:"";display:block;margin:0 auto 5px;width:1px;height:5px;background:#658498}
+.pt-planet {position:absolute;top:calc(50% - var(--lift));transform:translate(-50%,-50%);width:16px;height:16px;display:grid;place-items:center}
+.pt-planet::before {content:"";position:absolute;top:50%;height:var(--lift);width:1px;background:var(--gold);pointer-events:none}
+.pt-planet::after {content:"";position:relative;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #13212c}
+.pt-planet:is(:hover,:focus-visible)::after {background:white;box-shadow:0 0 0 2px #13212c,0 0 0 4px var(--gold)}
+.pt-detail {min-height:2.6em;overflow-wrap:anywhere}
+@container (max-width:440px){
+  .pt-ticks span:nth-child(even) {display:none}
+  .pt-body {padding-inline:18px}
+  .planet-timeline .panelhead {padding-inline:12px;gap:5px}
+}
+@media(min-width:901px){
+  body.recon-intel .profile-grid:has(.planet-timeline),body.recon-intel .quick-preview:has(.planet-timeline) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px
+  }
+  .profile-grid:has(.planet-timeline)>:first-child {display:flex;flex-direction:column}
+  .profile-grid:has(.planet-timeline)>:first-child .chart {flex:1}
+  .quick-preview .planet-timeline {margin-right:16px}
+  body.recon-intel .profile-grid:has(.planet-timeline)>:last-child,
+  body.recon-intel .quick-preview:has(.planet-timeline)>:is(.panelhead,[data-player-worlds]) {grid-column:1/-1;min-width:0}
+  .profile-grid:has(.planet-timeline) .chart,.quick-preview:has(.planet-timeline) .chart {align-content:center}
+}

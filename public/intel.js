@@ -318,6 +318,53 @@
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
+  function planetTimeline(worlds,list){
+    const levels=new Map(list.filter(t=>t.kind==='moon').map(t=>[t.coords,t.buildings?.data?.SensorPhalanx]));
+    const coverage=Array(100).fill(0), lanes=[];
+    const planets=worlds.map(p=>({...p,system:Number(p.coords.split(':')[1])})).sort((a,b)=>a.system-b.system);
+    const markers=planets.map(p=>{
+      const level=Number(levels.get(p.coords));
+      let label=p.name+' · '+p.coords;
+      if(Number.isInteger(level)&&level>0){
+        // Sensor Phalanx v1 uses linear, inclusive system distance.
+        const radius=level**2-1;
+        const start=Math.max(1,p.system-radius), end=Math.min(100,p.system+radius);
+        for(let i=start;i<=end;i++)coverage[i-1]++;
+        label+=' · Phalanx L'+level+' · '+start+'–'+end;
+      }
+      let lane=lanes.findIndex(last=>p.system-last>=6);
+      if(lane<0)lane=lanes.length;
+      lanes[lane]=p.system;
+      return `<a class="pt-planet" style="left:${p.system-.5}%;--lift:${lane*19}px"
+        href="https://orbitimperium.com/u/andromeda/location/${esc(p.coords)}" target="_blank" rel="noopener noreferrer"
+        aria-label="${esc(label)}" title="${esc(label)}"></a>`;
+    }).join('');
+    const bands=[];
+    for(let i=0;i<100;){
+      let j=i+1;
+      while(j<100 && coverage[j]===coverage[i])j++;
+      if(coverage[i])bands.push(`<i style="left:${i}%;width:${j-i}%;--depth:${1-.72**(coverage[i]-1)}" title="Systems ${i+1}–${j} · ${coverage[i]} phalanx${coverage[i]===1?'':'es'}"></i>`);
+      i=j;
+    }
+    const ticks=[1,10,20,30,40,50,60,70,80,90,100].map(n=>`<span style="left:${n-.5}%">${n}</span>`).join('');
+    const section=document.createElement('section');
+    section.className='panel planet-timeline';
+    section.innerHTML=`<div class="panelhead"><h3>Planet timeline</h3><span>Systems 1–100</span></div>
+      <div class="pt-body">
+        <div class="pt-key"><span>Planet</span>${bands.length?'<span>Phalanx range</span>':''}${coverage.some(n=>n>1)?'<span>Overlap</span>':''}</div>
+        <div class="pt-scale" style="margin-top:${Math.max(32,lanes.length*19)}px">
+          <div class="pt-track">${bands.join('')}</div><div class="pt-ticks">${ticks}</div>${markers}
+        </div>
+        <div class="pt-detail">${planets.length?'Hover or focus a planet for details':'No observed planets'}</div>
+      </div>`;
+    const detail=section.querySelector('.pt-detail'), hint=detail.textContent;
+    for(const marker of section.querySelectorAll('.pt-planet')){
+      marker.onpointerenter=marker.onfocus=()=>{detail.textContent=marker.title};
+      marker.onpointerleave=marker.onblur=()=>{detail.textContent=hint};
+    }
+    return section;
+  }
+
   function playerWorlds(panel){
     const worlds = JSON.parse(panel.dataset.playerWorlds);
     if(!data.attacks){
@@ -335,6 +382,11 @@
       const scan = byOwner.get(planet.owner)?.find(t=>t.kind==='moon' && t.coords===planet.coords && (!moon?.id || moon.id===t.id));
       if(scan) list.push({...scan,player:planet.player});
       else if(moon) list.push({...planet,id:moon.id,name:moon.name||'Moon',kind:'moon'});
+    }
+    const layout=panel.closest('.profile-grid,.quick-preview');
+    if(layout && !layout.querySelector('.planet-timeline')){
+      const graph=layout.children[layout.matches('.quick-preview')?1:0];
+      graph.after(planetTimeline(worlds,list));
     }
     const sort={order:panel.dataset.sort||'coords',direction:Number(panel.dataset.dir)||1};
     panel.innerHTML=list.length ? primeRows(list,sort) : '<p class="muted">No observed planets here.</p>';
@@ -702,7 +754,7 @@
     clearTimeout(landingTimer);
     observer.disconnect();
     for(const el of document.querySelectorAll('#view [data-ia-profile],#view [data-player-worlds],#view [data-attacks]'))el.replaceChildren();
-    for(const el of document.querySelectorAll('#view .ia-attack,#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
+    for(const el of document.querySelectorAll('#view .planet-timeline,#view .ia-attack,#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
     for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
       delete el.dataset.iaIndex;
       delete el.dataset.iaPlayer;
