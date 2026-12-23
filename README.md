@@ -30,3 +30,7 @@ ATLAS_USERS is for legacy logins only. Keep existing entries; never assign a reg
 ## Verification
 
 Run `npm test` for the data model, scope isolation, expiry, public seed migration, scheduling, rate limits and rollover. For a deployment smoke test, confirm public pages work signed out, private pages redirect to login and private APIs return 401, and only the expected player's records appear after login. Keep the original Recon instance available as a fallback.
+
+## Timeline artwork
+
+The 15 planet and three moon thumbnails in `public/worlds` are unmodified 96 px WebP files by [Orbit Imperium contributors / Unbought Games, LLC](https://github.com/unbought-games/orbit-imperium/tree/1c87e934f524864821a20c52587d0ea3ae383fd8/apps/web/public/art/atlas), © 2026 Unbought Games, LLC and contributors. They are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original artwork was generated for Orbit Imperium using OpenAI image generation on October 19, 2026. The [source records](https://github.com/unbought-games/orbit-imperium/blob/1c87e934f524864821a20c52587d0ea3ae383fd8/apps/web/public/art/atlas/sources.json) document the artwork and its provenance.

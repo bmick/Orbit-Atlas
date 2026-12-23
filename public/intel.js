@@ -318,12 +318,63 @@
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
+  // Keep the feet fixed on the scale. Spread crowded labels into staggered rows.
+  const timelineSize=new ResizeObserver(entries=>{
+    for(const {target,contentRect:{width}} of entries){
+      if(!width || !target.isConnected)continue;
+      const markers=[...target.querySelectorAll('.pt-planet')];
+      const compact=width<360, gap=compact?68:84;
+      const edge=gap/2-(compact?12:16);
+      const rows=[];
+      // Pack adjacent worlds around their mean, keeping leaders in system order.
+      for(const marker of markers){
+        const x=width*Number(marker.dataset.point)/100;
+        let row=0;
+        while(true){
+          const groups=rows[row]??=[];
+          let group={points:[{x,marker}],center:x};
+          let i=groups.length;
+          while(i && groups[i-1].right+gap>Math.min(group.center-(group.points.length-1)*gap/2,width-edge-(group.points.length-1)*gap)){
+            group.points=groups[--i].points.concat(group.points);
+            group.center=group.points.reduce((total,p)=>total+p.x,0)/group.points.length;
+          }
+          const span=(group.points.length-1)*gap;
+          const left=Math.max(edge,Math.min(group.center-span/2,width-edge-span));
+          if(!groups.length || (left+span<=width-edge &&
+            group.points.every((p,n)=>Math.abs(left+n*gap-p.x)<=gap*.8) &&
+            (!i || left>=groups[i-1].right+gap))){
+            groups.splice(i,groups.length-i,{...group,left,right:left+span});
+            break;
+          }
+          row++;
+        }
+      }
+      rows.forEach((groups,row)=>{
+        const lift=(compact?49:65)+row*(compact?86:102);
+        for(const group of groups)group.points.forEach(({x,marker},index)=>{
+          const shift=group.left+index*gap-x;
+          marker.style.setProperty('--lift',lift+'px');
+          marker.style.setProperty('--shift',shift+'px');
+          marker.style.setProperty('--tilt',Math.atan2(shift,lift)+'rad');
+          marker.style.setProperty('--length',Math.hypot(shift,lift)+'px');
+        });
+      });
+      target.style.marginTop=((compact?113:140)+Math.max(0,rows.length-1)*(compact?86:102))+'px';
+    }
+  });
+  function moonArt(id){
+    let hash=2166136261;
+    for(const c of String(id).toLowerCase())hash=Math.imul(hash^c.charCodeAt(0),16777619);
+    return '/worlds/moon-0'+(1+(hash>>>0)%3)+'-96.webp';
+  }
   function planetTimeline(worlds,list){
-    const levels=new Map(list.filter(t=>t.kind==='moon').map(t=>[t.coords,t.buildings?.data?.SensorPhalanx]));
-    const coverage=Array(100).fill(0), lanes=[];
+    const moons=new Map(list.filter(t=>t.kind==='moon').map(t=>[t.coords,t]));
+    const coverage=Array(100).fill(0);
     const planets=worlds.map(p=>({...p,system:Number(p.coords.split(':')[1])})).sort((a,b)=>a.system-b.system);
     const markers=planets.map(p=>{
-      const level=Number(levels.get(p.coords));
+      const moon=moons.get(p.coords);
+      const level=Number(moon?.buildings?.data?.SensorPhalanx);
+      const slot=p.coords.split(':')[2].padStart(2,'0');
       let label=p.name+' · '+p.coords;
       if(Number.isInteger(level)&&level>0){
         // Sensor Phalanx v1 uses linear, inclusive system distance.
@@ -332,12 +383,13 @@
         for(let i=start;i<=end;i++)coverage[i-1]++;
         label+=' · Phalanx L'+level+' · '+start+'–'+end;
       }
-      let lane=lanes.findIndex(last=>p.system-last>=6);
-      if(lane<0)lane=lanes.length;
-      lanes[lane]=p.system;
-      return `<a class="pt-planet" style="left:${p.system-.5}%;--lift:${lane*19}px"
+      if(moon)label+=' · '+(moon.name||'Moon');
+      return `<a class="pt-planet" data-point="${p.system-.5}" style="left:${p.system-.5}%"
         href="https://orbitimperium.com/u/andromeda/location/${esc(p.coords)}" target="_blank" rel="noopener noreferrer"
-        aria-label="${esc(label)}" title="${esc(label)}"></a>`;
+        aria-label="${esc(label)}" title="${esc(label)}">
+        <i class="pt-stem"></i><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
+        <img class="pt-art" alt="" src="/worlds/planet-${esc(slot)}-96.webp">
+        ${moon?`<span class="pt-orbit"><img alt="" src="${moonArt(moon.id)}"></span>`:''}</span></a>`;
     }).join('');
     const bands=[];
     for(let i=0;i<100;){
@@ -349,19 +401,12 @@
     const ticks=[1,10,20,30,40,50,60,70,80,90,100].map(n=>`<span style="left:${n-.5}%">${n}</span>`).join('');
     const section=document.createElement('section');
     section.className='panel planet-timeline';
-    section.innerHTML=`<div class="panelhead"><h3>Planet timeline</h3><span>Systems 1–100</span></div>
-      <div class="pt-body">
-        <div class="pt-key"><span>Planet</span>${bands.length?'<span>Phalanx range</span>':''}${coverage.some(n=>n>1)?'<span>Overlap</span>':''}</div>
-        <div class="pt-scale" style="margin-top:${Math.max(32,lanes.length*19)}px">
-          <div class="pt-track">${bands.join('')}</div><div class="pt-ticks">${ticks}</div>${markers}
-        </div>
-        <div class="pt-detail">${planets.length?'Hover or focus a planet for details':'No observed planets'}</div>
-      </div>`;
-    const detail=section.querySelector('.pt-detail'), hint=detail.textContent;
-    for(const marker of section.querySelectorAll('.pt-planet')){
-      marker.onpointerenter=marker.onfocus=()=>{detail.textContent=marker.title};
-      marker.onpointerleave=marker.onblur=()=>{detail.textContent=hint};
-    }
+    section.innerHTML=`<div class="panelhead"><h3>Planet timeline</h3></div>
+      <div class="pt-body"><div class="pt-scale">
+        <div class="pt-track">${bands.join('')}</div><div class="pt-ticks">${ticks}</div>${markers}
+      </div></div>`;
+    timelineSize.disconnect();
+    timelineSize.observe(section.querySelector('.pt-scale'));
     return section;
   }
 
@@ -753,6 +798,7 @@
   function clearRecon(){
     clearTimeout(landingTimer);
     observer.disconnect();
+    timelineSize.disconnect();
     for(const el of document.querySelectorAll('#view [data-ia-profile],#view [data-player-worlds],#view [data-attacks]'))el.replaceChildren();
     for(const el of document.querySelectorAll('#view .planet-timeline,#view .ia-attack,#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
     for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
