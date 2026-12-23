@@ -430,17 +430,34 @@
       const my=moon.top+moon.height/2-bounds.top-8;
       const start=width*(Number(svg.dataset.start)-1)/100;
       const end=width*Number(svg.dataset.end)/100;
-      // Short ranges keep both end caps and move the signal beside the bracket.
-      const wide=end-start>=42;
-      const signal=wide ? Math.max(start+20,Math.min(end-20,mx))
-        : end+32<width ? end+18 : start-18;
-      const left=Math.min(start,signal-13),right=Math.max(end,signal+13);
+      // Keep the level on the roomier side of the signal. For small ranges,
+      // move both outside the bracket so the two endpoints remain visible.
+      const level=svg.querySelector('.pt-level');
+      const labelSpace=level.getComputedTextLength()+6;
+      const wide=end-start>=42+labelSpace;
+      const onRight=wide ? mx<=(start+end)/2 : width-end>=start;
+      const before=15+(onRight?0:labelSpace),after=15+(onRight?labelSpace:0);
+      const signal=wide ? Math.max(start+before+5,Math.min(end-after-5,mx))
+        : onRight ? end+20 : start-20;
+      const left=Math.min(start-13,signal-before),right=Math.max(end+13,signal+after);
       let lane=lanes.findIndex(last=>last+10<left);
       if(lane<0)lane=lanes.length;
       lanes[lane]=right;
-      const y=-top-22*lane;
+      const y=-top-34*lane;
+      level.setAttribute('x',signal+(onRight?16:-16));
+      level.setAttribute('y',y+4);
+      level.setAttribute('text-anchor',onRight?'start':'end');
+      const first=svg.querySelector('.pt-first'),last=svg.querySelector('.pt-last');
+      // Separate labels for very short brackets. A level-one scan covers one system.
+      const spread=last?Math.max(0,(26-(end-start))/2):0;
+      first.setAttribute('x',last?start-spread:(start+end)/2);
+      first.setAttribute('y',y-10);
+      if(last){
+        last.setAttribute('x',end+spread);
+        last.setAttribute('y',y-10);
+      }
       const cap=Math.min(2,(end-start)/4);
-      const line=wide ? `M${start} ${y} H${signal-15} M${signal+15} ${y} H${end}`
+      const line=wide ? `M${start} ${y} H${signal-before} M${signal+after} ${y} H${end}`
         : `M${start} ${y} H${end}`;
       svg.querySelector('.pt-span').setAttribute('d',line+
         ` M${start+cap} ${y-5} q${-2*cap} 5 0 10 M${end-cap} ${y-5} q${2*cap} 5 0 10`);
@@ -448,7 +465,7 @@
       svg.querySelector('.pt-leader').setAttribute('d',`M${signal} ${y+4} L${mx} ${y+17} V${my}`);
       svg.style.left=-width*Number(marker.dataset.point)/100+'px';
     }
-    return lanes.length*22;
+    return lanes.length*34;
   }
   function moonArt(id){
     let hash=2166136261;
@@ -471,6 +488,9 @@
         label+=' · Phalanx L'+level+' · '+start+'–'+end;
         range=`<svg aria-hidden="true" class="pt-range" data-start="${start}" data-end="${end}" width="1" height="1">
           <path class="pt-leader"/><path class="pt-span"/>
+          <text class="pt-level">L${level}</text>
+          <text class="pt-first" text-anchor="middle">${start}</text>
+          ${start===end?'':`<text class="pt-last" text-anchor="middle">${end}</text>`}
           <g class="pt-signal"><circle r="2"/><path d="M-5 -4 Q-8 0 -5 4 M5 -4 Q8 0 5 4 M-9 -7 Q-14 0 -9 7 M9 -7 Q14 0 9 7"/></g>
         </svg>`;
       }

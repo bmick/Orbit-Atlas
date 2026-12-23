@@ -442,6 +442,8 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
 .pt-planet {position:absolute;top:50%;color:#e4edf4;--shift:0px;--lift:58px}
 .pt-planet::after {content:"";position:absolute;inset:-2.5px;width:5px;height:5px;border-radius:50%;background:#e9cd90;box-shadow:0 0 6px #ffca6199}
 .pt-range {position:absolute;top:0;overflow:visible;pointer-events:none;fill:none;stroke:#58afff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pt-range text {fill:#a4d6ff;stroke:#0e1a24;stroke-width:3px;paint-order:stroke;font:500 11px system-ui;font-variant-numeric:tabular-nums}
+.pt-range .pt-level {fill:#bce7ff;font-size:12px;font-weight:650}
 .pt-leader {stroke-width:1.2;opacity:.78}
 .pt-signal circle {fill:#85d6ff;stroke:none}
 .pt-signal {filter:drop-shadow(0 0 4px #2c98ff80)}
