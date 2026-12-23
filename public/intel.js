@@ -402,7 +402,6 @@
   }
   function planetTimeline(worlds,list){
     const moons=new Map(list.filter(t=>t.kind==='moon').map(t=>[t.coords,t]));
-    const coverage=Array(100).fill(0);
     const planets=worlds.map(p=>({...p,system:Number(p.coords.split(':')[1])})).sort((a,b)=>a.system-b.system);
     const markers=planets.map(p=>{
       const moon=moons.get(p.coords);
@@ -414,7 +413,6 @@
         // Sensor Phalanx v1 uses linear, inclusive system distance.
         const radius=level**2-1;
         const start=Math.max(1,p.system-radius), end=Math.min(100,p.system+radius);
-        for(let i=start;i<=end;i++)coverage[i-1]++;
         label+=' · Phalanx L'+level+' · '+start+'–'+end;
         range=`<svg aria-hidden="true" class="pt-range" data-start="${start}" data-end="${end}" width="1" height="1">
           <path class="pt-leader"/><path class="pt-span"/>
@@ -429,19 +427,12 @@
         <img class="pt-art" alt="" src="/worlds/planet-${esc(slot)}-96.webp">
         ${moon?`<span class="pt-orbit"><img alt="" src="${moonArt(moon.id)}"></span>`:''}</span></a>`;
     }).join('');
-    const bands=[];
-    for(let i=0;i<100;){
-      let j=i+1;
-      while(j<100 && coverage[j]===coverage[i])j++;
-      if(coverage[i])bands.push(`<i style="left:${i}%;width:${j-i}%;--depth:${1-.72**(coverage[i]-1)}" title="Systems ${i+1}–${j} · ${coverage[i]} phalanx${coverage[i]===1?'':'es'}"></i>`);
-      i=j;
-    }
     const ticks=[1,10,20,30,40,50,60,70,80,90,100].map(n=>`<span style="left:${n-.5}%">${n}</span>`).join('');
     const section=document.createElement('section');
     section.className='panel planet-timeline';
     section.innerHTML=`<div class="panelhead"><h3>Planet timeline</h3></div>
       <div class="pt-body"><div class="pt-scale">
-        <div class="pt-track">${bands.join('')}</div><div class="pt-ticks">${ticks}</div>${markers}
+        <div class="pt-track"></div><div class="pt-ticks">${ticks}</div>${markers}
       </div></div>`;
     timelineSize.disconnect();
     timelineSize.observe(section.querySelector('.pt-scale'));

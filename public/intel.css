@@ -434,12 +434,8 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
     linear-gradient(150deg,#101d29,#0b151e);
 }
 .pt-scale {position:relative;height:16px;margin-top:121px;--size:46px;--label:80px}
-.pt-track,.pt-track i,.pt-track::after {position:absolute;inset:0}
+.pt-track,.pt-track::after {position:absolute;inset:0}
 .pt-track {background:#9fcfee0c;border-radius:5px;overflow:hidden}
-.pt-track i {
-  background:linear-gradient(rgb(8 53 98 / var(--depth)),rgb(8 53 98 / var(--depth))),#78ccff52;
-  box-shadow:inset 0 1px #ade7ff44,inset 0 -1px #ade7ff33
-}
 .pt-track::after {content:"";top:50%;height:1px;background:#96bdd77d;pointer-events:none}
 .pt-ticks span {position:absolute;top:100%;transform:translateX(-50%);font:11px system-ui;color:#a5bbca}
 .pt-ticks span::before {content:"";display:block;margin:1px auto 5px;width:1px;height:5px;background:#658498}
