@@ -108,7 +108,7 @@
       }
       // The pointer may have crossed several rows while Recon was loading.
       const slot = drawer.querySelector('.ia-score');
-      if(slot && selected) slot.innerHTML = scoreChart(data.targets[selected.dataset.iaIndex].owner);
+      if(slot && selected) slot.innerHTML = scoreChart(selected.owner);
     } catch {
       // Keep espionage usable when the public archive is unavailable.
       scores.clear();
@@ -151,13 +151,9 @@
   handle.type = 'button';
   handle.textContent = '‹';
   document.body.append(drawer,handle);
-  let selected, foldTimer;
-  function cancelFold() {
-    clearTimeout(foldTimer);
-    foldTimer = undefined;
-  }
+  // Store the target, not its row: sorting and switching systems rebuild the DOM.
+  let selected = null;
   function fold(reset=false) {
-    cancelFold();
     drawer.classList.remove('open','locked');
     drawer.inert = true;
     if(reset){
@@ -166,38 +162,46 @@
     }
     handle.hidden = !selected;
   }
-  function inspect(row, lock=false) {
-    if(!lock && drawer.classList.contains('locked')) return;
-    cancelFold();
-    if(row!==selected){
-      const t = data.targets[row.dataset.iaIndex];
-      selected = row;
-      drawer.innerHTML = detail(t,true);
-      drawer.scrollTop = 0;
-      handle.title = 'Pin intelligence for '+(t.name || t.coords);
-      handle.setAttribute('aria-label',handle.title);
+  function selectTarget(t) {
+    if(t===selected)return;
+    selected = t;
+    drawer.innerHTML = detail(t,true);
+    drawer.scrollTop = 0;
+    handle.title = 'Show intelligence for '+(t.name || t.coords);
+    handle.setAttribute('aria-label',handle.title);
+  }
+  function refreshSelection(){
+    if(!selected)return;
+    const t=byId.get(selected.id);
+    if(!t || t.owner!==selected.owner || t.kind!==selected.kind || t.coords!==selected.coords) {
+      fold(true);
+      return;
     }
+    const scroll=drawer.scrollTop;
+    selectTarget(t);
+    drawer.scrollTop=scroll;
+  }
+  function openDrawer(lock){
     handle.hidden = true;
-    drawer.inert = !lock;
+    drawer.inert = false;
     drawer.classList.toggle('locked',lock);
     drawer.classList.add('open');
   }
-  handle.onclick = ()=>inspect(selected,true);
+  function inspect(row, lock=false) {
+    if(!lock && drawer.classList.contains('locked'))return;
+    const t=data.targets[row.dataset.iaIndex];
+    if(!t)return;
+    selectTarget(t);
+    openDrawer(lock);
+  }
+  handle.onclick = ()=>openDrawer(false);
   const drawerRow = '.location-row[data-ia-index]';
   function previewRow(e){
-    if(e.pointerType!=='mouse' || drawer.classList.contains('locked')) return;
-    // Keep moving controls under the pointer until the user leaves them.
-    if(drawer.classList.contains('open') && e.target.closest('.atlas-account,.ia-sort,#ia-tools,.ia-switch,.system-navigation'))
-      return cancelFold();
-    const row = e.target.closest(drawerRow);
-    if(!row || (!drawer.classList.contains('open') && e.target.closest('.location-owner,a')) ||
-       e.clientX >= document.documentElement.clientWidth-drawer.offsetWidth){
-      if(drawer.classList.contains('open') && foldTimer===undefined)
-        foldTimer = setTimeout(()=>fold(),500);
-      return;
-    }
-    if(row!==selected || !handle.hidden) inspect(row);
-    else if(foldTimer!==undefined) cancelFold();
+    // An explicit close stays closed until the handle or a world is clicked.
+    if(e.pointerType!=='mouse' || !handle.hidden || drawer.classList.contains('locked'))return;
+    const row=e.target.closest(drawerRow);
+    if(!row || e.target.closest('.location-owner,a'))return;
+    if(data.targets[row.dataset.iaIndex]!==selected)inspect(row);
   }
   document.addEventListener('pointermove',previewRow);
   // Scrolling can put another world under a stationary pointer.
@@ -210,7 +214,7 @@
     inspect(row,true);
   },true);
   drawer.addEventListener('click',e=>{if(e.target.closest('[data-fold]')) fold()});
-  window.addEventListener('hashchange',()=>fold(true));
+
 
   // Hover for a quick read; tap/click pins the card so long sections can scroll.
   const pop = document.createElement('aside');
@@ -277,7 +281,7 @@
   });
   pop.addEventListener('pointerenter',()=>clearTimeout(hideTimer));
   pop.addEventListener('pointerleave',maybeHide);
-  document.addEventListener('keydown',e=>{if (e.key==='Escape') {hide();fold()}});
+  document.addEventListener('keydown',e=>{if (e.key==='Escape') hide()});
   document.addEventListener('scroll',e=>{if (!pop.contains(e.target) && !pinned && !anchor?.matches(":hover")) hide()},true);
   window.addEventListener('resize',hide);
   window.addEventListener('hashchange',hide);
@@ -474,7 +478,6 @@
     return filters;
   }
   function draw() {
-    fold(true);
     hide();
     const term = $('#ia-query').value.trim().toLowerCase().replace(/[[\]]/g,'');
     const origin = $('#ia-origin').value.trim().replace(/[[\]]/g,'');
@@ -561,8 +564,8 @@
   }
   const observer=new MutationObserver(decorateRecon);
   function decorateRecon(){
-    if(selected && !selected.isConnected) fold(true);
     const container=$('#view');
+    if(selected && !container.querySelector('.system-list'))fold(true);
     for(const row of container.querySelectorAll('.location-row.occupied'))addMoon(row);
     for(const el of container.querySelectorAll('[data-ia-body]:not([data-ia-index])')){
       const t=byId.get(el.dataset.iaBody);
@@ -632,7 +635,6 @@
   }
   function clearRecon(){
     clearTimeout(landingTimer);
-    fold(true);
     observer.disconnect();
     for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
     for(const el of document.querySelectorAll('#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
@@ -650,9 +652,9 @@
       if(id!==request)return;
       if (response.status===401 || response.status===403) {
         hide();
+        fold(true);
         if(!root)clearRecon();
         if (root) {
-          fold(true);
           $('#ia-state').textContent='Private intelligence';
           $('#ia-content').innerHTML = empty('Sign in to view intelligence','Connect your Orbit account to see your own observations.');
         }
@@ -670,6 +672,7 @@
         if(!byOwner.has(target.owner))byOwner.set(target.owner,[]);
         byOwner.get(target.owner).push(target);
       }
+      refreshSelection();
       if (root) {
         $('#ia-tools').hidden=false;
         draw();

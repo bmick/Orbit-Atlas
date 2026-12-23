@@ -288,8 +288,7 @@
   transform:translateX(100%);transition:transform var(--ia-slide);
   pointer-events:none;box-shadow:none;
 }
-.ia-drawer.open {transform:translateX(0);box-shadow:-10px 0 32px #0004}
-.ia-drawer.locked {pointer-events:auto}
+.ia-drawer.open {transform:translateX(0);box-shadow:-10px 0 32px #0004;pointer-events:auto}
 .ia-drawer>.ia-headline {
   position:sticky;top:0;background:var(--ia-panel);padding:16px 0;
   justify-content:flex-start;gap:12px;margin:0;
