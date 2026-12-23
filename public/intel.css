@@ -140,7 +140,10 @@
   body:has(.ia-prime,#view .system-list)>:is(main,#nav) {
     width:100%;box-sizing:border-box;padding-inline:clamp(14px,1.5vw,32px);
   }
-  body:has(.ia-drawer.open) :is(#nav .atlas-top,#nav nav,.system-list,.system-toolbar,#ia-tools,.ia-heading) {
+  /* Move the entire Players view once, including the chart and attack history. */
+  body:has(.ia-drawer.open) :is(#nav .atlas-top,#nav nav,
+      main:has([data-player-worlds]) > *,.system-list:not([data-player-worlds] *),
+      .system-toolbar,#ia-tools,.ia-heading) {
     margin-right:var(--ia-dock);
   }
   /* Keep the filter rows at a stable height as the drawer moves. */
@@ -149,7 +152,9 @@
   @media(max-width:1060px) {#intel.ia-prime #ia-limits {grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:1450px) {#intel.ia-prime .ia-find {min-width:100%}}
   @media(prefers-reduced-motion:no-preference) {
-    :is(#nav .atlas-top,#nav nav,.system-list,.system-toolbar,#intel.ia-prime #ia-tools,#intel.ia-prime .ia-heading) {
+    :is(#nav .atlas-top,#nav nav,
+      main:has([data-player-worlds]) > *,.system-list:not([data-player-worlds] *),
+      .system-toolbar,#intel.ia-prime #ia-tools,#intel.ia-prime .ia-heading) {
       transition:margin-right var(--ia-slide);
     }
   }
