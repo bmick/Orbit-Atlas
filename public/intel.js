@@ -318,48 +318,64 @@
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
-  // Keep the feet fixed on the scale. Spread crowded labels into staggered rows.
+  // Keep the same left-to-right order at both ends of every segment.
+  // Reserve a narrow passage through each row for every stem continuing above it.
+  function placePlanets(markers,width){
+    const compact=width<360, gap=compact?70:86;
+    const available=width+(compact?24:32);
+    let pending=markers.map(marker=>({
+      marker,anchor:width*Number(marker.dataset.point)/100,path:'M0 0'
+    }));
+    let lift=compact?57:72;
+    while(pending.length){
+      const passage=Math.min(8,Math.max(0,available-gap)/pending.length);
+      const capacity=Math.max(1,Math.floor((available-pending.length*passage)/(gap-passage)));
+      const count=Math.min(capacity,pending.length);
+      const stride=pending.length/count;
+      const here=new Set(Array.from({length:count},(_,i)=>Math.floor((i+.5)*stride)));
+      const sizes=pending.map((_,i)=>here.has(i)?gap:passage);
+
+      // Merge overlapping groups at their mean position to minimize displacement.
+      const groups=[];
+      let used=0;
+      pending.forEach((point,i)=>{
+        point.offset=used+sizes[i]/2;
+        used+=sizes[i];
+        let group={mean:(point.x??point.anchor)-point.offset,points:[point]};
+        while(groups.length && groups.at(-1).mean>group.mean){
+          const prev=groups.pop();
+          const points=prev.points.concat(group.points);
+          group={points,mean:(prev.mean*prev.points.length+group.mean*group.points.length)/points.length};
+        }
+        groups.push(group);
+      });
+      const margin=(width-available)/2;
+      for(const {mean,points} of groups){
+        const left=Math.max(margin,Math.min(mean,width-margin-used));
+        for(const point of points)point.x=left+point.offset;
+      }
+      pending=pending.filter((point,i)=>{
+        const {marker,anchor,x}=point;
+        const shift=x-anchor;
+        point.path+=` L${shift} ${-lift+(compact?21:28)}`;
+        if(!here.has(i)){
+          point.path+=` V${-lift-(compact?58:69)}`;
+          return true;
+        }
+        marker.style.setProperty('--lift',lift+'px');
+        marker.style.setProperty('--shift',shift+'px');
+        marker.querySelector('.pt-stem path').setAttribute('d',point.path+' V'+(-lift+(compact?12:16)));
+        return false;
+      });
+      if(pending.length)lift+=compact?108:130;
+    }
+    return lift+(compact?64:76);
+  }
   const timelineSize=new ResizeObserver(entries=>{
     for(const {target,contentRect:{width}} of entries){
       if(!width || !target.isConnected)continue;
       const markers=[...target.querySelectorAll('.pt-planet')];
-      const compact=width<360, gap=compact?68:84;
-      const edge=gap/2-(compact?12:16);
-      const rows=[];
-      // Pack adjacent worlds around their mean, keeping leaders in system order.
-      for(const marker of markers){
-        const x=width*Number(marker.dataset.point)/100;
-        let row=0;
-        while(true){
-          const groups=rows[row]??=[];
-          let group={points:[{x,marker}],center:x};
-          let i=groups.length;
-          while(i && groups[i-1].right+gap>Math.min(group.center-(group.points.length-1)*gap/2,width-edge-(group.points.length-1)*gap)){
-            group.points=groups[--i].points.concat(group.points);
-            group.center=group.points.reduce((total,p)=>total+p.x,0)/group.points.length;
-          }
-          const span=(group.points.length-1)*gap;
-          const left=Math.max(edge,Math.min(group.center-span/2,width-edge-span));
-          if(!groups.length || (left+span<=width-edge &&
-            group.points.every((p,n)=>Math.abs(left+n*gap-p.x)<=gap*.8) &&
-            (!i || left>=groups[i-1].right+gap))){
-            groups.splice(i,groups.length-i,{...group,left,right:left+span});
-            break;
-          }
-          row++;
-        }
-      }
-      rows.forEach((groups,row)=>{
-        const lift=(compact?49:65)+row*(compact?86:102);
-        for(const group of groups)group.points.forEach(({x,marker},index)=>{
-          const shift=group.left+index*gap-x;
-          marker.style.setProperty('--lift',lift+'px');
-          marker.style.setProperty('--shift',shift+'px');
-          marker.style.setProperty('--tilt',Math.atan2(shift,lift)+'rad');
-          marker.style.setProperty('--length',Math.hypot(shift,lift)+'px');
-        });
-      });
-      const top=(compact?113:140)+Math.max(0,rows.length-1)*(compact?86:102);
+      const top=placePlanets(markers,width);
       const extra=layoutPhalanxes(target,markers,width,top);
       target.style.marginTop=(top+extra)+'px';
     }
@@ -423,7 +439,7 @@
       return `<a class="pt-planet" data-point="${p.system-.5}" style="left:${p.system-.5}%"
         href="https://orbitimperium.com/u/andromeda/location/${esc(p.coords)}" target="_blank" rel="noopener noreferrer"
         aria-label="${esc(label)}" title="${esc(label)}">
-        ${range}<i class="pt-stem"></i><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
+        ${range}<svg class="pt-stem" aria-hidden="true" width="1" height="1"><path/></svg><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
         <img class="pt-art" alt="" src="/worlds/planet-${esc(slot)}-96.webp">
         ${moon?`<span class="pt-orbit"><img alt="" src="${moonArt(moon.id)}"></span>`:''}</span></a>`;
     }).join('');

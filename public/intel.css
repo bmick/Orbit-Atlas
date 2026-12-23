@@ -447,8 +447,7 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
 .pt-signal {filter:drop-shadow(0 0 4px #2c98ff80)}
 .pt-scale:has(.pt-planet:is(:hover,:focus-visible)) .pt-planet:not(:hover,:focus-visible) .pt-range {opacity:.28}
 .pt-planet:is(:hover,:focus-visible) .pt-range {stroke:#a4e0ff}
-.pt-stem {position:absolute;bottom:0;left:-.5px;height:var(--length);width:1px;transform-origin:bottom;
-  transform:rotate(var(--tilt));background:linear-gradient(transparent 16px,#cbe5f980 18px,#eccb86c9)}
+.pt-stem {position:absolute;inset:0;overflow:visible;pointer-events:none;fill:none;stroke:#d4c398ad;stroke-linejoin:round}
 .pt-world {position:absolute;left:var(--shift);bottom:var(--lift);transform:translate(-50%,50%);
   width:var(--size);height:var(--size);z-index:1;border-radius:50%;background:radial-gradient(#101d29 55%,transparent 58%)}
 .pt-art {width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px #020914aa) drop-shadow(0 0 8px #80caff36)}
@@ -460,7 +459,7 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
 .pt-orbit img {position:absolute;width:24%;aspect-ratio:1;height:auto;right:-11%;top:39%;filter:drop-shadow(0 1px 3px #000)}
 .pt-planet:is(:hover,:focus-visible) .pt-name {color:#ffe4a9}
 .pt-planet:is(:hover,:focus-visible) .pt-world {box-shadow:0 0 0 1px #f3d291,0 0 20px #eac27359}
-.pt-planet:is(:hover,:focus-visible) .pt-stem {background:#ffd988}
+.pt-planet:is(:hover,:focus-visible) .pt-stem {stroke:#ffd988}
 .pt-scale:has(.pt-planet:is(:hover,:focus-visible)) .pt-planet:not(:hover,:focus-visible) .pt-stem {opacity:.22}
 @container (max-width:440px){
   .pt-ticks span:nth-child(even) {display:none}
