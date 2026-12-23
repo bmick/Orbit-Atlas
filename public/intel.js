@@ -288,7 +288,7 @@
       ${tech ? `<div class="ia-stat"><small>Weapons / Shield / Armour</small><b>${['weapon','shield','armo'].map(prefix=>fmt(Object.entries(tech.research.data).find(([k])=>k.toLowerCase().startsWith(prefix))?.[1])).join(' / ')}</b>${source(tech.research)}</div>` : ''}</section>
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
   }
-  function primeRows(list, sort={order,direction}, privateView=true) {
+  function primeRows(list, sort={order,direction}) {
     const {order:column,direction:dir}=sort;
     const sorts = {coords:'Coords',name:'World',at:'Last seen',player:'Player',...numericColumns};
     const controls = Object.entries(sorts).map(([key,label])=>{
@@ -314,12 +314,20 @@
       ${galaxyStats(t)}
       ${amount('salvage',t)}
       ${amount('score',t)}
-      ${privateView && t.id ? attackBox(t.id,t.coords+' '+t.kind) : ''}
+      ${t.id ? attackBox(t.id,t.coords+' '+t.kind) : ''}
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
   function playerWorlds(panel){
     const worlds = JSON.parse(panel.dataset.playerWorlds);
+    if(!data.attacks){
+      panel.onclick=null;
+      const rows=worlds.map(p=>`<tr><td>${esc(p.name)}</td>
+        <td><a href="https://orbitimperium.com/u/andromeda/location/${esc(p.coords)}" target="_blank" rel="noopener noreferrer">${esc(p.coords)}</a></td></tr>`).join('');
+      panel.innerHTML=rows ? `<table class="public-planets"><thead><tr><th scope="col">Planet</th><th scope="col">Coordinates</th></tr></thead><tbody>${rows}</tbody></table>`
+        : '<p class="muted">No observed planets here.</p>';
+      return;
+    }
     const list = [];
     for(const {moon,...planet} of worlds){
       const intel = byId.get(planet.id);
@@ -329,7 +337,7 @@
       else if(moon) list.push({...planet,id:moon.id,name:moon.name||'Moon',kind:'moon'});
     }
     const sort={order:panel.dataset.sort||'coords',direction:Number(panel.dataset.dir)||1};
-    panel.innerHTML=list.length ? primeRows(list,sort,!!data.attacks) : '<p class="muted">No observed planets here.</p>';
+    panel.innerHTML=list.length ? primeRows(list,sort) : '<p class="muted">No observed planets here.</p>';
     panel.onclick=e=>{
       const key=e.target.closest('[data-ia-sort]')?.dataset.iaSort;
       if(!key)return;
@@ -344,21 +352,19 @@
   function latestAttacks(panel){
     const owner=panel.dataset.attacks;
     const cutoff=Date.now()-168*hour;
-    const battles=data.attacks?.filter(a=>a.at>=cutoff && (!owner ||
+    const battles=data.attacks.filter(a=>a.at>=cutoff && (!owner ||
       a.attackers.some(p=>p.id===owner) || a.defenders.some(p=>p.id===owner)));
     const side=players=>players.map(p=>`<a href="${link(p.id)}">${esc(p.name)}</a>`).join(', ') || 'Unknown';
     const outcomes={AttackerVictory:'Attacker won',DefenderVictory:'Defender won',Draw:'Draw'};
-    const rows=battles?.map(a=>{
+    const rows=battles.map(a=>{
       const location=a.coords ? `<a href="https://orbitimperium.com/u/andromeda/location/${esc(a.coords)}" target="_blank" rel="noopener noreferrer">${esc(a.coords)}</a>` : '—';
       return `<tr><td class="ia-left">${esc(date(a.at))}</td><td class="ia-left">${side(a.attackers)}</td>
         <td class="ia-left">${side(a.defenders)}</td><td class="ia-left">${location}<small>${esc([a.name,a.kind].filter(Boolean).join(' · '))}</small></td>
         <td>${esc(outcomes[a.outcome]||a.outcome||'Unknown')}</td>
         ${['metal','crystal','deuterium'].map(k=>`<td>${a.loot?fmt(a.loot[k]):'—'}</td>`).join('')}</tr>`;
     }).join('');
-    const heading=`<div class="panelhead"><h3>Latest attacks</h3><span>Past 7 days${battles?' · '+fmt(battles.length):''}</span></div>`;
-    const message=battles ? 'No attacks in your reports for this period.' :
-      attackUser ? 'Combat reports unavailable. Check your Orbit connection or refresh.' :
-      '<a href="/login?next='+encodeURIComponent(location.pathname+location.hash)+'">Log in</a> to see your combat reports.';
+    const heading=`<div class="panelhead"><h3>Latest attacks</h3><span>Past 7 days · ${fmt(battles.length)}</span></div>`;
+    const message='No attacks in your reports for this period.';
     panel.innerHTML=heading+(rows ? `<div class="ia-board"><table class="ia-grid" aria-label="Latest attacks">
       <thead><tr><th class="ia-left">Local time</th><th class="ia-left">Attacker</th><th class="ia-left">Defender</th><th class="ia-left">World</th>
       <th>Outcome</th><th>Metal</th><th>Crystal</th><th>Deuterium</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">${message}</p>`);
@@ -618,8 +624,8 @@
   function decorateRecon(){
     const container=$('#view');
     for(const panel of container.querySelectorAll('[data-player-worlds]:empty'))playerWorlds(panel);
-    for(const panel of container.querySelectorAll('[data-attacks]:empty'))latestAttacks(panel);
     if(!data.attacks)return;
+    for(const panel of container.querySelectorAll('[data-attacks]:empty'))latestAttacks(panel);
     if(selected && !container.querySelector('.system-list'))fold(true);
     for(const row of container.querySelectorAll('.location-row.occupied')){
       addMoon(row);
@@ -756,6 +762,7 @@
   }
   function refreshRecon(){
     clearRecon();
+    document.body.classList.toggle('recon-intel',!!data.attacks);
     decorateRecon();
     observer.observe($('#view'),{childList:true,subtree:true});
   }

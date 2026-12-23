@@ -137,7 +137,7 @@
 /* Galaxy and Prime Targets share a row grid measured against the space beside the drawer. */
 :root {--ia-dock:clamp(330px,30vw,520px);--ia-slide:280ms cubic-bezier(.25,.8,.25,1)}
 @media(min-width:901px) {
-  body:has(.ia-prime,#view .system-list)>:is(main,#nav) {
+  body:is(:has(.ia-prime),.recon-intel:has(#view .system-list))>:is(main,#nav) {
     width:100%;box-sizing:border-box;padding-inline:clamp(14px,1.5vw,32px);
   }
   /* Move the entire Players view once, including the chart and attack history. */
@@ -357,7 +357,7 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 .ia-targets :is(.location-row,.ia-sort) {padding-left:36px}
 .ia-targets .location-row {position:relative}
 .ia-targets .ia-attack {position:absolute;left:4px;top:50%;transform:translateY(-50%)}
-.system-list .unoccupied::before {content:"";flex:0 0 26px}
+body.recon-intel .system-list .unoccupied::before {content:"";flex:0 0 26px}
 .system-list .ia-attack {display:grid;place-items:center;flex:none;width:26px;height:30px;cursor:pointer}
 .system-list .ia-attack input[type=checkbox] {grid-area:1/1;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;margin:0}
 .ia-attack svg {grid-area:1/1;pointer-events:none;width:20px;height:20px;box-sizing:border-box;padding:1px;
@@ -372,7 +372,7 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 }
 [data-player-worlds] .ia-jump {color:var(--gold)}
 [data-player-worlds] .ia-sort button:hover {color:var(--text)}
-.profile-grid:has([data-player-worlds]) {grid-template-columns:minmax(0,1fr)}
+body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:minmax(0,1fr)}
 #player-search-layout:has([data-player-worlds]) {grid-template-columns:minmax(0,1fr);gap:12px}
 #player-search-layout:has([data-player-worlds]) #player-matches {
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px
@@ -402,4 +402,24 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
   [data-attacks] td:nth-child(6)::before {content:"Metal"}
   [data-attacks] td:nth-child(7)::before {content:"Crystal"}
   [data-attacks] td:nth-child(8)::before {content:"Deuterium"}
+}
+
+/* Public Recon has no report columns or attack controls. */
+[data-attacks]:empty {display:none}
+.public-planets :is(th,td) {padding:10px 16px;text-align:left}
+.public-planets :is(th,td):last-child {text-align:right;width:1%}
+.public-planets td:first-child {white-space:normal;overflow-wrap:anywhere}
+@media(min-width:541px){
+  body:not(.recon-intel) #view .location-details {grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr)}
+  body:not(.recon-intel) #view .location-coordinate {grid-column:2;text-align:center}
+  body:not(.recon-intel) #view .location-owner {grid-column:3;text-align:right}
+}
+@media(min-width:901px){
+  body:not(.recon-intel) :is(.profile-grid,.quick-preview) {
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start
+  }
+  body:not(.recon-intel) .quick-preview > .panelhead:first-child {grid-column:1/-1}
+  body:not(.recon-intel) .quick-preview > :nth-child(2) {grid-column:1;grid-row:2/4}
+  body:not(.recon-intel) .quick-preview > :nth-child(n+3) {grid-column:2}
+  body:not(.recon-intel) .quick-preview {grid-template-rows:auto auto 1fr}
 }
