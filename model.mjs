@@ -73,11 +73,23 @@ function latestFlights(scans){
  return result
 }
 // Match a timed intercept, not an unrelated raid later that day.
-function markIntercepts(flights,reports,player,now){
- if(!player)return
- const battles=reports.map(r=>r.payload).filter(p=>p.kind==='Combat'&&p.mission==='Attack'&&
-   p.at<=now&&p.participants?.some(a=>a.side==='Attacker'&&a.owner===player))
-   .sort((a,b)=>a.at-b.at)
+// Apply raids only to the derived view. A fresh observation replaces the estimate.
+function applyRaids(bodies,battles){
+ for(const p of battles){
+  if(!p.target)continue
+  const t=bodies.get(p.target_kind+':'+coords(p.target))
+  if(!t)continue
+  const defenders=p.participants.filter(a=>a.side==='Defender')
+  if(defenders.length&&!defenders.some(a=>a.owner===t.owner))continue
+  if(p.at>t.at)t.hitAt=p.at // Battles are ordered oldest first.
+  // A partial scan can update the world without replacing the resource reading.
+  if(!t.resources||p.at<=t.resources.at||!p.loot)continue
+  const loot=amounts(p.loot)
+  for(const k of res)t.resources.data[k]=Math.max(0,t.resources.data[k]-loot[k])
+  t.resources.adjusted=true
+ }
+}
+function markIntercepts(flights,battles,now){
  const matches=new Map()
  for(const scan of flights)for(const row of scan.rows){
   const dest=row.endpoints?.effective_destination, eta=row.deadline?.at, owner=row.owner?.id
@@ -170,6 +182,11 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
    if(k==='fleet'&&f&&likelyLost(f,drops))t[k].uncertain=true
   }
  }
+ const battles=player ? reports.filter(r=>r.source!=='Alliance').map(r=>r.payload)
+  .filter(p=>p.kind==='Combat'&&p.mission==='Attack'&&p.at<=now&&
+    p.participants?.some(a=>a.side==='Attacker'&&a.owner===player))
+  .sort((a,b)=>a.at-b.at) : []
+ applyRaids(bodies,battles)
  for(const t of bodies.values())if(t.fleet?.uncertain)delete t.fleet
  for(const f of best.values()){
   const key=(f.kind==='moon'?'Moon':'Planet')+':'+f.coords
@@ -183,6 +200,6 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
  }
  const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))
  const latest=latestFlights(flights)
- markIntercepts(latest,reports,player,now)
+ markIntercepts(latest,battles,now)
  return {targets,flights:latest}
 }

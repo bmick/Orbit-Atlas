@@ -113,3 +113,33 @@ test('Phalanx keeps latest observation per flight, simultaneous twins and true b
  const unknown=scan(now,[{...row,ships:[{ship_type:'Unpriced',count:1}]},{...row,ships:[]}])
  assert.deepEqual(intel([unknown],now).flights[0].rows.map(r=>r.estimate),[null,null])
 })
+
+test('personal raids adjust the latest known stock once per report until rescanned',async()=>{
+ const db=new PGlite(),scope='u/e/A'
+ const scan=observed(12*day,0,3,6000000)
+ scan.payload.resources.value.crystal='7000000'
+ const raid=(id,age,metal,extra={})=>({header:{id},payload:{
+  kind:'Combat',mission:'Attack',target:coordinates,target_kind:'Planet',at:now-age,
+  participants:[{side:'Attacker',owner:'A'},{side:'Defender',owner:'P'}],
+  loot:{metal:String(metal*1e6),crystal:'5000000',deuterium:'0'},...extra
+ }})
+ try{
+  await init(db)
+  const first=raid('first',10*day,3000000)
+  for(const r of [scan,first,first,raid('old',12*day,1),raid('moon',day,1,{target_kind:'Moon'}),
+   raid('incoming',day,1,{participants:[{side:'Defender',owner:'A'}]}),
+   raid('other',day,1,{participants:[{side:'Attacker',owner:'A'},{side:'Defender',owner:'Q'}]})])
+    await save(db,scope,r)
+  const rows=await load(db,scope,false)
+  const read=(...more)=>intel([...more,...rows],now,'A').targets[0]
+  assert.equal(read().hitAt,now-10*day)
+  assert.deepEqual(read().resources.data,{metal:3000000,crystal:2,deuterium:0})
+  const second=raid('second',day,1000000)
+  assert.deepEqual(read(second).resources.data,{metal:2000000,crystal:0,deuterium:0})
+  assert.equal(read(second).hitAt,now-day)
+  const fresh=observed(1000,0,3,4200000)
+  assert.equal(read(second,fresh).hitAt,undefined)
+  assert.equal(read(second,fresh).resources.data.metal,4200000)
+  assert.equal(read(fresh,raid('empty',500,0,{loot:null})).hitAt,now-500)
+ }finally{await db.close()}
+})

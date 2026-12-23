@@ -67,6 +67,11 @@
     return rows.filter(([id])=>kind!=='planet'||k!=='buildings'||!lunar.includes(id))
       .sort(([a],[b])=>rank(a)-rank(b)||(a<b?-1:a>b?1:0));
   }
+  function hitStamp(t) {
+    if(!t.hitAt)return '';
+    const hint=esc('You attacked this world after the last scan · '+date(t.hitAt));
+    return `<span class="ia-result ia-hit" title="${hint}" aria-label="${hint}">HIT</span>`;
+  }
   function fleetLead(t, galaxy=false) {
     const f=t.lastFleet;
     if(!f || f.at===t.fleet?.at) return '';
@@ -81,7 +86,7 @@
       ? rows.map(([name,n])=>`<div class="ia-line"><span>${human(name)}</span><b>${fmt(n)}</b></div>`).join('')
       : '<div class="ia-note">None observed</div>';
     const lead=k==='fleet' && fleetLead(t) ? section({kind:t.kind,lastKnownFleet:t.lastFleet},'lastKnownFleet') : '';
-    return `<div class="ia-group"><div class="ia-headline"><strong>${human(k)}</strong>${source(observation)}</div>${content}${lead}</div>`;
+    return `<div class="ia-group"><div class="ia-headline"><strong>${observation?.adjusted ? "Resources after loot" : human(k)}</strong>${source(observation)}</div>${content}${lead}</div>`;
   }
   const scores = new Map();
   async function loadScores(){
@@ -128,7 +133,7 @@
       </svg><div><span>${day(first.time)}</span><span>${day(last.time)}</span></div>`;
   }
   function detail(t, sidebar=false) {
-    return `<div class="ia-headline">${sidebar ? '<button type="button" data-fold aria-label="Close intelligence">→</button>' : ''}<div class="ia-life">${orb(t)}<div><strong>${title(t)}</strong><div class="ia-note">${esc(t.coords)} · <a href="${link(t.owner)}">${esc(t.player)}</a></div></div></div>
+    return `<div class="ia-headline">${sidebar ? '<button type="button" data-fold aria-label="Close intelligence">→</button>' : ''}<div class="ia-life">${orb(t)}<div><strong>${title(t)}</strong>${hitStamp(t)}<div class="ia-note">${esc(t.coords)} · <a href="${link(t.owner)}">${esc(t.player)}</a></div></div></div>
       ${sidebar ? '' : '<button aria-label="Close intelligence" type="button" data-ia-close>×</button>'}</div>
       ${sidebar && root ? `<div class="ia-score">${scoreChart(t.owner)}</div>` : ''}
       <div class="ia-details">${fields.map(k=>section(t,k)).join('')}</div>`;
@@ -273,7 +278,7 @@
   window.addEventListener('hashchange',hide);
 
   function world(t, expandable) {
-    return `<button type="button" class="ia-world" ${expandable ? 'aria-expanded="false"' : ''} aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}</small></span></button>`;
+    return `<button type="button" class="ia-world" ${expandable ? 'aria-expanded="false"' : ''} aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}${hitStamp(t)}</small></span></button>`;
   }
   function value(n,s) {
     return `${fmt(n)}<small>${s ? age(s.at) : 'Unknown'}</small>`;
@@ -544,7 +549,7 @@
     return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';
   }
   function intelButton(t){
-    return `<button class="ia-jump" type="button" aria-label="Inspect ${title(t)}" title="${esc(date(t.at))}"><time datetime="${new Date(t.at).toISOString()}">${since(t.at)}</time></button>`;
+    return `<button class="ia-jump" type="button" aria-label="Inspect ${title(t)}" title="${esc(date(t.at))}"><time datetime="${new Date(t.at).toISOString()}">${since(t.at)}</time>${hitStamp(t)}</button>`;
   }
   function addMoon(row){
     const coords=row.querySelector('.location-coordinate').textContent;

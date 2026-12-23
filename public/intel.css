@@ -256,3 +256,5 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 #intel .ia-limit select {padding:0 8px;border-radius:7px 0 0 7px;color:var(--ia-ice)}
 #intel .ia-limit input {width:100%;min-width:0;border-left:0;border-radius:0 7px 7px 0;padding:0 8px}
 #intel .ia-limit:has(input:not(:placeholder-shown)) label {color:var(--ia-ice)}
+
+.ia-result.ia-hit {display:inline-block;margin:0 0 0 6px;padding:2px 5px;font-size:10px;font-weight:700;line-height:1.1;vertical-align:middle;white-space:nowrap}
