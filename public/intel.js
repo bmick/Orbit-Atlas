@@ -34,7 +34,9 @@
   const targetTotals = (t,index) => {
     const stock = sum(t.resources?.data), debris = sum(t.debris);
     return {
-      ...t,index,stock, salvage:debris, ships:sum(t.fleet?.data), forts:sum(t.defenses?.data),
+      ...t,index,stock,
+      metal:t.resources?.data?.metal, crystal:t.resources?.data?.crystal, deuterium:t.resources?.data?.deuterium,
+      salvage:debris, ships:sum(t.fleet?.data), forts:sum(t.defenses?.data),
       score:stock!=null && debris!=null ? stock+debris : null
     };
   };
@@ -184,6 +186,9 @@
   const drawerRow = '.location-row[data-ia-index]';
   function previewRow(e){
     if(e.pointerType!=='mouse' || drawer.classList.contains('locked')) return;
+    // Keep moving controls under the pointer until the user leaves them.
+    if(drawer.classList.contains('open') && e.target.closest('.atlas-account,.ia-sort,#ia-tools,.ia-switch,.system-navigation'))
+      return cancelFold();
     const row = e.target.closest(drawerRow);
     if(!row || (!drawer.classList.contains('open') && e.target.closest('.location-owner,a')) ||
        e.clientX >= document.documentElement.clientWidth-drawer.offsetWidth){
@@ -294,29 +299,32 @@
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
   }
   function primeRows(list) {
-    const sorts = {score:'Target value',stock:'Resources',salvage:'Fleet debris',ships:'Ships',forts:'Defenses',at:'Last seen',coords:'Coordinates',player:'Player'};
-    const controls = Object.entries(sorts).map(([key,label])=>
-      `<button type="button" data-ia-sort="${key}" aria-pressed="${key===order}">${label}${key===order ? (direction>0?' ↑':' ↓'):''}</button>`).join('');
-    const metric = ['stock','salvage'].includes(order) ? order : 'score';
+    const sorts = {coords:'Coords',name:'World',at:'Last seen',player:'Player',...numericColumns};
+    const controls = Object.entries(sorts).map(([key,label])=>{
+      const active=key===order;
+      const short=({deuterium:'Deut',stock:'Total',salvage:'Debris',score:'Value',forts:'Defs',at:'Seen'})[key] || label;
+      return `<button type="button" data-ia-sort="${key}" aria-pressed="${active}" title="${label}" aria-label="${label}${active?(direction>0?', ascending':', descending'):''}"><span>${label}</span><span>${short}</span>${active?(direction>0?' ↑':' ↓'):''}</button>`;
+    }).join('');
     const sorted = list.slice().sort((a,b)=>{
       const x = a[order], y = b[order];
       if (x==null || y==null) return Number(x==null)-Number(y==null);
       return direction*(typeof x==='string' ? x.localeCompare(y,undefined,{numeric:true}) : x-y);
     });
-    const rows = sorted.map(t=>{
-      const hint = 'Target value: '+fmt(t.score)+' · Resources: '+fmt(t.stock)+' · Fleet debris: '+fmt(t.salvage);
-      return `<article class="location-row" data-ia-index="${t.index}">
-        ${orb(t)}
-        <div class="location-details">
-          <span class="location-name"><span class="ia-body-name" title="${title(t)}">${title(t)}</span>${intelButton(t)}</span>
-          ${galaxyStats(t)}
-          <a class="location-coordinate" href="https://orbitimperium.com/u/andromeda/location/${esc(t.coords)}" target="_blank" rel="noopener noreferrer">${esc(t.coords)}</a>
-          <div class="location-owner"><a href="${link(t.owner)}" title="${esc(t.player)}">${esc(t.player)}</a></div>
-          <span class="ia-total" title="${hint}" aria-label="${hint}"><small>${sorts[metric]}</small>${quantity(t[metric])}</span>
-        </div>
-      </article>`;
-    }).join('');
-    return `<div class="ia-sort" role="group" aria-label="Sort targets"><span>Sort by</span>${controls}</div><div class="system-list ia-targets">${rows}</div>`;
+    const amount = (key,t) => {
+      const hint=numericColumns[key]+': '+fmt(t[key]);
+      return `<span class="ia-number ia-amount-${key}" title="${hint}" aria-label="${hint}">${quantity(t[key])}</span>`;
+    };
+    const rows = sorted.map(t=>`<article class="location-row" data-ia-index="${t.index}">
+      <a class="location-coordinate" href="https://orbitimperium.com/u/andromeda/location/${esc(t.coords)}" target="_blank" rel="noopener noreferrer">${esc(t.coords)}</a>
+      <span class="location-name">${orb(t)}<span class="ia-body-name" title="${title(t)}">${title(t)}</span></span>
+      ${intelButton(t)}
+      <div class="location-owner"><a href="${link(t.owner)}" title="${esc(t.player)}">${esc(t.player)}</a></div>
+      ${amount('stock',t)}
+      ${galaxyStats(t)}
+      ${amount('salvage',t)}
+      ${amount('score',t)}
+    </article>`).join('');
+    return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
   function profileTable(list) {
     const columns = [['coords','World'],['stock','Resources'],['ships','Ships'],['forts','Defenses'],['at','Last seen']];
@@ -420,7 +428,7 @@
     }).join('');
   }
 
-  const numericColumns = {score:'Target value', stock:'Resources', salvage:'Fleet debris', ships:'Ships', forts:'Defenses'};
+  const numericColumns = {stock:'Total res',metal:'Metal',crystal:'Crystal',deuterium:'Deuterium',ships:'Ships',forts:'Defenses',salvage:'Fleet debris',score:'Target value'};
   const comparisons = {
     '<':(a,b)=>a<b, '≤':(a,b)=>a<=b, '=':(a,b)=>a===b, '≥':(a,b)=>a>=b, '>':(a,b)=>a>b
   };
@@ -617,7 +625,7 @@
     $('#ia-content').onclick = e=>{
       const key = e.target.closest('button[data-ia-sort]')?.dataset.iaSort;
       if (!key) return;
-      direction = key===order ? -direction : ['coords','player'].includes(key)?1:-1;
+      direction = key===order ? -direction : ['coords','name','player'].includes(key)?1:-1;
       order = key;
       draw();
     };
