@@ -24,7 +24,7 @@ function coord(p){const c=p.coordinates;return `${c.galaxy}:${c.system}:${c.posi
 function planetTable(list,player){
  const worlds=list.map(p=>({id:p.id,coords:coord(p),name:p.name||'Unnamed planet',kind:'planet',
   owner:p.owner,player:player.username,moon:p.moon&&{id:p.moon.id,name:p.moon.name}}))
- return `<div data-player-worlds="${esc(JSON.stringify(worlds))}"></div>`
+ return `<div data-player-name="${esc(player.username)}" data-player-worlds="${esc(JSON.stringify(worlds))}"></div>`
 }
 function attackPanel(id=''){
  return `<section class="ia-inline" data-attacks="${esc(id)}"></section>`

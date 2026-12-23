@@ -400,7 +400,7 @@
     for(const c of String(id).toLowerCase())hash=Math.imul(hash^c.charCodeAt(0),16777619);
     return '/worlds/moon-0'+(1+(hash>>>0)%3)+'-96.webp';
   }
-  function planetTimeline(worlds,list){
+  function planetTimeline(worlds,list,username){
     const moons=new Map(list.filter(t=>t.kind==='moon').map(t=>[t.coords,t]));
     const planets=worlds.map(p=>({...p,system:Number(p.coords.split(':')[1])})).sort((a,b)=>a.system-b.system);
     const markers=planets.map(p=>{
@@ -430,7 +430,7 @@
     const ticks=[1,10,20,30,40,50,60,70,80,90,100].map(n=>`<span style="left:${n-.5}%">${n}</span>`).join('');
     const section=document.createElement('section');
     section.className='panel planet-timeline';
-    section.innerHTML=`<div class="panelhead"><h3>Planet timeline</h3></div>
+    section.innerHTML=`<div class="panelhead"><h3>${esc(username || 'Player')}’s Empire</h3></div>
       <div class="pt-body"><div class="pt-scale">
         <div class="pt-track"></div><div class="pt-ticks">${ticks}</div>${markers}
       </div></div>`;
@@ -460,7 +460,7 @@
     const layout=panel.closest('.profile-grid,.quick-preview');
     if(layout && !layout.querySelector('.planet-timeline')){
       const graph=layout.children[layout.matches('.quick-preview')?1:0];
-      graph.after(planetTimeline(worlds,list));
+      graph.after(planetTimeline(worlds,list,panel.dataset.playerName || worlds[0]?.player));
     }
     const sort={order:panel.dataset.sort||'coords',direction:Number(panel.dataset.dir)||1};
     panel.innerHTML=list.length ? primeRows(list,sort) : '<p class="muted">No observed planets here.</p>';
