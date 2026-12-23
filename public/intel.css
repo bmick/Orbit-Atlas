@@ -445,6 +445,12 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
 .pt-ticks span::before {content:"";display:block;margin:1px auto 5px;width:1px;height:5px;background:#658498}
 .pt-planet {position:absolute;top:50%;color:#e4edf4;--shift:0px;--lift:58px}
 .pt-planet::after {content:"";position:absolute;inset:-2.5px;width:5px;height:5px;border-radius:50%;background:#e9cd90;box-shadow:0 0 6px #ffca6199}
+.pt-range {position:absolute;top:0;overflow:visible;pointer-events:none;fill:none;stroke:#58afff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pt-leader {stroke-width:1.2;opacity:.78}
+.pt-signal circle {fill:#85d6ff;stroke:none}
+.pt-signal {filter:drop-shadow(0 0 4px #2c98ff80)}
+.pt-scale:has(.pt-planet:is(:hover,:focus-visible)) .pt-planet:not(:hover,:focus-visible) .pt-range {opacity:.28}
+.pt-planet:is(:hover,:focus-visible) .pt-range {stroke:#a4e0ff}
 .pt-stem {position:absolute;bottom:0;left:-.5px;height:var(--length);width:1px;transform-origin:bottom;
   transform:rotate(var(--tilt));background:linear-gradient(transparent 16px,#cbe5f980 18px,#eccb86c9)}
 .pt-world {position:absolute;left:var(--shift);bottom:var(--lift);transform:translate(-50%,50%);
@@ -455,7 +461,7 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
   background:linear-gradient(transparent,#101d29 18% 82%,transparent);
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .pt-orbit {position:absolute;inset:-5% -27%;border:1px dashed #cce9faa6;border-radius:50%;transform:rotate(-31deg)}
-.pt-orbit img {position:absolute;width:24%;height:auto;right:-11%;top:39%;filter:drop-shadow(0 1px 3px #000)}
+.pt-orbit img {position:absolute;width:24%;aspect-ratio:1;height:auto;right:-11%;top:39%;filter:drop-shadow(0 1px 3px #000)}
 .pt-planet:is(:hover,:focus-visible) .pt-name {color:#ffe4a9}
 .pt-planet:is(:hover,:focus-visible) .pt-world {box-shadow:0 0 0 1px #f3d291,0 0 20px #eac27359}
 .pt-planet:is(:hover,:focus-visible) .pt-stem {background:#ffd988}

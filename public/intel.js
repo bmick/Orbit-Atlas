@@ -359,9 +359,42 @@
           marker.style.setProperty('--length',Math.hypot(shift,lift)+'px');
         });
       });
-      target.style.marginTop=((compact?113:140)+Math.max(0,rows.length-1)*(compact?86:102))+'px';
+      const top=(compact?113:140)+Math.max(0,rows.length-1)*(compact?86:102);
+      const extra=layoutPhalanxes(target,markers,width,top);
+      target.style.marginTop=(top+extra)+'px';
     }
   });
+  function layoutPhalanxes(target,markers,width,top){
+    const bounds=target.getBoundingClientRect();
+    const lanes=[];
+    for(const marker of markers){
+      const svg=marker.querySelector('.pt-range');
+      if(!svg)continue;
+      const moon=marker.querySelector('.pt-orbit img').getBoundingClientRect();
+      const mx=moon.left+moon.width/2-bounds.left;
+      const my=moon.top+moon.height/2-bounds.top-8;
+      const start=width*(Number(svg.dataset.start)-1)/100;
+      const end=width*Number(svg.dataset.end)/100;
+      // Short ranges keep both end caps and move the signal beside the bracket.
+      const wide=end-start>=42;
+      const signal=wide ? Math.max(start+20,Math.min(end-20,mx))
+        : end+32<width ? end+18 : start-18;
+      const left=Math.min(start,signal-13),right=Math.max(end,signal+13);
+      let lane=lanes.findIndex(last=>last+10<left);
+      if(lane<0)lane=lanes.length;
+      lanes[lane]=right;
+      const y=-top-22*lane;
+      const cap=Math.min(2,(end-start)/4);
+      const line=wide ? `M${start} ${y} H${signal-15} M${signal+15} ${y} H${end}`
+        : `M${start} ${y} H${end}`;
+      svg.querySelector('.pt-span').setAttribute('d',line+
+        ` M${start+cap} ${y-5} q${-2*cap} 5 0 10 M${end-cap} ${y-5} q${2*cap} 5 0 10`);
+      svg.querySelector('.pt-signal').setAttribute('transform',`translate(${signal} ${y})`);
+      svg.querySelector('.pt-leader').setAttribute('d',`M${signal} ${y+4} L${mx} ${y+17} V${my}`);
+      svg.style.left=-width*Number(marker.dataset.point)/100+'px';
+    }
+    return lanes.length*22;
+  }
   function moonArt(id){
     let hash=2166136261;
     for(const c of String(id).toLowerCase())hash=Math.imul(hash^c.charCodeAt(0),16777619);
@@ -375,6 +408,7 @@
       const moon=moons.get(p.coords);
       const level=Number(moon?.buildings?.data?.SensorPhalanx);
       const slot=p.coords.split(':')[2].padStart(2,'0');
+      let range='';
       let label=p.name+' · '+p.coords;
       if(Number.isInteger(level)&&level>0){
         // Sensor Phalanx v1 uses linear, inclusive system distance.
@@ -382,12 +416,16 @@
         const start=Math.max(1,p.system-radius), end=Math.min(100,p.system+radius);
         for(let i=start;i<=end;i++)coverage[i-1]++;
         label+=' · Phalanx L'+level+' · '+start+'–'+end;
+        range=`<svg aria-hidden="true" class="pt-range" data-start="${start}" data-end="${end}" width="1" height="1">
+          <path class="pt-leader"/><path class="pt-span"/>
+          <g class="pt-signal"><circle r="2"/><path d="M-5 -4 Q-8 0 -5 4 M5 -4 Q8 0 5 4 M-9 -7 Q-14 0 -9 7 M9 -7 Q14 0 9 7"/></g>
+        </svg>`;
       }
       if(moon)label+=' · '+(moon.name||'Moon');
       return `<a class="pt-planet" data-point="${p.system-.5}" style="left:${p.system-.5}%"
         href="https://orbitimperium.com/u/andromeda/location/${esc(p.coords)}" target="_blank" rel="noopener noreferrer"
         aria-label="${esc(label)}" title="${esc(label)}">
-        <i class="pt-stem"></i><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
+        ${range}<i class="pt-stem"></i><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
         <img class="pt-art" alt="" src="/worlds/planet-${esc(slot)}-96.webp">
         ${moon?`<span class="pt-orbit"><img alt="" src="${moonArt(moon.id)}"></span>`:''}</span></a>`;
     }).join('');
