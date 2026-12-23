@@ -52,6 +52,41 @@ export async function bind(db,login,user,setup=false){
  if((await db.query('SELECT scope FROM connections WHERE login=$1',[login])).rows[0]?.scope!==scope)throw Object.assign(Error('Changed binding'),{status:409})
  return {prev,scope,b,call}
 }
+// Keep only the current account's moon projection. Never persist the full overview
+// or mix it into espionage, alliance contributions or public Recon snapshots.
+const moonCache=new WeakMap()
+export function ownMoons(user,scope){
+ const snapshot=moonCache.get(user)
+ return snapshot && snapshot.scope===scope && Date.now()-snapshot.fetched<900000 ? snapshot.moons : []
+}
+async function refreshMoons(user,{scope,b,call},context){
+ const key=user.key
+ try{
+  const view=await call('overview',context)
+  if(view.request_id!==context.request_id||view.binding?.universe!==b.universe||
+     view.binding?.epoch!==b.epoch||view.binding?.player!==b.player||!Array.isArray(view.bodies))
+   throw Error('Overview mismatch')
+  const planets=new Map(view.bodies.filter(body=>body.kind==='Planet').map(p=>[p.id,p]))
+  const moons=[]
+  for(const body of view.bodies){
+   if(body.kind!=='Moon'||!body.id)continue
+   const parent=planets.get(body.moon?.parent)
+   const c=body.coordinates
+   if(!parent||!['galaxy','system','position'].every(k=>Number.isInteger(c?.[k])&&c[k]===parent.coordinates?.[k]))continue
+   const at=view.sampled_at??Date.now()
+   const data=Object.fromEntries(Object.entries(body.levels??{}).filter(([,v])=>Number.isInteger(v)&&v>=0))
+   moons.push({id:body.id,parent:parent.id,owner:b.player,player:view.player_names?.[b.player]||'You',
+    coords:[c.galaxy,c.system,c.position].join(':'),kind:'moon',name:body.name||'Moon',at,own:true,
+    buildings:body.levels?{at,data,by:'Empire overview'}:null})
+  }
+  if(user.key===key)moonCache.set(user,{scope,moons,fetched:Date.now()})
+ }catch(e){
+  // An optional overview grant must not disable a working reports-only key.
+  if(e.status===403){moonCache.delete(user);return}
+  if(e.status===401||e.status===429||e.retryAfter)throw e
+  console.warn('Moon overview unavailable',e.status||e.name)
+ }
+}
 export async function sync(db,login,user,latestOnly=false){
  if(!user.key)return
  const binding=await bind(db,login,user)
@@ -74,6 +109,7 @@ export async function sync(db,login,user,latestOnly=false){
  }
  // Revisit the head even during a long backfill, and periodically walk older pages.
  let {next,fresh}=await page(null)
+ await refreshMoons(user,binding,ctx())
  if(latestOnly){
   // Preserve the scheduled importer's backfill cursor and completeness checks.
   await db.query('UPDATE connections SET updated=$2 WHERE login=$1',[login,Date.now()])

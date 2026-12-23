@@ -3,7 +3,7 @@ import {setupKeys} from './keys.mjs'
 import express from 'express'
 import {auth} from './auth.mjs'
 import {mkdir} from 'node:fs/promises'
-import {init,load,sync,purge,readIntel} from './store.mjs'
+import {init,load,sync,purge,readIntel,ownMoons} from './store.mjs'
 import {haul} from './model.mjs'
 import {refreshQueue} from './refresh.mjs'
 import {mount} from './recon/index.mjs'
@@ -47,7 +47,8 @@ app.get(/\.(css|js|webp)$/,express.static('public'))
 for(const type of ['haul','intel'])app.get('/api/'+type,async(req,res)=>{
  const login=req.login,c=(await db.query('SELECT * FROM connections WHERE login=$1',[login])).rows[0]
  const items=c?await load(db,c.scope,type==='haul'):[]
- res.json({...(type==='haul'?{rows:haul(items,c?.player)}:await readIntel(db,c?.scope,items,c?.player)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
+ const moons=type==='intel' && req.get('x-atlas-overlay')==='1' && !paused.has(login) ? ownMoons(users[login],c?.scope) : undefined
+ res.json({moons,...(type==='haul'?{rows:haul(items,c?.player)}:await readIntel(db,c?.scope,items,c?.player)),updatedAt:Number(c?.updated)||null,syncing:running.has(login),complete:!!c?.complete,paused:paused.has(login)})
 })
 app.use((err,req,res,next)=>{console.error('Request failed',err.code||err.name);res.sendStatus(500)})
 app.listen(Number(env.PORT||3010),production?'0.0.0.0':'127.0.0.1',()=>console.log('Orbit Archives ready on port',env.PORT||3010))

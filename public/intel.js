@@ -28,7 +28,11 @@
   const link = owner => owner ? `/recon/#player/${encodeURIComponent(owner)}` : "/recon/#players";
   const empty = (title, desc) => `<div class="ia-empty"><strong>${esc(title)}</strong><p>${esc(desc)}</p></div>`;
   const orb = t => `<i class="ia-orb ${t.kind==='moon' ? 'moon' : 'b'+ (+t.coords.split(':')[2]%5)}" aria-hidden="true"></i>`;
-  const title = t => `${esc(t.name || t.kind)}${t.kind==='moon'?' · Moon':''}`;
+  const title = t => {
+    const level=t.buildings?.data?.SensorPhalanx;
+    return esc(t.name||t.kind)+(t.kind==='moon' && t.name!=='Moon'?' · Moon':'')+
+      (t.own && Number.isInteger(level)?' · Phalanx L'+level:'');
+  };
   const stat = (name,n) => `<div class="ia-stat"><small>${esc(name)}</small><b>${fmt(n)}</b></div>`;
   const fields = ['resources','fleet','defenses','buildings','research'];
   const targetTotals = (t,index) => {
@@ -314,7 +318,7 @@
       ${galaxyStats(t)}
       ${amount('salvage',t)}
       ${amount('score',t)}
-      ${t.id ? attackBox(t.id,t.coords+' '+t.kind) : ''}
+      ${t.id && !t.own ? attackBox(t.id,t.coords+' '+t.kind) : ''}
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
@@ -469,7 +473,7 @@
     for(const {moon,...planet} of worlds){
       const intel = byId.get(planet.id);
       list.push(intel && intel.owner===planet.owner ? {...intel,...planet} : planet);
-      const scan = byOwner.get(planet.owner)?.find(t=>t.kind==='moon' && t.coords===planet.coords && (!moon?.id || moon.id===t.id));
+      const scan = byOwner.get(planet.owner)?.find(t=>t.kind==='moon' && t.coords===planet.coords && (t.own ? t.parent===planet.id : !moon?.id || moon.id===t.id));
       if(scan) list.push({...scan,player:planet.player});
       else if(moon) list.push({...planet,id:moon.id,name:moon.name||'Moon',kind:'moon'});
     }
@@ -753,12 +757,12 @@
   }
   function addMoon(row){
     const coords=row.querySelector('.location-coordinate').textContent;
-    const moon=byOwner.get(row.dataset.iaPlanetOwner)?.find(t=>t.kind==='moon' && t.coords===coords);
+    const moon=byOwner.get(row.dataset.iaPlanetOwner)?.find(t=>t.kind==='moon' && t.coords===coords && (!t.own || t.parent===row.dataset.iaBody));
     if(!moon || row.nextElementSibling?.classList.contains('ia-moon-row'))return;
     row.insertAdjacentHTML('afterend',`<article class="location-row ia-moon-row" data-ia-index="${moon.index}" aria-label="Moon at ${esc(coords)}">
-      ${attackBox(moon.id,coords+' moon')}
+      ${moon.own?'':attackBox(moon.id,coords+' moon')}
       <div class="location-details">
-        <span class="location-name"><span class="moon-orb"></span><span class="ia-body-name">${esc(moon.name||'Moon')}</span>${intelButton(moon)}</span>
+        <span class="location-name"><span class="moon-orb"></span><span class="ia-body-name">${moon.own?title(moon):esc(moon.name||'Moon')}</span>${intelButton(moon)}</span>
         ${galaxyStats(moon)}
       </div></article>`);
   }
@@ -877,7 +881,10 @@
       const rows = await response.json();
       if(id!==request)return;
       hide();
-      data = {...rows, targets:rows.targets.map(targetTotals)};
+      const moons=root ? [] : rows.moons||[];
+      const targets=rows.targets.filter(t=>!moons.some(m=>m.id===t.id ||
+        (t.kind==='moon' && t.owner===m.owner && t.coords===m.coords)));
+      data = {...rows, targets:targets.concat(moons).map(targetTotals)};
       byId.clear();
       byOwner.clear();
       for(const target of data.targets){
