@@ -327,39 +327,74 @@
   function placePlanets(markers,width){
     const compact=width<360, gap=compact?70:86;
     const available=width+(compact?24:32);
-    let pending=markers.map(marker=>({
-      marker,anchor:width*Number(marker.dataset.point)/100,path:'M0 0'
-    }));
+    let pending=markers.map(marker=>{
+      const label=marker.querySelector('.pt-name').offsetWidth;
+      const globe=marker.querySelector('.pt-orbit') ? (compact?59:80) : (compact?42:54);
+      return {marker,anchor:width*Number(marker.dataset.point)/100,path:'M0 0',
+        phalanx:!!marker.querySelector('.pt-range'),size:Math.max(globe,label+6)};
+    });
     let lift=compact?57:72;
     while(pending.length){
       const passage=Math.min(8,Math.max(0,available-gap)/pending.length);
-      const capacity=Math.max(1,Math.floor((available-pending.length*passage)/(gap-passage)));
-      const count=Math.min(capacity,pending.length);
-      const stride=pending.length/count;
-      const here=new Set(Array.from({length:count},(_,i)=>Math.floor((i+.5)*stride)));
-      const sizes=pending.map((_,i)=>here.has(i)?gap:passage);
 
-      // Merge overlapping groups at their mean position to minimize displacement.
-      const groups=[];
-      let used=0;
-      pending.forEach((point,i)=>{
-        point.offset=used+sizes[i]/2;
-        used+=sizes[i];
-        let group={mean:(point.x??point.anchor)-point.offset,points:[point]};
-        while(groups.length && groups.at(-1).mean>group.mean){
-          const prev=groups.pop();
-          const points=prev.points.concat(group.points);
-          group={points,mean:(prev.mean*prev.points.length+group.mean*group.points.length)/points.length};
+      // A phalanx fixes its group's position. Only conflicting phalanxes share
+      // the displacement, and other planets can move up to the next row.
+      function pack(here){
+        const groups=[], offsets=[];
+        let used=0;
+        pending.forEach((point,i)=>{
+          const size=here.has(i)?point.size:passage;
+          offsets.push(used+size/2);
+          used+=size;
+          let group={first:i,last:i,mean:point.anchor-offsets[i],pins:Number(point.phalanx)};
+          while(groups.length && groups.at(-1).mean>group.mean){
+            const prev=groups.pop();
+            const pins=prev.pins+group.pins;
+            const a=pins?prev.pins:prev.last-prev.first+1;
+            const b=pins?group.pins:group.last-group.first+1;
+            group={first:prev.first,last:group.last,pins,mean:(prev.mean*a+group.mean*b)/(a+b)};
+          }
+          groups.push(group);
+        });
+        const margin=(width-available)/2;
+        const positions=[];
+        let cost=0;
+        for(const {first,last,mean} of groups){
+          const left=Math.max(margin,Math.min(mean,width-margin-used));
+          for(let i=first;i<=last;i++){
+            const point=pending[i];
+            const x=left+offsets[i];
+            positions.push(x);
+            const shift=Math.abs(x-point.anchor);
+            // Edge systems must move inward enough to keep the artwork on screen.
+            const inset=margin+point.size/2;
+            const unavoidable=here.has(i)?Math.max(0,inset-point.anchor,point.anchor+inset-width):0;
+            cost+=(point.phalanx?100:1)*Math.max(0,shift-unavoidable)**2;
+          }
         }
-        groups.push(group);
-      });
-      const margin=(width-available)/2;
-      for(const {mean,points} of groups){
-        const left=Math.max(margin,Math.min(mean,width-margin-used));
-        for(const point of points)point.x=left+point.offset;
+        return {positions,cost,used};
+      }
+      // Admit the least disruptive planet first. A new tier is preferable to
+      // pulling a moon away from its system or forcing a long diagonal.
+      const here=new Set();
+      let layout=pack(here);
+      while(here.size<pending.length){
+        let best;
+        for(let i=0;i<pending.length;i++){
+          if(here.has(i))continue;
+          const next=pack(new Set([...here,i]));
+          if(next.used>available && here.size)continue;
+          // Prefer an upper tier for a transmitter so its beam clears other labels.
+          const score=next.cost+(pending[i].phalanx ? gap**2 : 0);
+          if(!best || score<best.score)best={...next,i,score};
+        }
+        if(!best || (here.size && best.cost-layout.cost>(gap*(width<460?1.1:.72))**2))break;
+        here.add(best.i);
+        layout=best;
       }
       pending=pending.filter((point,i)=>{
-        const {marker,anchor,x}=point;
+        const {marker,anchor}=point;
+        const x=layout.positions[i];
         const shift=x-anchor;
         point.path+=` L${shift} ${-lift+(compact?21:28)}`;
         if(!here.has(i)){
