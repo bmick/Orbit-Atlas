@@ -181,11 +181,11 @@
     drawer.classList.add('open');
   }
   handle.onclick = ()=>inspect(selected,true);
-  const drawerRow = '.location-row[data-ia-index], .ia-grid tr[data-ia-index]';
+  const drawerRow = '.location-row[data-ia-index]';
   function previewRow(e){
     if(e.pointerType!=='mouse' || drawer.classList.contains('locked')) return;
     const row = e.target.closest(drawerRow);
-    if(!row || e.target.closest('.location-owner,a') ||
+    if(!row || (!drawer.classList.contains('open') && e.target.closest('.location-owner,a')) ||
        e.clientX >= document.documentElement.clientWidth-drawer.offsetWidth){
       if(drawer.classList.contains('open') && foldTimer===undefined)
         foldTimer = setTimeout(()=>fold(),500);
@@ -196,7 +196,7 @@
   }
   document.addEventListener('pointermove',previewRow);
   // Scrolling can put another world under a stationary pointer.
-  if(root) document.addEventListener('pointerover',previewRow);
+  document.addEventListener('pointerover',previewRow);
   // The original position button redraws the system, detaching the selected row.
   document.addEventListener('click',e=>{
     const row = e.target.closest(drawerRow);
@@ -277,8 +277,8 @@
   window.addEventListener('resize',hide);
   window.addEventListener('hashchange',hide);
 
-  function world(t, expandable) {
-    return `<button type="button" class="ia-world" ${expandable ? 'aria-expanded="false"' : ''} aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}${hitStamp(t)}</small></span></button>`;
+  function world(t) {
+    return `<button type="button" class="ia-world" aria-expanded="false" aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}${hitStamp(t)}</small></span></button>`;
   }
   function value(n,s) {
     return `${fmt(n)}<small>${s ? age(s.at) : 'Unknown'}</small>`;
@@ -293,42 +293,46 @@
       ${tech ? `<div class="ia-stat"><small>Weapons / Shield / Armour</small><b>${['weapon','shield','armo'].map(prefix=>fmt(Object.entries(tech.research.data).find(([k])=>k.toLowerCase().startsWith(prefix))?.[1])).join(' / ')}</b>${source(tech.research)}</div>` : ''}</section>
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
   }
-  function table(list, mode) {
-    const prime = mode==='prime', profileRow = mode==='profile';
-    const columns = [
-      ['coords','World'], ...(mode==='profile'?[]:[['player','Player']]),
-      ...(prime ? [['score','Target value'],['stock','Resources'],['salvage','Fleet debris']] : [['stock','Resources']]),
-      ['ships','Ships'],['forts','Defenses'],['at','Last seen']
-    ];
+  function primeRows(list) {
+    const sorts = {score:'Target value',stock:'Resources',salvage:'Fleet debris',ships:'Ships',forts:'Defenses',at:'Last seen',coords:'Coordinates',player:'Player'};
+    const controls = Object.entries(sorts).map(([key,label])=>
+      `<button type="button" data-ia-sort="${key}" aria-pressed="${key===order}">${label}${key===order ? (direction>0?' ↑':' ↓'):''}</button>`).join('');
+    const metric = ['stock','salvage'].includes(order) ? order : 'score';
     const sorted = list.slice().sort((a,b)=>{
       const x = a[order], y = b[order];
       if (x==null || y==null) return Number(x==null)-Number(y==null);
       return direction*(typeof x==='string' ? x.localeCompare(y,undefined,{numeric:true}) : x-y);
     });
-    const max = Math.max(1,...list.map(t=>t.score || 0));
-    const head = columns.map(([k,label])=>{
-      const active = k===order;
-      const sort = active ? ' aria-sort="'+(direction>0?'ascending':'descending')+'"' : '';
-      const text = esc(label)+(active?(direction>0?' ↑':' ↓'):'');
-      return `<th scope="col" class="${['coords','player'].includes(k)?'ia-left':''}"${sort}>${root ? `<button data-ia-sort="${k}">${text}</button>` : text}</th>`;
-    }).join('');
     const rows = sorted.map(t=>{
-      const count = (n,key) => profileRow
-        ? `<span tabindex="0" data-ia-index="${t.index}" data-breakdown="${key}">${value(n,t[key])}</span>`
-        : value(n,t[key]);
+      const hint = 'Target value: '+fmt(t.score)+' · Resources: '+fmt(t.stock)+' · Fleet debris: '+fmt(t.salvage);
+      return `<article class="location-row" data-ia-index="${t.index}">
+        ${orb(t)}
+        <div class="location-details">
+          <span class="location-name"><span class="ia-body-name" title="${title(t)}">${title(t)}</span>${intelButton(t)}</span>
+          ${galaxyStats(t)}
+          <a class="location-coordinate" href="https://orbitimperium.com/u/andromeda/location/${esc(t.coords)}" target="_blank" rel="noopener noreferrer">${esc(t.coords)}</a>
+          <div class="location-owner"><a href="${link(t.owner)}" title="${esc(t.player)}">${esc(t.player)}</a></div>
+          <span class="ia-total" title="${hint}" aria-label="${hint}"><small>${sorts[metric]}</small>${quantity(t[metric])}</span>
+        </div>
+      </article>`;
+    }).join('');
+    return `<div class="ia-sort" role="group" aria-label="Sort targets"><span>Sort by</span>${controls}</div><div class="system-list ia-targets">${rows}</div>`;
+  }
+  function profileTable(list) {
+    const columns = [['coords','World'],['stock','Resources'],['ships','Ships'],['forts','Defenses'],['at','Last seen']];
+    const head = columns.map(([k,label])=>`<th scope="col" class="${k==='coords'?'ia-left':''}">${label}</th>`).join('');
+    const sorted = list.slice().sort((a,b)=>b.at-a.at);
+    const rows = sorted.map(t=>{
+      const count = (n,key) => `<span tabindex="0" data-ia-index="${t.index}" data-breakdown="${key}">${value(n,t[key])}</span>`;
       const cells = {
-        coords:world(t,profileRow),
-        player:`<a href="${link(t.owner)}">${esc(t.player)}</a>`,
+        coords:world(t),
         stock:value(t.stock,t.resources),
         ships:count(t.ships,'fleet')+fleetLead(t),
         forts:count(t.forts,'defenses'),
         at:`${age(t.at)}<small>${esc(t.by || 'You')}</small>`,
-        salvage:value(t.salvage,t.fleet),
-        score:t.score==null ? '<span class="ia-note">Incomplete</span>' : `<span class="ia-gold">${fmt(t.score)}</span>
-          <span class="ia-bar" aria-hidden="true"><i style="width:${100*t.stock/max}%"></i><i style="width:${100*t.salvage/max}%"></i></span>`
       };
-      const details = profileRow ? `<tr hidden><td colspan="${columns.length}"><div class="ia-details">${section(t,'fleet')}${section(t,'defenses')}</div></td></tr>` : '';
-      return `<tr${profileRow?' data-expand':' data-ia-index="'+t.index+'"'}>${columns.map(([k])=>`<td class="${['coords','player'].includes(k)?'ia-left':''}">${cells[k]}</td>`).join('')}</tr>${details}`;
+      const details = `<tr hidden><td colspan="${columns.length}"><div class="ia-details">${section(t,'fleet')}${section(t,'defenses')}</div></td></tr>`;
+      return `<tr data-expand>${columns.map(([k])=>`<td class="${k==='coords'?'ia-left':''}">${cells[k]}</td>`).join('')}</tr>${details}`;
     }).join('');
     return `<div class="ia-board"><table class="ia-grid"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -416,23 +420,6 @@
     }).join('');
   }
 
-  // The horizontal scroll container clips sticky positioning on narrow screens.
-  // Move the real header there so sorting and column widths stay in sync.
-  function alignHeader(){
-    const table = $('#ia-content table');
-    if(!table) return;
-    const board = table.parentElement;
-    const wide = table.offsetWidth > board.clientWidth;
-    board.classList.toggle('ia-pan',wide);
-    const head = table.tHead;
-    if(!wide){
-      head.style.transform = '';
-      return;
-    }
-    const {top,height} = table.getBoundingClientRect();
-    const offset = Math.max(0,Math.min(-top,height-head.offsetHeight));
-    head.style.transform = 'translateY('+offset+'px)';
-  }
   const numericColumns = {score:'Target value', stock:'Resources', salvage:'Fleet debris', ships:'Ships', forts:'Defenses'};
   const comparisons = {
     '<':(a,b)=>a<b, '≤':(a,b)=>a<=b, '=':(a,b)=>a===b, '≥':(a,b)=>a>=b, '>':(a,b)=>a>b
@@ -516,11 +503,10 @@
     } else if (flightView) {
       html = scans(targets,term);
     } else {
-      html = table(targets,view);
+      html = primeRows(targets);
     }
     $('#ia-content').innerHTML = html;
     if (flightView) updateLandings();
-    alignHeader();
   }
 
   // Recon is public. Hydrate separate, private hints only after an authenticated
@@ -534,6 +520,10 @@
     Ships:'M12 2 22 21 12 16 2 21Z M12 2V16',
     Defenses:'M12 2 21 5V11C21 16 17 20 12 22C7 20 3 16 3 11V5Z M12 2V22'
   };
+  function quantity(n) {
+    const short = n>=1e6 ? fmt(Math.round(n/1000))+' k' : fmt(n);
+    return `<span class="ia-exact">${fmt(n)}</span><span class="ia-short">${short}</span><span class="ia-tiny">${n==null?'??':compact.format(n)}</span>`;
+  }
   function galaxyStats(t){
     const values=Object.entries(icons).map(([label,path])=>{
       const [count,section]=label==='Ships' ? [t.ships,t.fleet]
@@ -543,7 +533,7 @@
       const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp))+(label==='Ships' && fleetLead(t,true)?' · Fleet last seen here: '+fmt(sum(t.lastFleet.data))+' · '+since(t.lastFleet.at):'');
       return `<span title="${esc(hint)}" aria-label="${esc(hint)}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
-        <span><span class="ia-exact">${fmt(count)}</span><span class="ia-short">${count==null?'??':compact.format(count)}</span>${label==='Ships'?fleetLead(t,true):''}</span>
+        <span>${quantity(count)}${label==='Ships'?fleetLead(t,true):''}</span>
       </span>`;
     });
     return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';
@@ -577,6 +567,7 @@
         if(!cell.querySelector('.ia-body-name')){
           const name=document.createElement('span');
           name.className='ia-body-name';
+          name.title=t.name || t.coords;
           name.append(...cell.childNodes);
           cell.append(name);
         }
@@ -593,7 +584,7 @@
       const flights=playerFlights(panel.dataset.iaOwner);
       if(!list.length && !flights)continue;
       panel.className='ia-inline';
-      const intel=list.length ? '<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list)+table(list,'profile') : '';
+      const intel=list.length ? '<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list)+profileTable(list) : '';
       panel.innerHTML=flights+intel;
       if(flights)updateLandings();
     }
@@ -602,10 +593,7 @@
     if(view==='prime'){
       setupLimits();
       loadScores();
-      new ResizeObserver(alignHeader).observe($('#ia-content'));
-      window.addEventListener('scroll',()=>{
-        if($('#ia-content .ia-pan')) alignHeader();
-      },{passive:true});
+      root.classList.add('ia-prime');
     }
     document.title=(view==='phalanx'?'Phalanx':'Prime Targets')+' · Orbit Archives';
     document.querySelector('.ia-switch a[href$="'+view+'"]').setAttribute('aria-current','page');
@@ -689,13 +677,11 @@
   }
   window.addEventListener('atlas-refresh',load);
   if(root)load();
-  else {
-    window.addEventListener('atlas-login',load,{once:true});
-    setInterval(()=>{
-      for(const time of document.querySelectorAll('#view .ia-jump time')){
+  else window.addEventListener('atlas-login',load,{once:true});
+  setInterval(()=>{
+      for(const time of document.querySelectorAll('.system-list .ia-jump time')){
         const label=since(Date.parse(time.dateTime));
         if(time.textContent!==label)time.textContent=label;
       }
     },60000);
-  }
 })();

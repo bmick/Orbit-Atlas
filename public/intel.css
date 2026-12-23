@@ -30,13 +30,6 @@
 .ia-foot {display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 30px}
 .ia-board,.ia-profile,.ia-card,.ia-empty {background:var(--ia-panel);border:1px solid var(--ia-line);border-radius:11px}
 .ia-board {overflow:auto}
-#intel .ia-board:not(.ia-pan) {overflow:clip}
-#intel .ia-grid thead {
-  position:sticky;top:0;z-index:3;background:var(--ia-panel);
-  box-shadow:0 1px var(--ia-line),0 5px 10px #0002;
-}
-#intel .ia-pan thead {position:relative}
-#intel .ia-grid tbody tr {cursor:pointer}
 :is(#intel,.ia-inline) .ia-grid {width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:0}
 .ia-grid td,.ia-grid th {border:0;border-bottom:1px solid var(--ia-line);padding:13px 15px;vertical-align:middle;text-align:right}
 .ia-grid th {background:#0002;font-size:12px;letter-spacing:.025em;font-weight:500;color:var(--ia-muted)}
@@ -62,9 +55,8 @@
 .ia-orb.b1 {filter:hue-rotate(-41deg)} .ia-orb.b2 {filter:hue-rotate(57deg)}
 .ia-orb.b3 {filter:hue-rotate(131deg)} .ia-orb.b4 {filter:hue-rotate(202deg)}
 .ia-orb.moon {width:24px;height:24px;filter:grayscale(1);margin:4px}
-.ia-grid .ia-bar {display:flex;min-width:96px;height:4px;margin-top:7px;background:#0004;border-radius:2px;overflow:hidden}
-.ia-bar i:first-child,.ia-dot:first-child {background:var(--ia-accent)}
-.ia-bar i:last-child,.ia-blue {background:var(--ia-ice)}
+.ia-dot:first-child {background:var(--ia-accent)}
+.ia-blue {background:var(--ia-ice)}
 .ia-board .ia-rank {width:18px;color:var(--ia-muted);font-size:12px}
 .ia-desc {margin:0 0 12px}
 .ia-desc b {color:var(--ia-accent)}.ia-desc strong {color:var(--ia-ice)}
@@ -142,21 +134,57 @@
 .ia-pop :is(button,a):focus-visible {outline:2px solid var(--ia-accent)}
 @media(max-width:760px){.ia-grid td:first-child,.ia-grid th:first-child{position:sticky;left:0;background:var(--ia-panel);box-shadow:1px 0 var(--ia-line);z-index:1}}
 
-/* Keep the same column positions across empty slots, planets and moons. */
-.system-list {grid-template-rows:none;grid-auto-rows:minmax(34px,1fr);height:auto;min-height:min(660px,calc(100dvh - var(--navigation-height,70px) - 16px))}
-.system-list .location-details {
-  grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) 74px minmax(0,1.15fr);
-  column-gap:14px;align-items:center;
+/* Galaxy and Prime Targets share a row grid measured against the space beside the drawer. */
+:root {--ia-dock:clamp(330px,30vw,520px)}
+@media(min-width:901px) {
+  body:has(.ia-prime,#view .system-list)>:is(main,#nav) {
+    width:100%;box-sizing:border-box;padding-inline:clamp(14px,1.5vw,32px);
+  }
+  .system-list, .ia-sort {transition:margin-right .18s ease-out}
+  body:has(.ia-drawer.open) :is(.system-list,.ia-sort) {margin-right:var(--ia-dock)}
+  body:has(.ia-drawer.locked) :is(.system-toolbar,#ia-tools,.ia-heading) {margin-right:var(--ia-dock)}
 }
+@media(prefers-reduced-motion:reduce){.system-list,.ia-sort {transition:none}}
+.ia-sort {
+  position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:4px;
+  white-space:nowrap;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:6px 0;color:var(--muted);font-size:12px;
+}
+.ia-sort>span {margin:0 8px}
+#intel .ia-sort button {font-size:12px;padding:7px 9px}
+#intel .ia-sort button[aria-pressed=true] {color:var(--gold);background:#e2c28514}
+.system-list {
+  container:worlds / inline-size;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:minmax(38px,1fr);
+  height:auto;min-height:min(660px,calc(100dvh - var(--navigation-height,70px) - 16px));
+}
+.system-list.ia-targets {min-height:0}
+.system-list .location-row {
+  display:flex;align-items:center;gap:12px;min-height:42px;padding:4px 12px;
+  border-bottom:1px solid #344047;line-height:1.3;
+}
+.system-list .location-row[data-ia-index]:is(:hover,:focus-within) {background-color:#82cfee0c}
+.ia-targets .ia-orb {width:26px;height:26px;margin:0}
+.ia-targets .ia-orb.moon {transform:scale(.72)}
+.system-list .location-details {
+  display:grid;flex:1;min-width:0;align-items:center;gap:4px 12px;
+  grid-template-columns:minmax(0,1fr) minmax(490px,2.1fr) 70px minmax(0,1fr) var(--total-track,);
+}
+.ia-targets {--total-track:100px}
 .system-list .location-top {display:contents}
-.system-list .location-name {display:flex;align-items:center;min-width:0}
-.ia-body-name {overflow:hidden;text-overflow:ellipsis}
+.system-list .location-name {display:flex;align-items:center;min-width:0;font-size:13px;color:#d8cdb0;white-space:nowrap;overflow:hidden}
+.system-list .unoccupied .location-name {color:var(--muted)}
+.ia-body-name,.system-list .location-owner {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.system-list .location-owner {grid-column:4;font-size:14px;font-weight:600}
+.system-list .location-owner a {color:var(--text);text-decoration:none}
+.system-list .location-coordinate {grid-column:3;font-size:12px;color:#8fb0c6;white-space:nowrap;text-decoration:none}
+.system-list :is(.location-owner a,.location-coordinate):hover {color:var(--gold)}
 .system-list .ia-jump,.ia-moon-row .moon-orb {flex:none}
-.system-list .location-coordinate {grid-column:3}
-.system-list .location-owner {grid-column:4}
-.system-list .ia-moon-row {padding-left:54px;background:#ffffff03}
-.ia-moon-row .location-name {padding-left:16px;color:#bdcbd6}
+#intel .ia-targets .ia-jump,.system-list .ia-jump {color:var(--gold);font:12px system-ui;padding:1px 3px;gap:4px}
+.system-list .ia-moon-row {padding-left:50px;background:#ffffff03}
+.ia-moon-row .location-name {padding-left:12px;color:#bdcbd6}
 .ia-moon-row .moon-orb {display:inline-block;margin-right:8px;vertical-align:middle}
+.ia-total {grid-column:5;text-align:right;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap}
+.ia-total small {display:block;color:var(--muted);font-size:10px;font-weight:400}
 .ia-galaxy-stats {
   display:grid;grid-column:2;grid-template-columns:repeat(3,1fr) repeat(2,.7fr);gap:8px;
   font-size:13px;font-variant-numeric:tabular-nums;color:var(--text);
@@ -167,33 +195,45 @@
 .ia-galaxy-stats>span:nth-child(3) svg {stroke:var(--cyan)}
 .ia-galaxy-stats>span:nth-child(4) svg {stroke:#becbd9}
 .ia-galaxy-stats>span:last-child svg {stroke:#e6a28b}
-.ia-galaxy-stats .ia-short {display:none}
-@media(max-width:1140px){
-  .ia-galaxy-stats .ia-exact {display:none}
-  .ia-galaxy-stats .ia-short {display:inline}
-  .ia-galaxy-stats {font-size:12px;gap:4px}
+.system-list :is(.ia-short,.ia-tiny) {display:none}
+@container worlds (max-width:1120px) {
+  .system-list .location-row {padding-inline:4px;gap:7px}
+  .system-list .ia-moon-row {padding-left:37px}
+  .location-row .location-details {column-gap:6px;grid-template-columns:minmax(0,1.3fr) minmax(410px,3fr) 56px minmax(0,1fr) var(--total-track,)}
+  .ia-targets .location-details {--total-track:82px}
+  .system-list .location-owner,.ia-total,.ia-galaxy-stats {font-size:12px}
+  .ia-galaxy-stats {gap:4px}
   .ia-galaxy-stats>span {gap:3px}
-  .system-list .location-details {column-gap:8px;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 64px minmax(0,1fr)}
-}
-@media(max-width:800px){
-  .system-list {min-height:0;grid-auto-rows:auto}
-  .system-list .location-details {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:4px}
-  .system-list .location-coordinate {grid-column:2}
-  .system-list .location-owner {grid-column:3;text-align:right}
-  .ia-galaxy-stats {grid-column:1/-1;grid-row:2;max-width:420px}
-  .system-list .location-row {padding:7px 4px;gap:8px}
-  .system-list .ia-moon-row {padding-left:38px}
-  .system-list .ia-moon-row .location-name {grid-column:1/-1}
-  .system-list .ia-jump {font-size:11px;gap:3px;padding:2px 0}
+  .ia-galaxy-stats svg {width:13px;height:13px}
+  .system-list .ia-exact {display:none}
+  .system-list .ia-short {display:inline}
+  .system-list .location-name {font-size:12px}
   .system-list .ia-jump:before {display:none}
 }
-@media(max-width:400px){
-  .ia-galaxy-stats {font-size:11px;gap:2px;grid-template-columns:repeat(5,auto);justify-content:space-between}
-  .ia-galaxy-stats svg {width:13px;height:13px}
+@container worlds (max-width:810px) {
+  .location-row .location-details {grid-template-columns:minmax(0,1.5fr) 56px minmax(0,1fr) var(--total-track,);row-gap:4px}
+  .system-list .location-coordinate {grid-column:2}
+  .system-list .location-owner {grid-column:3}
+  .ia-total {grid-column:4}
+  .ia-galaxy-stats {grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,auto);justify-content:space-between}
+  .system-list .ia-moon-row .location-name {grid-column:1/-1}
 }
-
+@container worlds (max-width:510px) {
+  .location-row .location-details {grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px}
+  .system-list .location-name {grid-column:1/3}
+  .system-list .location-coordinate {grid-column:3;grid-row:1;text-align:right}
+  .system-list .location-owner {grid-column:1/3;grid-row:2}
+  .ia-total {grid-column:3;grid-row:2}
+  .ia-total small {display:none}
+  .ia-galaxy-stats {grid-row:3;font-size:11px;gap:2px}
+  .system-list .ia-short {display:none}
+  .system-list .ia-tiny {display:inline}
+  .ia-galaxy-stats svg {width:11px;height:11px}
+  .ia-galaxy-stats>span {gap:2px}
+}
+@media(max-width:900px){.system-list {min-height:0;grid-auto-rows:auto}}
 .ia-pop.ia-drawer {
-  inset:0 0 0 auto;width:clamp(330px,30vw,520px);max-width:100vw;max-height:none;
+  inset:0 0 0 auto;width:var(--ia-dock);max-width:100vw;max-height:none;
   border-radius:14px 0 0 14px;padding:0 18px 24px;
   transform:translateX(100%);transition:transform .18s ease-out;
   pointer-events:none;box-shadow:none;
