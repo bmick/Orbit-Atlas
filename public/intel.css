@@ -347,3 +347,16 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 #intel .ia-limit:has(input:not(:placeholder-shown)) label {color:var(--ia-ice)}
 
 .ia-result.ia-hit {display:inline-block;margin:0 0 0 6px;padding:2px 5px;font-size:10px;font-weight:700;line-height:1.1;vertical-align:middle;white-space:nowrap}
+
+/* Reserve the same gutter for target headings and rows at every breakpoint. */
+.ia-targets :is(.location-row,.ia-sort) {padding-left:36px}
+.ia-targets .location-row {position:relative}
+.ia-targets .ia-attack {position:absolute;left:4px;top:50%;transform:translateY(-50%)}
+.system-list .unoccupied::before {content:"";flex:0 0 26px}
+.system-list .ia-attack {display:grid;place-items:center;flex:none;width:26px;height:30px;cursor:pointer}
+.system-list .ia-attack input[type=checkbox] {grid-area:1/1;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;margin:0}
+.ia-attack svg {grid-area:1/1;pointer-events:none;width:20px;height:20px;box-sizing:border-box;padding:1px;
+  color:#74828e;border:1px solid #45525d;border-radius:5px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;fill:none}
+.ia-attack:hover svg {border-color:currentColor}
+.ia-attack input:checked + svg {color:#ff676b;fill:currentColor;background:#ff525216;border-color:#ff676b99}
+.ia-attack input:focus-visible + svg {outline:2px solid #94dcd9;outline-offset:2px}

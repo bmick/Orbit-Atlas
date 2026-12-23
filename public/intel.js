@@ -200,7 +200,7 @@
     // An explicit close stays closed until the handle or a world is clicked.
     if(e.pointerType!=='mouse' || !handle.hidden || drawer.classList.contains('locked'))return;
     const row=e.target.closest(drawerRow);
-    if(!row || e.target.closest('.location-owner,a'))return;
+    if(!row || e.target.closest('.location-owner,a,.ia-attack'))return;
     if(data.targets[row.dataset.iaIndex]!==selected)inspect(row);
   }
   document.addEventListener('pointermove',previewRow);
@@ -209,7 +209,7 @@
   // The original position button redraws the system, detaching the selected row.
   document.addEventListener('click',e=>{
     const row = e.target.closest(drawerRow);
-    if(!row || e.target.closest('.location-owner,a')) return;
+    if(!row || e.target.closest('.location-owner,a,.ia-attack')) return;
     e.stopPropagation();
     inspect(row,true);
   },true);
@@ -327,6 +327,7 @@
       ${galaxyStats(t)}
       ${amount('salvage',t)}
       ${amount('score',t)}
+      ${attackBox(t.id,t.coords+' '+t.kind)}
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
@@ -517,6 +518,7 @@
       html = primeRows(targets);
     }
     $('#ia-content').innerHTML = html;
+    syncAttacks();
     if (flightView) updateLandings();
   }
 
@@ -549,6 +551,41 @@
     });
     return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';
   }
+  let attackUser;
+  const marks = new Set();
+  const attackKey = id => 'atlas:attack:'+attackUser+':'+id;
+  function attackBox(id,world){
+    return `<label class="ia-attack"><input type="checkbox" data-attack="${esc(id)}" data-world="${esc(world)}" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 16 3 21Z"/><path d="M12 8v8"/></svg></label>`;
+  }
+  function updateAttack(box, checked){
+    const label=checked?'Attacking':"I'm attacking";
+    box.checked=checked;
+    box.disabled=false;
+    box.parentElement.title=label;
+    box.setAttribute('aria-label',label+' · '+box.dataset.world);
+  }
+  function syncAttacks(){
+    if(!attackUser)return;
+    for(const box of document.querySelectorAll('.ia-attack input')){
+      const key=attackKey(box.dataset.attack);
+      let checked=marks.has(key);
+      try { checked=localStorage.getItem(key)==='1'; } catch {}
+      updateAttack(box,checked);
+    }
+  }
+  window.addEventListener('atlas-login',e=>{attackUser=e.detail;syncAttacks()});
+  window.addEventListener('storage',e=>{if(!e.key || e.key.startsWith('atlas:attack:'))syncAttacks()});
+  document.addEventListener('change',e=>{
+    const box=e.target;
+    if(!box.matches('.ia-attack input'))return;
+    const key=attackKey(box.dataset.attack);
+    if(box.checked)marks.add(key); else marks.delete(key);
+    try {
+      if(box.checked)localStorage.setItem(key,'1'); else localStorage.removeItem(key);
+    } catch {}
+    updateAttack(box,box.checked);
+  });
   function intelButton(t){
     return `<button class="ia-jump" type="button" aria-label="Inspect ${title(t)}" title="${esc(date(t.at))}"><time datetime="${new Date(t.at).toISOString()}">${since(t.at)}</time>${hitStamp(t)}</button>`;
   }
@@ -557,6 +594,7 @@
     const moon=byOwner.get(row.dataset.iaPlanetOwner)?.find(t=>t.kind==='moon' && t.coords===coords);
     if(!moon || row.nextElementSibling?.classList.contains('ia-moon-row'))return;
     row.insertAdjacentHTML('afterend',`<article class="location-row ia-moon-row" data-ia-index="${moon.index}" aria-label="Moon at ${esc(coords)}">
+      ${attackBox(moon.id,coords+' moon')}
       <div class="location-details">
         <span class="location-name"><span class="moon-orb"></span><span class="ia-body-name">${esc(moon.name||'Moon')}</span>${intelButton(moon)}</span>
         ${galaxyStats(moon)}
@@ -566,7 +604,11 @@
   function decorateRecon(){
     const container=$('#view');
     if(selected && !container.querySelector('.system-list'))fold(true);
-    for(const row of container.querySelectorAll('.location-row.occupied'))addMoon(row);
+    for(const row of container.querySelectorAll('.location-row.occupied')){
+      addMoon(row);
+      if(!row.querySelector('.ia-attack'))row.insertAdjacentHTML('afterbegin',attackBox(row.dataset.iaBody,row.querySelector('.location-coordinate').textContent+' planet'));
+    }
+    syncAttacks();
     for(const el of container.querySelectorAll('[data-ia-body]:not([data-ia-index])')){
       const t=byId.get(el.dataset.iaBody);
       if(!t || t.owner!==el.dataset.iaPlanetOwner)continue;
@@ -637,7 +679,7 @@
     clearTimeout(landingTimer);
     observer.disconnect();
     for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
-    for(const el of document.querySelectorAll('#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
+    for(const el of document.querySelectorAll('#view .ia-attack,#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
     for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
       delete el.dataset.iaIndex;
       delete el.dataset.iaPlayer;

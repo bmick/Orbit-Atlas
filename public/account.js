@@ -66,7 +66,7 @@
       if(current!==undefined && login!==current)return location.reload()
       if(current===undefined && login){
         signedIn(login)
-        window.dispatchEvent(new Event('atlas-login'))
+        window.dispatchEvent(new CustomEvent('atlas-login',{detail:login}))
       }
       current=login
     }
