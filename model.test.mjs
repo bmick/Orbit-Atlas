@@ -143,3 +143,21 @@ test('personal raids adjust the latest known stock once per report until rescann
   assert.equal(read(fresh,raid('empty',500,0,{loot:null})).hitAt,now-500)
  }finally{await db.close()}
 })
+
+test('weekly attacks include incoming, shared, zero-loot and repeated battles in personal reports only',()=>{
+ const attack=(age,extra={})=>({header:{observed_at:now-age},player_names:{P:'Pilot'},
+  payload:{kind:'Combat',mission:'Attack',at:now-age,target:coordinates,target_kind:'Planet',
+   participants:[{owner:'A',side:'Attacker'},{owner:'P',side:'Defender'}],...extra}})
+ const reports=[attack(7*day),attack(7*day+1),attack(-1),attack(day,{mission:'Transport'}),
+  {...attack(day),source:'Alliance'},attack(5,{participants:[{owner:'P',side:'Attacker'}]}),
+  attack(3,{loot:{metal:'0',crystal:'0',deuterium:'0'}}),attack(3),
+  attack(2,{participants:[{owner:'P',side:'Attacker'},{owner:'B',side:'Attacker'},{owner:'A',side:'Defender'}]})]
+ const {attacks}=intel(reports,now,'A')
+ assert.deepEqual(attacks.map(a=>now-a.at),[2,3,3,7*day])
+ assert.equal(attacks[0].defenders[0].name,'You')
+ assert.deepEqual(attacks[0].attackers.map(p=>p.id),['P','B'])
+ assert.equal(attacks[1].loot.metal,0)
+ assert.equal(attacks[2].loot,null)
+ assert.equal(attacks[3].defenders[0].name,'Pilot')
+ assert.deepEqual(intel(reports,now).attacks,[])
+})

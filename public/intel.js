@@ -267,14 +267,6 @@
     if (!e.target.closest(trigger) && !pop.contains(e.target)) hide();
   });
   document.addEventListener('click',e=>{
-    const row = e.target.closest('[data-expand]');
-    if(row){
-      hide();
-      const details = row.nextElementSibling;
-      details.hidden = !details.hidden;
-      row.querySelector('button').setAttribute('aria-expanded',String(!details.hidden));
-      return;
-    }
     const target = e.target.closest(trigger);
     if (target && !e.target.closest('a')) show(target,true);
     else if (e.target.closest('[data-ia-close]') || !pop.contains(e.target)) hide();
@@ -286,12 +278,6 @@
   window.addEventListener('resize',hide);
   window.addEventListener('hashchange',hide);
 
-  function world(t) {
-    return `<button type="button" class="ia-world" aria-expanded="false" aria-label="Inspect ${title(t)} at ${esc(t.coords)}">${orb(t)}<span>${title(t)}<small>${esc(t.coords)}${hitStamp(t)}</small></span></button>`;
-  }
-  function value(n,s) {
-    return `${fmt(n)}<small>${s ? age(s.at) : 'Unknown'}</small>`;
-  }
   function profile(name, list,compact=false) {
     const latest = key => list.filter(t=>t[key]).sort((a,b)=>b[key].at-a[key].at)[0];
     const lead=latest('lastFleet');
@@ -302,52 +288,80 @@
       ${tech ? `<div class="ia-stat"><small>Weapons / Shield / Armour</small><b>${['weapon','shield','armo'].map(prefix=>fmt(Object.entries(tech.research.data).find(([k])=>k.toLowerCase().startsWith(prefix))?.[1])).join(' / ')}</b>${source(tech.research)}</div>` : ''}</section>
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
   }
-  function primeRows(list) {
+  function primeRows(list, sort={order,direction}, privateView=true) {
+    const {order:column,direction:dir}=sort;
     const sorts = {coords:'Coords',name:'World',at:'Last seen',player:'Player',...numericColumns};
     const controls = Object.entries(sorts).map(([key,label])=>{
-      const active=key===order;
+      const active=key===column;
       const short=({deuterium:'Deut',stock:'Total',salvage:'Debris',score:'Value',forts:'Defs',at:'Seen'})[key] || label;
-      return `<button type="button" data-ia-sort="${key}" aria-pressed="${active}" title="${label}" aria-label="${label}${active?(direction>0?', ascending':', descending'):''}"><span>${label}</span><span>${short}</span>${active?(direction>0?' ↑':' ↓'):''}</button>`;
+      return `<button type="button" data-ia-sort="${key}" aria-pressed="${active}" title="${label}" aria-label="${label}${active?(dir>0?', ascending':', descending'):''}"><span>${label}</span><span>${short}</span>${active?(dir>0?' ↑':' ↓'):''}</button>`;
     }).join('');
     const sorted = list.slice().sort((a,b)=>{
-      const x = a[order], y = b[order];
+      const x = a[column], y = b[column];
       if (x==null || y==null) return Number(x==null)-Number(y==null);
-      return direction*(typeof x==='string' ? x.localeCompare(y,undefined,{numeric:true}) : x-y);
+      return dir*(typeof x==='string' ? x.localeCompare(y,undefined,{numeric:true}) : x-y);
     });
     const amount = (key,t) => {
       const hint=numericColumns[key]+': '+fmt(t[key]);
       return `<span class="ia-number ia-amount-${key}" title="${hint}" aria-label="${hint}">${quantity(t[key])}</span>`;
     };
-    const rows = sorted.map(t=>`<article class="location-row" data-ia-index="${t.index}">
+    const rows = sorted.map(t=>`<article class="location-row" ${t.index==null?'':`data-ia-index="${t.index}"`}>
       <a class="location-coordinate" href="https://orbitimperium.com/u/andromeda/location/${esc(t.coords)}" target="_blank" rel="noopener noreferrer">${esc(t.coords)}</a>
       <span class="location-name">${orb(t)}<span class="ia-body-name" title="${title(t)}">${title(t)}</span></span>
-      ${intelButton(t)}
+      ${t.at ? intelButton(t) : '<span class="muted" aria-label="Unknown">—</span>'}
       <div class="location-owner"><a href="${link(t.owner)}" title="${esc(t.player)}">${esc(t.player)}</a></div>
       ${amount('stock',t)}
       ${galaxyStats(t)}
       ${amount('salvage',t)}
       ${amount('score',t)}
-      ${attackBox(t.id,t.coords+' '+t.kind)}
+      ${privateView && t.id ? attackBox(t.id,t.coords+' '+t.kind) : ''}
     </article>`).join('');
     return `<div class="system-list ia-targets"><div class="ia-sort" role="group" aria-label="Sort targets">${controls}</div>${rows}</div>`;
   }
-  function profileTable(list) {
-    const columns = [['coords','World'],['stock','Resources'],['ships','Ships'],['forts','Defenses'],['at','Last seen']];
-    const head = columns.map(([k,label])=>`<th scope="col" class="${k==='coords'?'ia-left':''}">${label}</th>`).join('');
-    const sorted = list.slice().sort((a,b)=>b.at-a.at);
-    const rows = sorted.map(t=>{
-      const count = (n,key) => `<span tabindex="0" data-ia-index="${t.index}" data-breakdown="${key}">${value(n,t[key])}</span>`;
-      const cells = {
-        coords:world(t),
-        stock:value(t.stock,t.resources),
-        ships:count(t.ships,'fleet')+fleetLead(t),
-        forts:count(t.forts,'defenses'),
-        at:`${age(t.at)}<small>${esc(t.by || 'You')}</small>`,
-      };
-      const details = `<tr hidden><td colspan="${columns.length}"><div class="ia-details">${section(t,'fleet')}${section(t,'defenses')}</div></td></tr>`;
-      return `<tr data-expand>${columns.map(([k])=>`<td class="${k==='coords'?'ia-left':''}">${cells[k]}</td>`).join('')}</tr>${details}`;
+  function playerWorlds(panel){
+    const worlds = JSON.parse(panel.dataset.playerWorlds);
+    const list = [];
+    for(const {moon,...planet} of worlds){
+      const intel = byId.get(planet.id);
+      list.push(intel && intel.owner===planet.owner ? {...intel,...planet} : planet);
+      const scan = byOwner.get(planet.owner)?.find(t=>t.kind==='moon' && t.coords===planet.coords && (!moon?.id || moon.id===t.id));
+      if(scan) list.push({...scan,player:planet.player});
+      else if(moon) list.push({...planet,id:moon.id,name:moon.name||'Moon',kind:'moon'});
+    }
+    const sort={order:panel.dataset.sort||'coords',direction:Number(panel.dataset.dir)||1};
+    panel.innerHTML=list.length ? primeRows(list,sort,!!data.attacks) : '<p class="muted">No observed planets here.</p>';
+    panel.onclick=e=>{
+      const key=e.target.closest('[data-ia-sort]')?.dataset.iaSort;
+      if(!key)return;
+      panel.dataset.sort=key;
+      panel.dataset.dir=key===sort.order ? -sort.direction : ['coords','name','player'].includes(key)?1:-1;
+      playerWorlds(panel);
+      syncAttacks();
+      panel.querySelector('[data-ia-sort="'+key+'"]').focus({preventScroll:true});
+    };
+  }
+
+  function latestAttacks(panel){
+    const owner=panel.dataset.attacks;
+    const cutoff=Date.now()-168*hour;
+    const battles=data.attacks?.filter(a=>a.at>=cutoff && (!owner ||
+      a.attackers.some(p=>p.id===owner) || a.defenders.some(p=>p.id===owner)));
+    const side=players=>players.map(p=>`<a href="${link(p.id)}">${esc(p.name)}</a>`).join(', ') || 'Unknown';
+    const outcomes={AttackerVictory:'Attacker won',DefenderVictory:'Defender won',Draw:'Draw'};
+    const rows=battles?.map(a=>{
+      const location=a.coords ? `<a href="https://orbitimperium.com/u/andromeda/location/${esc(a.coords)}" target="_blank" rel="noopener noreferrer">${esc(a.coords)}</a>` : '—';
+      return `<tr><td class="ia-left">${esc(date(a.at))}</td><td class="ia-left">${side(a.attackers)}</td>
+        <td class="ia-left">${side(a.defenders)}</td><td class="ia-left">${location}<small>${esc([a.name,a.kind].filter(Boolean).join(' · '))}</small></td>
+        <td>${esc(outcomes[a.outcome]||a.outcome||'Unknown')}</td>
+        ${['metal','crystal','deuterium'].map(k=>`<td>${a.loot?fmt(a.loot[k]):'—'}</td>`).join('')}</tr>`;
     }).join('');
-    return `<div class="ia-board"><table class="ia-grid"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    const heading=`<div class="panelhead"><h3>Latest attacks</h3><span>Past 7 days${battles?' · '+fmt(battles.length):''}</span></div>`;
+    const message=battles ? 'No attacks in your reports for this period.' :
+      attackUser ? 'Combat reports unavailable. Check your Orbit connection or refresh.' :
+      '<a href="/login?next='+encodeURIComponent(location.pathname+location.hash)+'">Log in</a> to see your combat reports.';
+    panel.innerHTML=heading+(rows ? `<div class="ia-board"><table class="ia-grid" aria-label="Latest attacks">
+      <thead><tr><th class="ia-left">Local time</th><th class="ia-left">Attacker</th><th class="ia-left">Defender</th><th class="ia-left">World</th>
+      <th>Outcome</th><th>Metal</th><th>Crystal</th><th>Deuterium</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">${message}</p>`);
   }
 
   function coord(point) {
@@ -603,6 +617,9 @@
   const observer=new MutationObserver(decorateRecon);
   function decorateRecon(){
     const container=$('#view');
+    for(const panel of container.querySelectorAll('[data-player-worlds]:empty'))playerWorlds(panel);
+    for(const panel of container.querySelectorAll('[data-attacks]:empty'))latestAttacks(panel);
+    if(!data.attacks)return;
     if(selected && !container.querySelector('.system-list'))fold(true);
     for(const row of container.querySelectorAll('.location-row.occupied')){
       addMoon(row);
@@ -637,7 +654,7 @@
       const flights=playerFlights(panel.dataset.iaOwner);
       if(!list.length && !flights)continue;
       panel.className='ia-inline';
-      const intel=list.length ? '<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list)+profileTable(list) : '';
+      const intel=list.length ? '<div class="ia-label">Latest intelligence</div>'+profile(panel.dataset.iaProfile,list) : '';
       panel.innerHTML=flights+intel;
       if(flights)updateLandings();
     }
@@ -678,7 +695,7 @@
   function clearRecon(){
     clearTimeout(landingTimer);
     observer.disconnect();
-    for(const el of document.querySelectorAll('#view [data-ia-profile]'))el.replaceChildren();
+    for(const el of document.querySelectorAll('#view [data-ia-profile],#view [data-player-worlds],#view [data-attacks]'))el.replaceChildren();
     for(const el of document.querySelectorAll('#view .ia-attack,#view .ia-moon-row,#view .ia-galaxy-stats,#view .ia-jump'))el.remove();
     for(const el of document.querySelectorAll('#view [data-ia-index],#view [data-ia-player]')){
       delete el.dataset.iaIndex;
@@ -695,7 +712,12 @@
       if (response.status===401 || response.status===403) {
         hide();
         fold(true);
-        if(!root)clearRecon();
+        if(!root){
+          data={targets:[],flights:[]};
+          byId.clear();
+          byOwner.clear();
+          refreshRecon();
+        }
         if (root) {
           $('#ia-state').textContent='Private intelligence';
           $('#ia-content').innerHTML = empty('Sign in to view intelligence','Connect your Orbit account to see your own observations.');
@@ -720,9 +742,7 @@
         draw();
         if (data.syncing) timer=setTimeout(load,30000);
       } else {
-        clearRecon();
-        decorateRecon();
-        observer.observe($('#view'),{childList:true,subtree:true});
+        refreshRecon();
       }
     } catch {
       if (root) $('#ia-state').textContent='Could not load observations. Reload to try again.';
@@ -730,7 +750,15 @@
   }
   window.addEventListener('atlas-refresh',load);
   if(root)load();
-  else window.addEventListener('atlas-login',load,{once:true});
+  else {
+    refreshRecon();
+    window.addEventListener('atlas-login',load,{once:true});
+  }
+  function refreshRecon(){
+    clearRecon();
+    decorateRecon();
+    observer.observe($('#view'),{childList:true,subtree:true});
+  }
   setInterval(()=>{
       for(const time of document.querySelectorAll('.system-list .ia-jump time')){
         const label=since(Date.parse(time.dateTime));

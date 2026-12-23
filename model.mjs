@@ -150,6 +150,25 @@ export function remember(best,f,drops){
  const prev=best.get(f.owner)
  if(!prev||f.value>prev.value||(f.value===prev.value&&f.at>prev.at))best.set(f.owner,f)
 }
+// Only personal combat reports establish an attack. Keep each battle, even with no loot.
+function weeklyAttacks(reports,now,player){
+ const rows=[]
+ if(!player)return rows
+ for(const {payload:p,header,source,player_names:names} of reports){
+  if(source==='Alliance'||p.kind!=='Combat'||p.mission!=='Attack')continue
+  const at=p.at??header.observed_at
+  if(!Number.isFinite(at)||at<now-7*day||at>now)continue
+  const participants=p.participants??[]
+  if(!participants.some(a=>a.owner===player))continue
+  const side=role=>[...new Set(participants.filter(a=>a.side===role&&a.owner).map(a=>a.owner))]
+   .map(id=>({id,name:id===player?'You':names?.[id]||'Unknown'}))
+  rows.push({at,attackers:side('Attacker'),defenders:side('Defender'),
+   coords:p.target?coords(p.target):null,kind:p.target_kind,name:p.target_name,
+   outcome:p.outcome,loot:p.loot?amounts(p.loot):null})
+ }
+ return rows.sort((a,b)=>b.at-a.at)
+}
+
 export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
  const best=new Map()
  for(const f of saved)remember(best,f,drops)
@@ -201,5 +220,5 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
  const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))
  const latest=latestFlights(flights)
  markIntercepts(latest,battles,now)
- return {targets,flights:latest}
+ return {targets,flights:latest,attacks:weeklyAttacks(reports,now,player)}
 }

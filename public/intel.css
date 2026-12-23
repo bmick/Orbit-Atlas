@@ -246,13 +246,13 @@
   position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);
   padding-block:6px;box-shadow:0 3px 7px #0002;
 }
-#intel .ia-sort button {text-align:left;font-size:12px;white-space:nowrap;padding:6px 0}
-#intel .ia-sort button[aria-pressed=true] {color:var(--gold);font-weight:600}
+:is(#intel,[data-player-worlds]) .ia-sort button {text-align:left;font-size:12px;white-space:nowrap;padding:6px 0}
+:is(#intel,[data-player-worlds]) .ia-sort button[aria-pressed=true] {color:var(--gold);font-weight:600}
 .ia-sort button span+span {display:none}
 .ia-targets .ia-galaxy-stats {display:contents}
 .ia-targets .location-row > :is(.location-name,.location-owner,.location-coordinate) {grid-area:auto;text-align:left}
 .ia-targets .location-name {gap:7px}
-#intel .ia-targets .ia-jump {justify-self:start;margin:0;padding:0;flex-wrap:wrap}
+:is(#intel,[data-player-worlds]) .ia-targets .ia-jump {justify-self:start;margin:0;padding:0;flex-wrap:wrap}
 .ia-targets .ia-jump time {white-space:nowrap}
 .ia-targets .ia-hit {margin-left:0}
 .ia-targets .ia-number {white-space:nowrap;font-size:13px}
@@ -274,7 +274,7 @@
   .ia-targets :is(.ia-sort,.location-row) {grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:2px;column-gap:3px}
   .ia-targets :is(.ia-sort,.location-row)>:nth-child(odd):nth-child(-n+4) {grid-column:span 1}
   .ia-targets :is(.ia-sort,.location-row)>:nth-child(even):nth-child(-n+4) {grid-column:span 3}
-  #intel .ia-sort button {padding:1px 0;font-size:11px}
+  :is(#intel,[data-player-worlds]) .ia-sort button {padding:1px 0;font-size:11px}
   .ia-targets .ia-number {font-size:11px}
 }
 @container worlds (max-width:700px) {
@@ -360,3 +360,41 @@ button.ia-handle {position:fixed;right:0;top:46%;height:54px;border-radius:10px 
 .ia-attack:hover svg {border-color:currentColor}
 .ia-attack input:checked + svg {color:#ff676b;fill:currentColor;background:#ff525216;border-color:#ff676b99}
 .ia-attack input:focus-visible + svg {outline:2px solid #94dcd9;outline-offset:2px}
+
+/* Player worlds use the same columns and controls as Prime Targets. */
+[data-player-worlds] .ia-sort button,[data-player-worlds] .ia-jump {
+  border:0;background:none;color:var(--muted);min-width:0;cursor:pointer
+}
+[data-player-worlds] .ia-jump {color:var(--gold)}
+[data-player-worlds] .ia-sort button:hover {color:var(--text)}
+.profile-grid:has([data-player-worlds]) {grid-template-columns:minmax(0,1fr)}
+#player-search-layout:has([data-player-worlds]) {grid-template-columns:minmax(0,1fr);gap:12px}
+#player-search-layout:has([data-player-worlds]) #player-matches {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px
+}
+[data-attacks] {margin-top:24px;min-width:0}
+[data-attacks] .panelhead {padding-inline:0}
+[data-attacks] .ia-grid {font-variant-numeric:tabular-nums}
+[data-attacks] .ia-grid a {color:var(--gold)}
+[data-attacks] .ia-grid th {position:static}
+[data-player-worlds] .system-list {display:block}
+
+@media(max-width:800px){
+  [data-attacks] .ia-grid {display:block;white-space:normal}
+  [data-attacks] thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  [data-attacks] tbody {display:block}
+  [data-attacks] tr {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px}
+  [data-attacks] tr+tr {border-top:1px solid var(--ia-line)}
+  [data-attacks] .ia-grid td {position:static;box-shadow:none;background:none;padding:0;border:0;
+    text-align:left;grid-column:span 3;overflow-wrap:anywhere}
+  [data-attacks] td::before {display:block;font-size:11px;color:var(--ia-muted);margin-bottom:3px}
+  [data-attacks] .ia-grid td:first-child {grid-column:1 / -1;color:var(--ia-muted);font-size:12px}
+  [data-attacks] td:nth-child(2)::before {content:"Attacker"}
+  [data-attacks] td:nth-child(3)::before {content:"Defender"}
+  [data-attacks] td:nth-child(4)::before {content:"World"}
+  [data-attacks] td:nth-child(5)::before {content:"Outcome"}
+  [data-attacks] .ia-grid td:nth-child(n+6) {grid-column:span 2}
+  [data-attacks] td:nth-child(6)::before {content:"Metal"}
+  [data-attacks] td:nth-child(7)::before {content:"Crystal"}
+  [data-attacks] td:nth-child(8)::before {content:"Deuterium"}
+}
