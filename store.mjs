@@ -1,9 +1,13 @@
-import {ttl,sighting,remember,intel} from './model.mjs'
+import {ttl,sighting,remember,intel,combatLosses,destroyedAt,destroyedTTL} from './model.mjs'
 import {randomUUID} from 'node:crypto'
+const pendingFleetChecks=new WeakMap()
 export async function init(db){
  await db.query('CREATE TABLE IF NOT EXISTS connections(login text PRIMARY KEY, scope text UNIQUE NOT NULL, player text NOT NULL, updated bigint, complete boolean DEFAULT false, cursor text, retry bigint)')
  await db.query('CREATE TABLE IF NOT EXISTS reports(scope text, id text, kind text, at bigint, expires bigint, body jsonb NOT NULL, PRIMARY KEY(scope,id))')
  await db.query('CREATE TABLE IF NOT EXISTS fleet_memory (scope text, owner text, fleet jsonb NOT NULL, PRIMARY KEY(scope,owner))')
+ // Check existing memory against historical battles once on startup, including
+ // combat reports too old for the normal Recon window.
+ pendingFleetChecks.set(db,new Set((await db.query('SELECT DISTINCT scope FROM fleet_memory')).rows.map(r=>r.scope)))
  // Only explicitly contributed intel and approved readers; never infer access from a public tag.
  await db.query('CREATE TABLE IF NOT EXISTS alliance_readers (scope text, alliance text, PRIMARY KEY(scope,alliance))')
  await db.query('CREATE TABLE IF NOT EXISTS alliance_intel (alliance text, scope text, id text, PRIMARY KEY(alliance,scope,id), FOREIGN KEY(scope,id) REFERENCES reports(scope,id) ON DELETE CASCADE)')
@@ -15,6 +19,7 @@ export async function save(db,scope,d){
  const expires=ttl[p.kind]?at+ttl[p.kind]:null
  if(expires&&expires<=Date.now())return
  await db.query('INSERT INTO reports VALUES ($1,$2,$3,$4,$5,$6::jsonb) ON CONFLICT DO NOTHING',[scope,h.id,p.kind,at,expires,JSON.stringify(d)])
+ if(p.kind==='Combat')pendingFleetChecks.get(db)?.add(scope)
 }
 export async function load(db,scope,haul){
  if(haul)return (await db.query("SELECT body FROM reports WHERE scope=$1 AND kind IN ('Combat','Harvested') ORDER BY at DESC",[scope])).rows.map(r=>r.body)
@@ -166,14 +171,32 @@ export async function purge(db,now=Date.now()){
   if(!groups.has(scope))groups.set(scope,[])
   groups.get(scope).push(f)
  }
+ const pending=pendingFleetChecks.get(db)
+ for(const scope of pending??[])if(!groups.has(scope))groups.set(scope,[])
  for(const [scope,expired] of groups){
-  const drops=await losses(db,scope), best=new Map()
-  for(const f of await savedFleets(db,scope))remember(best,f,drops)
-  for(const f of expired)remember(best,f,drops)
-  const changed=expired.filter(f=>best.get(f.owner)===f)
-  if(changed.length)await db.query(`INSERT INTO fleet_memory(scope,owner,fleet)
-   SELECT $1,f->>'owner',f FROM jsonb_array_elements($2::jsonb) f
-   ON CONFLICT(scope,owner) DO UPDATE SET fleet=excluded.fleet`,[scope,JSON.stringify(changed)])
+  pending?.delete(scope)
+  try{
+   const candidates=[...await savedFleets(db,scope),...expired]
+   if(!candidates.length)continue
+   const drops=await losses(db,scope),best=new Map(),dead=new Map()
+   const since=Math.min(...candidates.map(f=>f.at))
+   const {rows}=await db.query(`SELECT (body->'payload') - 'rounds' AS payload
+     FROM reports WHERE scope=$1 AND kind='Combat' AND at>$2 AND at<=$3`,[scope,since,now])
+   const events=combatLosses(rows,now)
+   for(const f of candidates){
+    const at=destroyedAt(f,events)
+    if(!at){remember(best,f,drops);continue}
+    if(!dead.has(f.owner)||at>dead.get(f.owner).destroyedAt){
+     const {data,value,...world}=f
+     dead.set(f.owner,{...world,destroyedAt:at})
+    }
+   }
+   for(const [owner,f] of dead)if(!best.has(owner))best.set(owner,f)
+   if(best.size)await db.query(`INSERT INTO fleet_memory(scope,owner,fleet)
+    SELECT $1,f->>'owner',f FROM jsonb_array_elements($2::jsonb) f
+    ON CONFLICT(scope,owner) DO UPDATE SET fleet=excluded.fleet WHERE fleet_memory.fleet<>excluded.fleet`,[scope,JSON.stringify([...best.values()])])
+  }catch(error){pending?.add(scope);throw error}
  }
+ await db.query("DELETE FROM fleet_memory WHERE (fleet->>'destroyedAt')::bigint <= $1",[now-destroyedTTL])
  await db.query('DELETE FROM reports WHERE expires <= $1',[now])
 }

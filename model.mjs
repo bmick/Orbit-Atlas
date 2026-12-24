@@ -141,6 +141,50 @@ export function sighting({payload:p,header,player_names,source}){
   kind:b.kind.toLowerCase(),coords:coords(b.coordinates),at:p.observed_at??header.observed_at,
   data,value,by:source||'You'}
 }
+// Match one later battle against a single mobile sighting, even if it moved.
+// A report can contain several fleets per owner. Never pool different owners,
+// count repaired ships as losses, or treat omitted survivor data as zero.
+export function combatLosses(reports,now){
+ const events=new Map()
+ for(const {payload:p,source} of reports){
+  if(source==='Alliance'||p.kind!=='Combat'||!Number.isFinite(p.at)||p.at>now)continue
+  const net=Array.isArray(p.permanent_losses)
+  const gross=Array.isArray(p.gross_losses)
+  const initial=net?p.permanent_losses:gross?p.gross_losses:p.participants
+  if(!Array.isArray(initial)||(!net&&!gross&&!Array.isArray(p.survivors)))continue
+  const totals=new Map()
+  function add(rows,sign){
+   for(const row of rows){
+    if(!row.owner||!Array.isArray(row.units))return false
+    if(!totals.has(row.owner))totals.set(row.owner,new Map())
+    const ships=totals.get(row.owner)
+    for(const {item,count} of row.units){
+     if(item?.kind!=='Ship')continue
+     if(!Number.isSafeInteger(Number(count))||Number(count)<0)return false
+     ships.set(item.id,(ships.get(item.id)||0)+sign*Number(count))
+    }
+   }
+   return true
+  }
+  if(!add(initial,1))continue
+  if(!net){
+   if(!gross&&!add(p.survivors,-1))continue
+   if(p.recovered&&!add(p.recovered,-1))continue
+  }
+  for(const [owner,ships] of totals){
+   if(!events.has(owner))events.set(owner,[])
+   events.get(owner).push({at:p.at,ships})
+  }
+ }
+ for(const rows of events.values())rows.sort((a,b)=>a.at-b.at)
+ return events
+}
+export function destroyedAt(f,events){
+ return f.destroyedAt??events.get(f.owner)?.find(e=>e.at>f.at&&
+  Object.entries(f.data).every(([id,n])=>(e.ships.get(id)||0)>=n))?.at
+}
+export const destroyedTTL=2*day
+
 // Allow some rebuilding between daily samples. A drop is evidence, not proof.
 export function likelyLost(f,drops){
  return drops.get(f.owner)?.some(d=>d.at>f.at && d.points*1000>=f.value*0.8)??false
@@ -170,8 +214,19 @@ function weeklyAttacks(reports,now,player){
 }
 
 export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
- const best=new Map()
- for(const f of saved)remember(best,f,drops)
+ const best=new Map(),destroyed=new Map(),events=combatLosses(reports,now)
+ function track(f){
+  if(!f)return
+  const at=destroyedAt(f,events)
+  if(!at){remember(best,f,drops);return}
+  const prev=destroyed.get(f.owner)
+  if(at+destroyedTTL>now && (!prev||at>prev.destroyedAt||at===prev.destroyedAt&&f.at>prev.at)){
+   const {data,value,...world}=f
+   destroyed.set(f.owner,{...world,destroyedAt:at})
+  }
+  return at
+ }
+ for(const f of saved)track(f)
  const bodies=new Map(),flights=[]
  for(const {payload:p,header:h,player_names:names,source} of reports){
   const at=p.observed_at??p.observation?.report?.at??h.observed_at
@@ -182,7 +237,7 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
    continue
   }
   const f=sighting({payload:p,header:h,player_names:names,source})
-  remember(best,f,drops)
+  const killed=track(f)
   const b=p.target, key=b.kind+':'+coords(b.coordinates)
   let t=bodies.get(key)
   if(t&&t.at>at&&(t.id!==b.body||t.owner!==b.owner))continue
@@ -198,7 +253,11 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
    if(k==='resources')data=amounts(data)
    if(Array.isArray(data))data=Object.fromEntries(data.map(i=>[i.item.id,Number(i.count)]))
    t[k]={at,data,by:source||'You'}
-   if(k==='fleet'&&f&&likelyLost(f,drops))t[k].uncertain=true
+   if(k==='fleet'&&killed){
+    // Leave stationary units intact; the destroyed mobile ships cannot produce debris twice.
+    for(const id of Object.keys(f.data))delete data[id]
+    if(!Object.keys(data).length)t[k].uncertain=true
+   }else if(k==='fleet'&&f&&likelyLost(f,drops))t[k].uncertain=true
   }
  }
  const battles=player ? reports.filter(r=>r.source!=='Alliance').map(r=>r.payload)
@@ -216,6 +275,13 @@ export function intel(reports,now=Date.now(),player,drops=new Map(),saved=[]){
    const {data,value,...world}=f
    bodies.set(key,{...world,lastFleet:f,memoryOnly:true})
   }
+ }
+ for(const f of destroyed.values()){
+  if(best.has(f.owner))continue
+  const key=(f.kind==='moon'?'Moon':'Planet')+':'+f.coords
+  const t=bodies.get(key)
+  if(!t)bodies.set(key,{...f,memoryOnly:true})
+  else if(t.owner===f.owner&&t.id===f.id)t.destroyedAt=f.destroyedAt
  }
  const targets=[...bodies.values()].map(t=>({...t,debris:debris(t.fleet?.data)}))
  const latest=latestFlights(flights)

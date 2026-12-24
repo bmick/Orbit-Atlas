@@ -78,6 +78,10 @@
     const hint=esc('You attacked this world after the last scan · '+date(t.hitAt));
     return `<span class="ia-result ia-hit" title="${hint}" aria-label="${hint}">HIT</span>`;
   }
+  function destruction(t){
+    if(!t.destroyedAt || Date.now()>=t.destroyedAt+48*hour)return '';
+    return `<span class="ia-destroyed" title="Fleet destroyed · ${esc(date(t.destroyedAt))}">Destroyed</span>`;
+  }
   function fleetLead(t, galaxy=false) {
     const f=t.lastFleet;
     if(!f || f.at===t.fleet?.at) return '';
@@ -87,6 +91,8 @@
   }
   function section(t, k) {
     const observation = t[k];
+    const killed=k==='fleet' && destruction(t);
+    if(killed && !observation)return `<div class="ia-group"><div class="ia-headline"><strong>Fleet</strong>${killed}</div><div class="ia-note">Combat · ${age(t.destroyedAt)}</div></div>`;
     const rows = observation && reportRows(t.kind,k,observation.data);
     const content = !rows ? '' : rows.length
       ? rows.map(([name,n])=>`<div class="ia-line"><span>${human(name)}</span><b>${fmt(n)}</b></div>`).join('')
@@ -285,10 +291,11 @@
   function profile(name, list,compact=false) {
     const latest = key => list.filter(t=>t[key]).sort((a,b)=>b[key].at-a[key].at)[0];
     const lead=latest('lastFleet');
+    const lost=list.find(t=>destruction(t));
     const fleet = lead || latest('fleet'), stock = latest('resources'), tech = latest('research');
     const timeline = (t,key,n,label) => `<div>${stat(label,n)}<div class="ia-note">${t ? esc(t.coords)+' · '+age(t[key].at) : 'Unknown'}</div></div>`;
     return `<section class="ia-profile">${compact?'':`<div class="ia-ident"><small>Last seen</small><h2><a href="${link(list[0].owner)}">${esc(name)}</a></h2></div>`}
-      ${lead ? timeline(lead,'lastFleet',sum(lead.lastFleet.data),'Last known fleet') : timeline(fleet,'fleet',fleet?.ships,'Ships observed')}${timeline(stock,'resources',stock?.stock,'Resources')}
+      ${lead ? timeline(lead,'lastFleet',sum(lead.lastFleet.data),'Last known fleet') : lost ? `<div class="ia-stat"><small>Last known fleet</small><b>${destruction(lost)}</b><div class="ia-note">Combat · ${age(lost.destroyedAt)}</div></div>` : timeline(fleet,'fleet',fleet?.ships,'Ships observed')}${timeline(stock,'resources',stock?.stock,'Resources')}
       ${tech ? `<div class="ia-stat"><small>Weapons / Shield / Armour</small><b>${['weapon','shield','armo'].map(prefix=>fmt(Object.entries(tech.research.data).find(([k])=>k.toLowerCase().startsWith(prefix))?.[1])).join(' / ')}</b>${source(tech.research)}</div>` : ''}</section>
       ${tech?`<details class="ia-card"><summary>Research · ${age(tech.research.at)}</summary>${section(tech,'research')}</details>`:''}`;
   }
@@ -764,10 +771,11 @@
         : label==='Defenses' ? [t.forts,t.defenses]
         : [t.resources?.data?.[label.toLowerCase()],t.resources];
       const stamp=section?.at;
-      const hint=label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp))+(label==='Ships' && fleetLead(t,true)?' · Fleet last seen here: '+fmt(sum(t.lastFleet.data))+' · '+since(t.lastFleet.at):'');
+      const killed=label==='Ships' && destruction(t);
+      const hint=killed ? 'Fleet destroyed · '+date(t.destroyedAt) : label+': '+(count==null?'Unknown':fmt(count)+' · '+since(stamp))+(label==='Ships' && fleetLead(t,true)?' · Fleet last seen here: '+fmt(sum(t.lastFleet.data))+' · '+since(t.lastFleet.at):'');
       return `<span title="${esc(hint)}" aria-label="${esc(hint)}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
-        <span>${quantity(count)}${label==='Ships'?fleetLead(t,true):''}</span>
+        <span>${killed || quantity(count)}${label==='Ships'?fleetLead(t,true):''}</span>
       </span>`;
     });
     return '<div class="ia-galaxy-stats">'+values.join('')+'</div>';
@@ -910,7 +918,7 @@
       delete el.dataset.iaPlayer;
     }
   }
-  let timer, request=0;
+  let timer, expiryTimer, request=0;
   async function load() {
     clearTimeout(timer);
     const id=++request;
@@ -947,6 +955,9 @@
         if(!byOwner.has(target.owner))byOwner.set(target.owner,[]);
         byOwner.get(target.owner).push(target);
       }
+      clearTimeout(expiryTimer);
+      const expiry=data.targets.reduce((next,t)=>t.destroyedAt?Math.min(next,t.destroyedAt+48*hour):next,Infinity);
+      if(Number.isFinite(expiry))expiryTimer=setTimeout(load,Math.max(5000,expiry-Date.now()+1000));
       refreshSelection();
       if (root) {
         $('#ia-tools').hidden=false;

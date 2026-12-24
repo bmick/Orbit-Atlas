@@ -27,6 +27,12 @@ ATLAS_USERS is for legacy logins only. Keep existing entries; never assign a reg
 - Expire espionage after 28 days and phalanx after 7 days from observation. Active database reads exclude expired reports immediately; cleanup runs at startup and every minute. Backups and downloaded files are separate snapshots. Combat and harvest history persists. Only relevant report types are imported.
 - Private sync runs every five minutes with bounded backfill pages and deduplicated details. Replace a revoked key from the Account menu, or update the secret and restart for operator-managed keys. The app does not write to Orbit. Pull fresh data reads the newest 50 report headers for the signed-in account. Intelligence combines Prime Targets and Phalanx. Hover a world or player in Recon for accessible reports. Alliance intelligence requires both explicit report contributions and reader grants in the same universe and epoch. No grants are created automatically; the contribution UI is not yet implemented.
 
+## Fleet sightings and combat
+
+Archives compares each mobile fleet sighting with later combat reports in your own archive. A battle clears the sighting if the same player permanently lost at least the observed count of every mobile ship type in that one fight. The fleet can move between worlds. Identical ships have no unique identifiers, so this is a match by composition. Partial matches leave the lead intact.
+
+The Destroyed label lasts 48 hours from combat, including for a late report import. A fresh positive scan can replace the lead immediately. The original combat and haul history stays available, and expired espionage reports cannot restore a destroyed lead.
+
 ## Verification
 
 Run `npm test` for the data model, scope isolation, expiry, public seed migration, scheduling, rate limits and rollover. For a deployment smoke test, confirm public pages work signed out, private pages redirect to login and private APIs return 401, and only the expected player's records appear after login. Keep the original Recon instance available as a fallback.

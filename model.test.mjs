@@ -161,3 +161,78 @@ test('weekly attacks include incoming, shared, zero-loot and repeated battles in
  assert.equal(attacks[3].defenders[0].name,'Pilot')
  assert.deepEqual(intel(reports,now).attacks,[])
 })
+
+const cargo=(small,large)=>[
+ {item:{kind:'Ship',id:'SmallCargo'},count:String(small)},
+ {item:{kind:'Ship',id:'LargeCargo'},count:String(large)}
+]
+function cargoScan(age){
+ const scan=observed(age,52)
+ scan.payload.fleet.value=cargo(762,52)
+ return scan
+}
+function crash(at,extra={}){
+ const defender={owner:'P',side:'Defender',units:cargo(762,67)}
+ return {header:{id:'combat'},payload:{kind:'Combat',at,mission:'Attack',target_kind:'Planet',
+  target:{...coordinates,position:9},participants:[{side:'Attacker',owner:'A',units:[]},defender],
+  survivors:[{...defender,units:[]}],permanent_losses:[defender],...extra}}
+}
+test('a later mobile cargo loss clears the sighting for good, labels it for 48 hours and allows fresh intel',()=>{
+ const scan=cargoScan(day),battle=crash(now)
+ const view=(at,...more)=>intel([battle,scan,...more],at,'A').targets[0]
+ const t=view(now)
+ assert.equal(t.destroyedAt,now)
+ assert.equal(t.lastFleet,undefined)
+ assert.equal(t.fleet,undefined)
+ assert.equal(t.debris,null)
+ assert.equal(view(now+2*day-1).destroyedAt,now)
+ assert.equal(view(now+2*day).destroyedAt,undefined)
+ assert.equal(view(now+2*day).lastFleet,undefined)
+ assert.equal(view(now+2*day).fleet,undefined)
+ const fresh=view(now+1,observed(-1,3))
+ assert.equal(fresh.lastFleet.data.LargeCargo,3)
+ assert.equal(fresh.destroyedAt,undefined)
+ assert.equal(scan.payload.fleet.value[0].count,'762')
+})
+test('fleet matches require sufficient losses of every type by one owner after the scan',()=>{
+ const scan=cargoScan(day)
+ const defender=(s,l,owner='P')=>({owner,side:'Defender',units:cargo(s,l)})
+ const view=b=>intel([scan,b],now,'A').targets[0]
+ for(const battle of [
+  crash(now-2*day),crash(now+1),{...crash(now),source:'Alliance'},
+  crash(now,{permanent_losses:[defender(761,1000),defender(1,67,'other')]}),
+  crash(now,{permanent_losses:[],gross_losses:[defender(762,67)]}),
+  crash(now,{permanent_losses:undefined,gross_losses:[defender(762,67)],recovered:[defender(0,16)]}),
+  crash(now,{permanent_losses:undefined,survivors:[defender(1,0)]}),
+  crash(now,{permanent_losses:undefined,survivors:undefined})
+ ]){
+  assert.equal(view(battle).lastFleet.data.SmallCargo,762)
+  assert.equal(view(battle).destroyedAt,undefined)
+ }
+ assert.equal(view(crash(now,{permanent_losses:undefined})).destroyedAt,now)
+ assert.equal(view(crash(now,{permanent_losses:[defender(762,0),defender(0,52)]})).destroyedAt,now)
+})
+test('stored fleet memory expires after a kill without deleting combat history or resurrecting an expired scan',async()=>{
+ const db=new PGlite(),scope='u/e/A',other='u/e/B'
+ try{
+  await init(db)
+  await db.query('CREATE TABLE atlas_public_editions(feed text,epoch text,sampled_at bigint,payload jsonb)')
+  for(const s of [scope,other])await save(db,s,cargoScan(27*day))
+  await purge(db,now+day)
+  const memory=async s=>(await db.query('SELECT fleet FROM fleet_memory WHERE scope=$1',[s])).rows[0]?.fleet
+  assert.equal((await memory(scope)).data.SmallCargo,762)
+  const at=now+day+1
+  await save(db,scope,crash(at))
+  await purge(db,at)
+  assert.equal((await memory(scope)).destroyedAt,at)
+  assert.equal((await memory(scope)).data,undefined)
+  assert.equal((await memory(other)).data.SmallCargo,762)
+  assert.equal((await readIntel(db,scope,[],'A',at)).targets[0].destroyedAt,at)
+  await purge(db,at+2*day)
+  assert.equal(await memory(scope),undefined)
+  assert.equal((await load(db,scope,true)).length,1)
+  await save(db,scope,cargoScan(2*day))
+  await purge(db,at+30*day)
+  assert.equal(await memory(scope),undefined)
+ }finally{await db.close()}
+})

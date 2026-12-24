@@ -483,3 +483,7 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
   body.recon-intel .quick-preview:has(.planet-timeline)>:is(.panelhead,[data-player-worlds]) {grid-column:1/-1;min-width:0}
   .profile-grid:has(.planet-timeline) .chart,.quick-preview:has(.planet-timeline) .chart {align-content:center}
 }
+
+.ia-destroyed {color:#ff948b;font-weight:600}
+.ia-galaxy-stats .ia-destroyed {font-size:10px;white-space:nowrap}
+.ia-targets .ia-galaxy-stats>span:has(.ia-destroyed) svg {display:none}
