@@ -142,7 +142,7 @@
   }
   /* Move the entire Players view once, including the chart and attack history. */
   body:has(.ia-drawer.open) :is(#nav .atlas-top,#nav nav,
-      main:has([data-player-worlds]) > *,.system-list:not([data-player-worlds] *),
+      main:has([data-player-worlds],[data-attacks]:not(:empty)) > *,.system-list:not([data-player-worlds] *),
       .system-toolbar,#ia-tools,.ia-heading) {
     margin-right:var(--ia-dock);
   }
@@ -153,7 +153,7 @@
   @media(max-width:1450px) {#intel.ia-prime .ia-find {min-width:100%}}
   @media(prefers-reduced-motion:no-preference) {
     :is(#nav .atlas-top,#nav nav,
-      main:has([data-player-worlds]) > *,.system-list:not([data-player-worlds] *),
+      main:has([data-player-worlds],[data-attacks]:not(:empty)) > *,.system-list:not([data-player-worlds] *),
       .system-toolbar,#intel.ia-prime #ia-tools,#intel.ia-prime .ia-heading) {
       transition:margin-right var(--ia-slide);
     }
@@ -378,6 +378,14 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px
 }
 [data-attacks] {margin-top:24px;min-width:0}
+[data-battle] {cursor:pointer}
+[data-battle].ia-current {background:#80c1ec16;box-shadow:inset 3px 0 var(--ia-ice)}
+[data-attacks] [data-battle] button {background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+.ia-units {width:100%;font-size:12px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.ia-units :is(td,th) {padding:5px 3px;text-align:right;border-bottom:1px solid var(--ia-line);overflow-wrap:anywhere}
+.ia-units :is(td,th):first-child {text-align:left;padding-left:0}
+.ia-units th {font-weight:500;color:var(--ia-muted)}
+.ia-units .ia-loss {color:#ffac9c}
 [data-attacks] .panelhead {padding-inline:0}
 [data-attacks] .ia-grid {font-variant-numeric:tabular-nums}
 [data-attacks] .ia-grid a {color:var(--gold)}
@@ -440,6 +448,8 @@ body.recon-intel .profile-grid:has([data-player-worlds]) {grid-template-columns:
 .pt-ticks span {position:absolute;top:100%;transform:translateX(-50%);font:11px system-ui;color:#a5bbca}
 .pt-ticks span::before {content:"";display:block;margin:1px auto 5px;width:1px;height:5px;background:#658498}
 .pt-planet {position:absolute;top:50%;color:#e4edf4;--shift:0px;--lift:58px}
+.pt-coord {position:absolute;transform:translateX(-50%);color:#e9cd90;white-space:nowrap;font:500 10px/14px system-ui;font-variant-numeric:tabular-nums}
+.pt-planet:is(:hover,:focus-visible) .pt-coord {color:#fff}
 .pt-planet::after {content:"";position:absolute;inset:-2.5px;width:5px;height:5px;border-radius:50%;background:#e9cd90;box-shadow:0 0 6px #ffca6199}
 .pt-range {position:absolute;top:0;overflow:visible;pointer-events:none;fill:none;stroke:#58afff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .pt-range text {fill:#a4d6ff;stroke:#0e1a24;stroke-width:3px;paint-order:stroke;font:500 11px system-ui;font-variant-numeric:tabular-nums}

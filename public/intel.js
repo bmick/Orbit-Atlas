@@ -163,10 +163,16 @@
   document.body.append(drawer,handle);
   // Store the target, not its row: sorting and switching systems rebuild the DOM.
   let selected = null;
+  let battleRow = null;
+  function clearBattle(){
+    battleRow?.classList.remove('ia-current');
+    battleRow=null;
+  }
   function fold(reset=false) {
     drawer.classList.remove('open','locked');
     drawer.inert = true;
-    if(reset){
+    if(reset || battleRow){
+      clearBattle();
       selected = null;
       drawer.replaceChildren();
     }
@@ -174,6 +180,8 @@
   }
   function selectTarget(t) {
     if(t===selected)return;
+    clearBattle();
+    drawer.setAttribute('aria-label','Planet intelligence');
     selected = t;
     drawer.innerHTML = detail(t,true);
     drawer.scrollTop = 0;
@@ -207,8 +215,11 @@
   handle.onclick = ()=>openDrawer(false);
   const drawerRow = '.location-row[data-ia-index]';
   function previewRow(e){
-    // An explicit close stays closed until the handle or a world is clicked.
-    if(e.pointerType!=='mouse' || !handle.hidden || drawer.classList.contains('locked'))return;
+    if(e.pointerType!=='mouse' || drawer.classList.contains('locked'))return;
+    const battle=e.target.closest('[data-battle]');
+    if(battle)return inspectBattle(battle);
+    // Respect a folded planet drawer while browsing worlds.
+    if(!handle.hidden)return;
     const row=e.target.closest(drawerRow);
     if(!row || e.target.closest('.location-owner,a,.ia-attack'))return;
     if(data.targets[row.dataset.iaIndex]!==selected)inspect(row);
@@ -218,11 +229,20 @@
   document.addEventListener('pointerover',previewRow);
   // The original position button redraws the system, detaching the selected row.
   document.addEventListener('click',e=>{
+    const battle=e.target.closest('[data-battle]');
+    if(battle && !e.target.closest('a'))return inspectBattle(battle,true);
     const row = e.target.closest(drawerRow);
     if(!row || e.target.closest('.location-owner,a,.ia-attack')) return;
     e.stopPropagation();
     inspect(row,true);
   },true);
+  document.addEventListener('focusin',e=>{
+    const row=e.target.closest('[data-battle]');
+    if(row && e.target.matches(':focus-visible') && !drawer.classList.contains('locked'))inspectBattle(row);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && battleRow)fold(true);
+  });
   drawer.addEventListener('click',e=>{if(e.target.closest('[data-fold]')) fold()});
 
 
@@ -421,6 +441,19 @@
     for(const {target,contentRect:{width}} of entries){
       if(!width || !target.isConnected)continue;
       const markers=[...target.querySelectorAll('.pt-planet')];
+      const lanes=[];
+      for(const marker of markers){
+        const label=marker.querySelector('.pt-coord');
+        const half=label.offsetWidth/2;
+        const anchor=width*Number(marker.dataset.point)/100;
+        const center=Math.max(half-14,Math.min(width+14-half,anchor));
+        let lane=lanes.findIndex(right=>right+8<=center-half);
+        if(lane<0)lane=lanes.length;
+        lanes[lane]=center+half;
+        label.style.left=(center-anchor)+'px';
+        label.style.top=(39+lane*16)+'px';
+      }
+      target.style.marginBottom=lanes.length*16+'px';
       const top=placePlanets(markers,width);
       const extra=layoutPhalanxes(target,markers,width,top);
       target.style.marginTop=(top+extra)+'px';
@@ -505,7 +538,7 @@
       return `<a class="pt-planet" data-point="${p.system-.5}" style="left:${p.system-.5}%"
         href="https://orbitimperium.com/u/andromeda/location/${esc(p.coords)}" target="_blank" rel="noopener noreferrer"
         aria-label="${esc(label)}" title="${esc(label)}">
-        ${range}<svg class="pt-stem" aria-hidden="true" width="1" height="1"><path/></svg><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
+        <span class="pt-coord">${esc(p.coords)}</span>${range}<svg class="pt-stem" aria-hidden="true" width="1" height="1"><path/></svg><span class="pt-world"><span class="pt-name">${esc(p.name)}</span>
         <img class="pt-art" alt="" src="/worlds/planet-${esc(slot)}-96.webp">
         ${moon?`<span class="pt-orbit"><img alt="" src="${moonArt(moon.id)}"></span>`:''}</span></a>`;
     }).join('');
@@ -557,16 +590,44 @@
     };
   }
 
+  const outcomes={AttackerVictory:'Attacker won',DefenderVictory:'Defender won',Draw:'Draw',MutualDestruction:'Mutual destruction'};
+  function inspectBattle(row,lock=false){
+    if(row!==battleRow){
+      clearBattle();
+      selected=null;
+      battleRow=row;
+      row.classList.add('ia-current');
+      drawer.setAttribute('aria-label','Combat report');
+      drawer.innerHTML=combatDetail(data.attacks[row.dataset.battle]);
+      drawer.scrollTop=0;
+    }
+    openDrawer(lock);
+  }
+  function combatDetail(a){
+    const side=(role,players)=>players.map(p=>`<section class="ia-group">
+      <div class="ia-line"><span>${role}</span><a href="${link(p.id)}">${esc(p.name)}</a></div>
+      ${p.units?.length?`<table class="ia-units"><thead><tr><th>Unit</th><th>Start</th><th>Lost</th><th>Left</th></tr></thead>
+      <tbody>${p.units.map(u=>`<tr><td>${human(u.id)}</td><td>${fmt(u.start)}</td><td class="${u.lost?'ia-loss':''}">${fmt(u.lost)}</td><td>${fmt(u.remaining)}</td></tr>`).join('')}</tbody></table>` : ''}
+    </section>`).join('');
+    const resources=(title,values)=>values?`<section class="ia-group"><div class="ia-label">${title}</div>
+      ${['metal','crystal','deuterium'].map(k=>`<div class="ia-line"><span>${human(k)}</span><b>${fmt(values[k])}</b></div>`).join('')}</section>`:'';
+    return `<div class="ia-headline"><button type="button" data-fold aria-label="Close combat report">&rarr;</button>
+      <div><strong>Combat report</strong><div class="ia-note">${esc(date(a.at))}</div></div></div>
+      <strong>${esc(outcomes[a.outcome]||a.outcome||'Unknown')}</strong>
+      <div class="ia-line"><span>${esc([a.name,a.kind,a.coords].filter(Boolean).join(' / '))}</span></div>
+      ${a.rounds==null?'':`<div class="ia-note">Rounds &middot; ${fmt(a.rounds)}</div>`}
+      ${side('Attacker',a.attackers)}${side('Defender',a.defenders)}
+      ${resources('Loot',a.loot)}${resources('Debris',a.debris)}`;
+  }
   function latestAttacks(panel){
     const owner=panel.dataset.attacks;
     const cutoff=Date.now()-168*hour;
-    const battles=data.attacks.filter(a=>a.at>=cutoff && (!owner ||
+    const battles=data.attacks.map((a,index)=>({a,index})).filter(({a})=>a.at>=cutoff && (!owner ||
       a.attackers.some(p=>p.id===owner) || a.defenders.some(p=>p.id===owner)));
     const side=players=>players.map(p=>`<a href="${link(p.id)}">${esc(p.name)}</a>`).join(', ') || 'Unknown';
-    const outcomes={AttackerVictory:'Attacker won',DefenderVictory:'Defender won',Draw:'Draw'};
-    const rows=battles.map(a=>{
+    const rows=battles.map(({a,index})=>{
       const location=a.coords ? `<a href="https://orbitimperium.com/u/andromeda/location/${esc(a.coords)}" target="_blank" rel="noopener noreferrer">${esc(a.coords)}</a>` : '—';
-      return `<tr><td class="ia-left">${esc(date(a.at))}</td><td class="ia-left">${side(a.attackers)}</td>
+      return `<tr data-battle="${index}"><td class="ia-left"><button type="button" aria-label="Show combat report ${esc(date(a.at))}">${esc(date(a.at))}</button></td><td class="ia-left">${side(a.attackers)}</td>
         <td class="ia-left">${side(a.defenders)}</td><td class="ia-left">${location}<small>${esc([a.name,a.kind].filter(Boolean).join(' · '))}</small></td>
         <td>${esc(outcomes[a.outcome]||a.outcome||'Unknown')}</td>
         ${['metal','crystal','deuterium'].map(k=>`<td>${a.loot?fmt(a.loot[k]):'—'}</td>`).join('')}</tr>`;
@@ -835,6 +896,7 @@
     for(const panel of container.querySelectorAll('[data-player-worlds]:empty'))playerWorlds(panel);
     if(!data.attacks)return;
     for(const panel of container.querySelectorAll('[data-attacks]:empty'))latestAttacks(panel);
+    if(battleRow && !battleRow.isConnected)fold(true);
     if(selected && !container.querySelector('.system-list'))fold(true);
     for(const row of container.querySelectorAll('.location-row.occupied')){
       addMoon(row);

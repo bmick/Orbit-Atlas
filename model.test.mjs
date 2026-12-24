@@ -236,3 +236,22 @@ test('stored fleet memory expires after a kill without deleting combat history o
   assert.equal(await memory(scope),undefined)
  }finally{await db.close()}
 })
+
+test('combat preview combines fleets per side and shows net losses after repairs',()=>{
+ const fleet=(owner,n)=>({owner,side:owner==='A'?'Attacker':'Defender',units:[{item:{kind:'Ship',id:'SmallCargo'},count:String(n)}]})
+ const payload={kind:'Combat',mission:'Attack',at:now,participants:[fleet('A',10),fleet('P',760),fleet('P',2)],
+  gross_losses:[fleet('A',4),fleet('P',762)],recovered:[fleet('A',1)],rounds:[{},{}],
+  debris:{metal:'2000000',crystal:'0',deuterium:'0'}}
+ const preview=()=>intel([{header:{},payload}],now,'A').attacks[0]
+ assert.equal(preview().rounds,2)
+ assert.equal(preview().debris.metal,2)
+ assert.deepEqual(preview().defenders[0].units,[{id:'SmallCargo',start:762,lost:762,remaining:0}])
+ assert.equal(preview().attackers[0].units[0].remaining,7)
+ payload.permanent_losses=[fleet('A',2)]
+ assert.equal(preview().attackers[0].units[0].lost,2)
+ delete payload.permanent_losses
+ delete payload.gross_losses
+ assert.equal(preview().attackers[0].units[0].lost,null)
+ payload.survivors=[fleet('A',6)]
+ assert.equal(preview().attackers[0].units[0].remaining,7)
+})

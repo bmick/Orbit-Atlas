@@ -194,6 +194,27 @@ export function remember(best,f,drops){
  const prev=best.get(f.owner)
  if(!prev||f.value>prev.value||(f.value===prev.value&&f.at>prev.at))best.set(f.owner,f)
 }
+// Combine multiple fleets from one player on the same side, including defenses.
+function battleUnits(p,role,owner){
+ const totals=new Map()
+ function collect(rows,key){
+  for(const row of rows??[]){
+   if(row.owner!==owner||row.side!==role)continue
+   for(const {item,count} of row.units??[]){
+    if(!totals.has(item.id))totals.set(item.id,{id:item.id,start:0,lost:0,repaired:0,left:0})
+    totals.get(item.id)[key]+=Number(count)
+   }
+  }
+ }
+ collect(p.participants,'start')
+ collect(p.permanent_losses??p.gross_losses,'lost')
+ collect(p.recovered,'repaired')
+ collect(p.survivors,'left')
+ return [...totals.values()].map(({id,start,lost,repaired,left})=>{
+  if(!p.permanent_losses)lost=p.gross_losses?lost-repaired:p.survivors?start-left-repaired:null
+  return {id,start,lost,remaining:lost==null?null:start-lost}
+ })
+}
 // Only personal combat reports establish an attack. Keep each battle, even with no loot.
 function weeklyAttacks(reports,now,player){
  const rows=[]
@@ -205,8 +226,8 @@ function weeklyAttacks(reports,now,player){
   const participants=p.participants??[]
   if(!participants.some(a=>a.owner===player))continue
   const side=role=>[...new Set(participants.filter(a=>a.side===role&&a.owner).map(a=>a.owner))]
-   .map(id=>({id,name:id===player?'You':names?.[id]||'Unknown'}))
-  rows.push({at,attackers:side('Attacker'),defenders:side('Defender'),
+   .map(id=>({id,name:id===player?'You':names?.[id]||'Unknown',units:battleUnits(p,role,id)}))
+  rows.push({rounds:p.rounds?.length,debris:p.debris?amounts(p.debris):null,at,attackers:side('Attacker'),defenders:side('Defender'),
    coords:p.target?coords(p.target):null,kind:p.target_kind,name:p.target_name,
    outcome:p.outcome,loot:p.loot?amounts(p.loot):null})
  }
