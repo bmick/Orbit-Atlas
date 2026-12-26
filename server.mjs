@@ -22,6 +22,12 @@ app.use((req,res,next)=>{
  res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY'})
  next()
 })
+app.use(async(req,res,next)=>{
+ const host=req.hostname?.toLowerCase()
+ if(host!=='micksbreakfastspot.com'&&host!=='www.micksbreakfastspot.com')return next()
+ const {breakfast}=await import('./breakfast/shared.mjs')
+ return breakfast(req,res,db)
+})
 app.get('/health',async(req,res)=>{await db.query('SELECT 1');res.send('ok')})
 await mount(app,db)
 await purge(db)

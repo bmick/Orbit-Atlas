@@ -1,0 +1,5203 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "pig-mac",
+    "title": "The Pig Mac",
+    "summary": "An overloaded pulled-pork sandwich with creamy mac and cheese and crisp coleslaw piled directly onto the bun. A glorious mess; keep a fork nearby.",
+    "image": "/recipe-photos/pig-mac.jpeg",
+    "imageAlt": "The Pig Mac pulled pork sandwich piled with mac and cheese and coleslaw",
+    "tags": [
+      "lunch",
+      "dinner",
+      "pork",
+      "sandwich",
+      "american",
+      "quick",
+      "comfort food"
+    ],
+    "rating": 5,
+    "ratingNote": "A solid 5/5. Cleaning the plate with a fork is part of the experience.",
+    "notes": [
+      "Built with Jim Beam pulled pork, Annie's mac and cheese, and bagged coleslaw.",
+      "Do not attempt dignity. The sandwich is supposed to overflow."
+    ],
+    "servings": "4 sandwiches",
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "ingredients": [
+      {
+        "amount": "1 package",
+        "item": "Jim Beam pulled pork"
+      },
+      {
+        "amount": "1 box",
+        "item": "Annie's mac and cheese",
+        "note": "prepared according to the box"
+      },
+      {
+        "amount": "4",
+        "item": "large brioche or potato buns",
+        "note": "lightly toasted"
+      },
+      {
+        "amount": "3 cups",
+        "item": "bagged coleslaw mix"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "mayonnaise"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "apple cider vinegar"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1 generous pinch",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "to taste",
+        "item": "black pepper"
+      }
+    ],
+    "steps": [
+      "Heat the pulled pork until piping hot and saucy.",
+      "Prepare the mac and cheese according to the box. Keep it creamy rather than letting it sit and tighten up.",
+      "Whisk the mayonnaise, apple cider vinegar, sugar, kosher salt, and black pepper. Toss with the coleslaw mix until evenly coated.",
+      "Toast the buns lightly. Heap pulled pork onto each bottom bun, add a generous scoop of mac and cheese, then crown it with coleslaw.",
+      "Close the sandwich with unreasonable optimism. Serve immediately with a fork for everything that escapes."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-11-16",
+        "summary": "Added the original Pig Mac with pulled pork, mac and cheese, coleslaw, and its 5/5 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "seedVersion": 2,
+    "id": "mini-apple-pie",
+    "title": "Mini Apple Pie",
+    "summary": "One tiny, rustic apple pie made entirely by feel, with a crisp sugared lattice.",
+    "image": "/recipe-photos/mini-apple-pie.jpeg",
+    "imageAlt": "Golden six-inch apple pie with a rustic sugared lattice in Mick's kitchen",
+    "tags": [
+      "dessert",
+      "american",
+      "apple",
+      "pie",
+      "oven",
+      "baking"
+    ],
+    "rating": null,
+    "notes": [
+      "This is a vibes recipe. Relax, trust the apple, and adjust as needed."
+    ],
+    "servings": "1 six-inch mini pie",
+    "prepMinutes": 15,
+    "cookMinutes": 15,
+    "ingredients": [
+      {
+        "amount": "1",
+        "item": "pie crust"
+      },
+      {
+        "amount": "1",
+        "item": "apple"
+      },
+      {
+        "amount": "2 heaping spoonfuls",
+        "item": "white sugar"
+      },
+      {
+        "amount": "1 big dash",
+        "item": "cinnamon"
+      },
+      {
+        "amount": "1 small dash",
+        "item": "nutmeg"
+      },
+      {
+        "amount": "4 dice-sized cubes",
+        "item": "butter"
+      },
+      {
+        "amount": "1",
+        "item": "egg",
+        "group": "For the top"
+      },
+      {
+        "amount": "1 splash",
+        "item": "milk",
+        "group": "For the top"
+      },
+      {
+        "amount": "1 sprinkle",
+        "item": "white sugar",
+        "group": "For the top"
+      },
+      {
+        "amount": "1 generous sprinkle",
+        "item": "coarse sugar",
+        "group": "For the top"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F with no fan. Set a 6-inch pie dish on a sheet pan.",
+      "Unroll 1 pie crust and settle enough of it into the dish to cover the bottom and sides. Gently tuck it into the corners, trim the edge, and save every scrap for the lattice.",
+      "Chop 1 apple into small, pie-friendly pieces. Leaving the skin on is welcome. Toss the apple with 2 heaping spoonfuls white sugar, 1 big dash cinnamon, and 1 small dash nutmeg.",
+      "Pile the apple into the crust and tuck 4 dice-sized cubes butter here and there among the fruit.",
+      "Cut the leftover crust into strips and weave a loose lattice across the top. Pinch the strips onto the rim and crimp the edge with a fork.",
+      "Whisk 1 egg with 1 splash milk. Brush it over the lattice and rim, then finish with 1 sprinkle white sugar and 1 generous sprinkle coarse sugar.",
+      "Bake at 425°F for 15 minutes.",
+      "Let the pie cool until the filling has settled. Serve warm."
+    ],
+    "revisions": []
+  },
+  {
+    "schemaVersion": 1,
+    "seedVersion": 3,
+    "id": "waffles",
+    "title": "Maddie’s Waffles",
+    "summary": "The family notebook buttermilk waffles, lightened with glossy whipped egg whites.",
+    "image": "/recipe-photos/micks-waffles-cropped.jpeg",
+    "imageAlt": "Golden homemade waffles topped with strawberries, powdered sugar, and maple syrup in Mick’s kitchen",
+    "tags": [
+      "breakfast",
+      "american",
+      "waffle iron",
+      "sweet",
+      "kid friendly"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — delicious and sweet, but not very filling.",
+    "notes": [
+      "Makes 10 waffles.",
+      "Serve with eggs or sausage when you want breakfast to stick."
+    ],
+    "servings": "10 waffles",
+    "prepMinutes": 15,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "1 1/2 cups",
+        "item": "flour",
+        "group": "Dry Ingredients"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "cornstarch",
+        "group": "Dry Ingredients"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "salt",
+        "group": "Dry Ingredients"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "baking soda",
+        "group": "Dry Ingredients"
+      },
+      {
+        "amount": "2",
+        "item": "egg yolks",
+        "group": "Wet Ingredients"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "buttermilk",
+        "group": "Wet Ingredients"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "whole milk",
+        "group": "Wet Ingredients"
+      },
+      {
+        "amount": "6 tbsp",
+        "item": "butter, melted",
+        "group": "Wet Ingredients"
+      },
+      {
+        "amount": "6 tbsp",
+        "item": "vegetable oil",
+        "group": "Wet Ingredients"
+      },
+      {
+        "amount": "2",
+        "item": "egg whites",
+        "group": "Whipped Egg Whites"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "sugar",
+        "group": "Whipped Egg Whites"
+      }
+    ],
+    "steps": [
+      "Sift together 1 1/2 cups flour, 1/2 cup cornstarch, 1 tsp salt, and 2 tsp baking soda.",
+      "Whisk together 2 egg yolks, 1 1/2 cups buttermilk, 1/2 cup whole milk, 6 tbsp melted butter, and 6 tbsp vegetable oil.",
+      "Beat 2 egg whites to soft peaks. Add 1 tbsp sugar and beat until glossy.",
+      "Whisk the wet ingredients into the dry ingredients, then fold in the glossy egg whites.",
+      "Set the waffle iron to “Buttermilk” and heat setting 4. Fill the waffle iron sparingly and cook each waffle until golden and crisp."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 9/10 rating and fillingness note."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the generated recipe with the original family notebook version while retaining the rating and feedback."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "seedVersion": 1,
+    "ratingVersion": 1,
+    "id": "archies-pumpkin-bread",
+    "title": "Archie’s Pumpkin Bread",
+    "summary": "Deeply spiced, moist pumpkin bread for two loaves or one Bundt cake.",
+    "image": "/recipe-photos/archies-pumpkin-bread.jpeg",
+    "imageAlt": "Sliced pumpkin Bundt cake cooling on a rack in Mick’s kitchen",
+    "tags": [
+      "breakfast",
+      "dessert",
+      "american",
+      "pumpkin",
+      "oven",
+      "baking"
+    ],
+    "rating": 4,
+    "ratingNote": "4/5 — tested as a Bundt cake.",
+    "notes": [],
+    "servings": "2 loaves or 1 Bundt cake",
+    "prepMinutes": 15,
+    "cookMinutes": 65,
+    "ingredients": [
+      {
+        "amount": "3 cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "ground ginger"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "ground nutmeg"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "ground cloves"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "baking soda"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "salt"
+      },
+      {
+        "amount": "1 can (15 oz)",
+        "item": "pumpkin purée"
+      },
+      {
+        "amount": "3",
+        "item": "large eggs"
+      },
+      {
+        "amount": "1 3/4 cups",
+        "item": "brown sugar"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "neutral oil"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "vanilla"
+      },
+      {
+        "amount": "up to 1 1/2 cups",
+        "item": "chopped walnuts, chocolate chips, or butterscotch chips",
+        "note": "optional"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "coarse sugar",
+        "note": "optional for loaf tops; omit for a Bundt cake"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F. Grease two 8 1/2×4 1/2-inch loaf pans or one standard Bundt pan thoroughly. Line the long sides of loaf pans with parchment if desired.",
+      "In a large bowl, whisk together 3 cups all-purpose flour, 2 tsp ground cinnamon, 1 tsp ground ginger, 1/2 tsp ground nutmeg, 1/4 tsp ground cloves, 2 tsp baking soda, and 1 tsp salt.",
+      "In another bowl, whisk one 15-oz can pumpkin purée, 3 large eggs, 1 3/4 cups brown sugar, 3/4 cup neutral oil, and 2 tsp vanilla until completely smooth.",
+      "Pour the pumpkin mixture into the dry ingredients. Fold gently just until no dry flour remains.",
+      "If desired, fold in up to 1 1/2 cups chopped walnuts, chocolate chips, or butterscotch chips.",
+      "Transfer the batter to the prepared pan or divide it evenly between the loaf pans. If making loaves, sprinkle the tops with 1 tbsp coarse sugar if desired; leave the sugar topping off a Bundt cake.",
+      "Bake the loaves at 350°F for 50–60 minutes, or bake the Bundt cake for 65 minutes, until a tester comes out with moist crumbs but no wet batter. The center should register about 200–205°F.",
+      "Cool in the pan for 15 minutes, then remove and cool for at least 30 minutes before slicing."
+    ],
+    "revisions": []
+  },
+  {
+    "schemaVersion": 1,
+    "seedVersion": 2,
+    "ratingVersion": 1,
+    "verbatimMethod": true,
+    "revisionOrder": "ascending",
+    "id": "chicken-pot-pie",
+    "title": "Mick O’Connor Legendary Chicken Pot Pie",
+    "summary": "Follow these instructions carefully. Exactly. Don’t read ahead, you don’t need to. The steps are already in order. Follow them. Do not deviate.",
+    "image": "/recipe-photos/mick-oconnor-chicken-pot-pie.jpeg",
+    "imageAlt": "Golden homemade chicken pot pie topped with a chicken-shaped pastry in Mick’s kitchen",
+    "tags": [
+      "dinner",
+      "american",
+      "chicken",
+      "oven",
+      "comfort food",
+      "family favorite"
+    ],
+    "rating": 6,
+    "ratingNote": "6/6 — legendary.",
+    "notes": [],
+    "servings": "6",
+    "prepMinutes": 35,
+    "cookMinutes": 45,
+    "ingredients": [
+      {
+        "amount": "1.25 lbs",
+        "item": "Chicken Thighs, boneless"
+      },
+      {
+        "amount": "1",
+        "item": "Potato"
+      },
+      {
+        "amount": "1 handful",
+        "item": "carrots"
+      },
+      {
+        "amount": "1 head",
+        "item": "broccoli"
+      },
+      {
+        "amount": "1",
+        "item": "yellow onion"
+      },
+      {
+        "amount": "1/2 stick",
+        "item": "butter"
+      },
+      {
+        "amount": "Splash of",
+        "item": "Olive Oil"
+      },
+      {
+        "amount": "1 cup",
+        "item": "cream"
+      },
+      {
+        "amount": "2 cups",
+        "item": "chicken broth"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "flour"
+      },
+      {
+        "amount": "",
+        "item": "salt"
+      },
+      {
+        "amount": "",
+        "item": "pepper"
+      },
+      {
+        "amount": "2",
+        "item": "pie crusts"
+      },
+      {
+        "amount": "1",
+        "item": "egg"
+      },
+      {
+        "amount": "",
+        "item": "Rosemary"
+      }
+    ],
+    "steps": [
+      "Set oven to 425.",
+      "If the pie crusts are still frozen, pull them out and put them on the counter.",
+      "Set one cutting board and one chef knife on the counter. It’s all you’ll need.",
+      "Put all the ingredients on the counter. Get your measuring spoons and cups out.",
+      "Place two pans on stove. Butter in one, olive oil in the other. Medium high for the oil, medium low for the butter.",
+      "Chop the chicken into 3/4” chunks. Sprinkle with salt and Pepper. Place in the oiled pan.",
+      "Wash cutting board and knife.",
+      "Dice onion. Place in buttered pan. Turn up to medium heat. Stir chicken.",
+      "Dice carrot into 1/4” chunks. Stir chicken.",
+      "Chop broccoli into 3/4” chunks. Stir chicken.",
+      "Cube potato into 1/2” chunks. Stir chicken. Chicken should be nearly done here, turn heat down to super low.",
+      "Onions should be browning by now. Turn heat down to low and blend in flour. Mixture will get thick.",
+      "Blend cream with onion butter mixture, slowly and gently. Mix well. You might need a fork or a whisk.",
+      "Add some chicken broth slowly. Stir well. Turn heat back up to medium. Add the rest of the chicken broth. Stir well.",
+      "Turn heat up to medium high until mixture bubbles just a couple times. It should be thick. Turn heat off.",
+      "Toss all vegetables into broth mixture",
+      "Add salt and pepper to taste, add rosemary, toss more.",
+      "Lay first pie crust into pie pan. If your pie dough is still mostly frozen because you didn’t thaw it earlier in the day, microwave it a little, then unroll it.",
+      "Drain grease from chicken. Add chicken to vegetable & broth mixture. Toss to mix. Try not to spill, this likely exceeds the limit of your pan capacity.",
+      "Pour pie filling into pie. It’s going to look like it’s not going to fit. That’s OK. It always fits. Have faith. Pack it down a little if you need to. Don’t be a wimp. It’s not supposed to be flat, it’s supposed to be a mountain.",
+      "Add top crust, pinch seam, decorate with fork or spoon imprints, cut steam vents.",
+      "Cover with tinfoil, bake about 25 min. Whisk an egg in a small bowl with a teeny pinch of salt.",
+      "Remove tinfoil, brush with whisked egg.",
+      "Bake another 15-20 min until golden brown (up to 45 min total)",
+      "Remove from oven, cool slightly, serve hot."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "label": "Rev 01",
+        "date": "",
+        "summary": "Not recorded",
+        "notes": [
+          "Not recorded"
+        ]
+      },
+      {
+        "version": 2,
+        "label": "Rev 02",
+        "date": "",
+        "summary": "Removed peas, added potatoes; Begin revision history",
+        "notes": [
+          "Removed peas, added potatoes",
+          "Begin revision history"
+        ]
+      },
+      {
+        "version": 3,
+        "label": "Rev 03",
+        "date": "",
+        "summary": "Cooked on a BBQ grill",
+        "notes": [
+          "Cooked on a BBQ grill"
+        ]
+      },
+      {
+        "version": 4,
+        "label": "Rev 04",
+        "date": "",
+        "summary": "Remembered Cream for the first time",
+        "notes": [
+          "Remembered Cream for the first time"
+        ]
+      },
+      {
+        "version": 5,
+        "label": "Rev 05",
+        "date": "",
+        "summary": "Swapped steps 4 & 5; Potatoes out, turnips in; Added Rosemary or Sage",
+        "notes": [
+          "Swapped steps 4 & 5",
+          "Potatoes out, turnips in",
+          "Added Rosemary or Sage"
+        ]
+      },
+      {
+        "version": 6,
+        "label": "Rev 06",
+        "date": "",
+        "summary": "Try layering the veggies for optimum cooking.",
+        "notes": [
+          "Try layering the veggies for optimum cooking."
+        ]
+      },
+      {
+        "version": 7,
+        "label": "Rev 07",
+        "date": "",
+        "summary": "Cleaned up instructions for others",
+        "notes": [
+          "Cleaned up instructions for others"
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "seedVersion": 1,
+    "ratingVersion": 1,
+    "verbatimMethod": true,
+    "id": "micks-pancakes",
+    "title": "Mick's Legendary Buttermilk Pancakes",
+    "summary": "",
+    "image": null,
+    "imageAlt": "Mick's Legendary Buttermilk Pancakes",
+    "tags": [
+      "breakfast",
+      "american",
+      "stovetop",
+      "family favorite"
+    ],
+    "rating": 6,
+    "ratingNote": "",
+    "notes": [],
+    "servings": "about 6 pancakes",
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "ingredients": [
+      {
+        "group": "Wet Ingredients",
+        "amount": "1",
+        "item": "egg, organic"
+      },
+      {
+        "group": "Wet Ingredients",
+        "amount": "1 cup",
+        "item": "buttermilk, 1% milkfat or higher"
+      },
+      {
+        "group": "Wet Ingredients",
+        "amount": "2 tbsp",
+        "item": "butter, melted"
+      },
+      {
+        "group": "Dry Ingredients",
+        "amount": "1 cup",
+        "item": "flour, lightly fluffed*",
+        "note": "* When multiplying the recipe, multiply the flour by 0.9. So for a quadruple batch, you would only use 3.6 cups flour, not 4.0 cups. It gets too thick otherwise. Add flour as needed if batter is too thin."
+      },
+      {
+        "group": "Dry Ingredients",
+        "amount": "1 tbsp",
+        "item": "sugar"
+      },
+      {
+        "group": "Dry Ingredients",
+        "amount": "1/2 tsp",
+        "item": "salt"
+      },
+      {
+        "group": "Dry Ingredients",
+        "amount": "3/2 tsp",
+        "item": "baking soda"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Mini chocolate chips"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Blueberries"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Bananas"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Raspberries"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Ground walnuts"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Cinnamon"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Vermont pure maple syrup"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Whipped Butter"
+      },
+      {
+        "group": "Toppings",
+        "amount": "",
+        "item": "Powdered Sugar"
+      },
+      {
+        "group": "Other",
+        "amount": "",
+        "item": "PAM Butter flavor non-stick spray"
+      },
+      {
+        "group": "Other",
+        "amount": "",
+        "item": "2% Milk"
+      },
+      {
+        "group": "Other",
+        "amount": "",
+        "item": "Orange Juice"
+      },
+      {
+        "group": "Other",
+        "amount": "",
+        "item": "Maple breakfast sausage"
+      }
+    ],
+    "equipment": [
+      "Medium Bowl",
+      "Large Bowl",
+      "Electric non-stick griddle",
+      "Wire whisk",
+      "Fork",
+      "Flipper with steel core handle and precision ground leading edge for smooth engagement and robust torque transmission. You'd be amazed how many good pancakes are ruined by a crummy flipper. Seriously. Get a good flipper."
+    ],
+    "methodSections": [
+      {
+        "beforeStep": 2,
+        "title": "Wet Ingredients:"
+      },
+      {
+        "beforeStep": 5,
+        "title": "Dry Ingredients:"
+      },
+      {
+        "beforeStep": 6,
+        "title": "Combine:"
+      },
+      {
+        "beforeStep": 9,
+        "title": "Prepare:"
+      },
+      {
+        "beforeStep": 11,
+        "title": "Cook:"
+      }
+    ],
+    "steps": [
+      "Make a cup of coffee. Sit on the porch and enjoy the sounds of birds chirping and wind rustling the leaves. Let your stresses dissolve and find your inner Zen. Pancakes remember how you feel - a bad mood makes bad pancakes. You have to love the process to love the result. This is not about you. This is about the pancakes.",
+      "Crack the egg(s) into a medium bowl and whisk ferociously. Whisk until fully blended and bubbly and fluffy. This is critical to making fluffy pancakes; do not wimp out on this step.",
+      "Add buttermilk and whisk aggressively.",
+      "Add melted butter and whisk until blended. Set aside.",
+      "Add all dry ingredients to a large bowl. Fluff with a fork until well blended.",
+      "Pour wet ingredients onto dry ingredients. Fold until the flour is completely wetted.",
+      "Whisk hastily to break up clumps. This is important: For smooth pancakes there should be no clumps of flour, but for light and fluffy pancakes you must not overmix at this step! Overmixing creates long gluten strands and will leave you with doughy, bread-like pancakes, which is not what we're after here. Move the whisk very quickly through the batter, using as much force as possible without spilling, and do so only until the batter is smooth. Depending on skill level this takes 10-30 seconds. Do not overmix!",
+      "Lift a whisk-full of batter and watch it drain back into the bowl. If it drains quickly, you're good. If it drains slowly and leaves a clear mound where it poured back in, the batter is too thick. Add milk (2% milkfat) 1/4 cup at a time, mixing gently, until the desired consistency is reached. Set aside.",
+      "Set the electric griddle to 325°F. All electric griddles are different; experiment to find the proper temperature for cooking.",
+      "Prepare the toppings: Set them out in small bowls around the griddle area. Chop the banana into quarters and then slice thinly. Grind the walnuts with the back of a spoon in a bowl until they are a fine crumble. Wash and dry the fruit.",
+      "The griddle is ready when a water droplet sizzles and bounces across the surface. Spray the surface with PAM and ladle approx. 1/3 cup onto the griddle for each pancake.",
+      "Throw the toppings into the pancakes with some gusto. You want the toppings buried in the middle of the pancake, not sitting haphazardly on the surface. I recommend blueberry-cinnamon and chocolate chip-walnut-banana as beginner combinations, but obviously cook whatever your guests desire. All pancakes smaller than a dime must receive at least one chocolate chip, no matter how small the pancake. Don't burn your fingers.",
+      "Flip pancakes when the underside is golden brown.",
+      "When both sides are golden brown, check for center done-ness. If pancake is still gooey, turn down the griddle and thin the batter. Or serve to Ethan.",
+      "Serve hot with whipped butter, a sprinkle of berries, pure maple syrup, and a dusting of powdered sugar.",
+      "Pair with orange juice and sausage for a complete breakfast meal."
+    ],
+    "revisions": []
+  },
+  {
+    "schemaVersion": 1,
+    "seedVersion": 5,
+    "id": "mini-quiches",
+    "title": "Bri's Mini Quiches",
+    "summary": "Flaky little quiches with bacon or sausage, spinach, onion, and Gruyère.",
+    "image": "/recipe-photos/bris-mini-quiches.jpeg",
+    "imageAlt": "Twelve freshly baked spinach and sausage mini quiches in a muffin tin in Mick's kitchen",
+    "tags": [
+      "breakfast",
+      "lunch",
+      "french",
+      "eggs",
+      "oven",
+      "make ahead"
+    ],
+    "rating": 5,
+    "ratingNote": "5/5 — the kids love them.",
+    "notes": [],
+    "makeAheadNote": "Let the mini quiches cool completely, freeze them, then microwave one from frozen for 90 seconds for an easy breakfast.",
+    "servings": "16 mini quiches",
+    "prepMinutes": 25,
+    "cookMinutes": 28,
+    "ingredients": [
+      {
+        "amount": "2 rolls",
+        "item": "pie crust dough"
+      },
+      {
+        "amount": "6 thick slices",
+        "item": "bacon",
+        "note": "or 1/2 breakfast sausage roll"
+      },
+      {
+        "amount": "as needed",
+        "item": "oil spray"
+      },
+      {
+        "amount": "4",
+        "item": "large eggs"
+      },
+      {
+        "amount": "3/4 cup (180 ml)",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1/2 cup (120 ml)",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1/2 tsp each",
+        "item": "salt and pepper"
+      },
+      {
+        "amount": "1 cup",
+        "item": "frozen spinach"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "chopped onion"
+      },
+      {
+        "amount": "1 cup",
+        "item": "sliced bacon or sausage"
+      },
+      {
+        "amount": "1 cup",
+        "item": "shredded Gruyère"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 325°F. Take 2 rolls of pie crust dough from the refrigerator so they soften enough to unroll without cracking, then cut sixteen 3.8-inch circles.",
+      "Lightly coat 16 muffin cups across two tins with oil spray. Press one 3.8-inch crust circle into each cup, easing the dough into the corners without stretching it.",
+      "Preheat the air fryer and cook 6 thick slices of bacon until crisp, or cook 1/2 breakfast sausage roll until browned through. Cool slightly, then slice enough bacon or sausage to make 1 cup.",
+      "Thaw 1 cup frozen spinach and squeeze it very dry.",
+      "Divide 1 cup sliced bacon or sausage, the spinach, 1/2 cup chopped onion, and 1 cup shredded Gruyère evenly among the 16 crusts.",
+      "Whisk 4 large eggs with 3/4 cup (180 ml) whole milk, 1/2 cup (120 ml) heavy cream, 1/2 tsp salt, and 1/2 tsp pepper until completely blended. Pour the custard evenly into the crusts, stopping just below the rims.",
+      "Bake at 325°F for 25 minutes, until the crust edges are lightly golden and the centers are just set with only a slight wobble. Rest for 5–10 minutes, then loosen the edges with a thin knife and lift the mini quiches from the tins."
+    ],
+    "revisions": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "micks-rolls",
+    "title": "Mick's Restaurant Bread Rolls",
+    "summary": "Soft, golden restaurant-style rolls, brushed with butter and served hot.",
+    "image": "/recipe-photos/micks-rolls.jpg",
+    "imageAlt": "Golden homemade bread rolls torn open in a cast-iron skillet on the Mick family table",
+    "tags": [
+      "dinner",
+      "american",
+      "bread",
+      "oven",
+      "baking",
+      "family favorite"
+    ],
+    "rating": 5,
+    "ratingNote": "10/10 — these earned the family name.",
+    "notes": [
+      "The notebook original replaces the earlier adaptation; the family rating is retained."
+    ],
+    "servings": "12 rolls",
+    "prepMinutes": 25,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "1/4 cup",
+        "item": "butter",
+        "note": "plus more for brushing"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "salt"
+      },
+      {
+        "amount": "1 1/4 cups",
+        "item": "whole milk"
+      },
+      {
+        "amount": "1 packet",
+        "item": "yeast"
+      },
+      {
+        "amount": "1",
+        "item": "egg"
+      },
+      {
+        "amount": "3 1/2 cups",
+        "item": "flour",
+        "note": "plus more if needed"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "vegetable oil"
+      }
+    ],
+    "steps": [
+      "Slice 1/4 cup butter very thin. Add the butter, 1/4 cup sugar, and 1 tsp salt to the mixer bowl.",
+      "Warm 1 1/4 cups whole milk to 105–108°F, about 75 seconds in the microwave. Add 1 cup warm milk to the mixer bowl; stir the remaining 1/4 cup warm milk into 1 packet yeast.",
+      "When the yeast is foamy, about 5 minutes, add it to the mixer bowl.",
+      "Add 1 egg and stir to combine.",
+      "Add 3 1/2 cups flour 1 cup at a time. Beat with the dough hook until the dough cleans the bowl, adding a little more flour if needed.",
+      "Oil a large bowl with 1 tsp vegetable oil, add the dough, cover, and let rise somewhere warm for 2 hours.",
+      "Split the dough into 12 balls, arrange them in a baking dish, cover, and let rise again for 1 hour.",
+      "Bake at 350°F for 20–25 minutes, until golden.",
+      "Brush the hot rolls with butter and serve hot."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 10/10 rating."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the adaptation with Mick's handwritten restaurant bread-roll recipe; retained the 10/10 rating."
+      },
+      {
+        "version": 3,
+        "date": "2026-08-27",
+        "summary": "Added a square-cropped Mick's-kitchen photo of the finished rolls."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "albondigas",
+    "title": "Albondigas",
+    "summary": "Mexican meatball soup with tomato broth, rice, carrots, potatoes, and calabaza.",
+    "image": null,
+    "imageAlt": "Bowl of albondigas soup with vegetables",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "beef",
+      "soup",
+      "stovetop"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The notebook omitted the beef and broth quantities and stopped after blending the tomato base; Archie supplied practical quantities and completed the simmer."
+    ],
+    "servings": "6",
+    "prepMinutes": 25,
+    "cookMinutes": 40,
+    "ingredients": [
+      {
+        "group": "Meatballs",
+        "amount": "1 lb",
+        "item": "ground beef"
+      },
+      {
+        "group": "Meatballs",
+        "amount": "1/2 cup",
+        "item": "rice"
+      },
+      {
+        "group": "Meatballs",
+        "amount": "1",
+        "item": "egg"
+      },
+      {
+        "group": "Meatballs",
+        "amount": "1 clove",
+        "item": "garlic, minced"
+      },
+      {
+        "group": "Meatballs",
+        "amount": "1/2 tsp",
+        "item": "dried oregano"
+      },
+      {
+        "group": "Meatballs",
+        "amount": "to taste",
+        "item": "salt and pepper"
+      },
+      {
+        "group": "Soup",
+        "amount": "2",
+        "item": "tomatoes"
+      },
+      {
+        "group": "Soup",
+        "amount": "1/2",
+        "item": "onion"
+      },
+      {
+        "group": "Soup",
+        "amount": "1 clove",
+        "item": "garlic"
+      },
+      {
+        "group": "Soup",
+        "amount": "6 cups",
+        "item": "water or beef broth"
+      },
+      {
+        "group": "Soup",
+        "amount": "1",
+        "item": "carrot, sliced"
+      },
+      {
+        "group": "Soup",
+        "amount": "1",
+        "item": "potato, diced"
+      },
+      {
+        "group": "Soup",
+        "amount": "1",
+        "item": "calabaza, diced"
+      }
+    ],
+    "steps": [
+      "Boil 2 tomatoes in water until softened, about 8 minutes.",
+      "Meanwhile, combine 1 lb ground beef, 1/2 cup rice, 1 egg, 1 minced garlic clove, 1/2 tsp dried oregano, and salt and pepper. Shape the mixture into 1 1/2-inch meatballs.",
+      "Blend the 2 softened tomatoes with 1/2 onion, 1 whole garlic clove, and 1 cup of the 6 cups water or broth until smooth.",
+      "Pour the tomato mixture and the remaining 5 cups water or broth into a large pot. Bring to a simmer and season to taste.",
+      "Gently add the meatballs, 1 sliced carrot, and 1 diced potato. Cover partially and simmer for 20 minutes.",
+      "Add 1 diced calabaza and simmer for 10–12 minutes more, until the vegetables, rice, and meatballs are cooked through."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook; Archie completed the unfinished soup method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "beef-a-roni",
+    "title": "Beefaroni",
+    "summary": "Macaroni and browned beef in a savory tomato-cheese sauce.",
+    "image": null,
+    "imageAlt": "Bowl of homemade beefaroni",
+    "tags": [
+      "lunch",
+      "dinner",
+      "american",
+      "beef",
+      "pasta",
+      "stovetop",
+      "kid friendly"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "The notebook method stops after the initial prep; Archie completed the sauce and assembly using the ingredients from the earlier card."
+    ],
+    "servings": "6",
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "ingredients": [
+      {
+        "amount": "1/2 cup",
+        "item": "onion, diced"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "2 cups",
+        "item": "macaroni"
+      },
+      {
+        "amount": "1 lb",
+        "item": "ground beef"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "tomato paste"
+      },
+      {
+        "amount": "1 can (15 oz)",
+        "item": "tomato sauce"
+      },
+      {
+        "amount": "1 cup",
+        "item": "prepared beef bouillon"
+      },
+      {
+        "amount": "1 cup",
+        "item": "shredded cheddar"
+      }
+    ],
+    "steps": [
+      "Cut 1/2 cup onion and mince 3 garlic cloves; set them aside separately.",
+      "Bring a large pot of salted water to a boil. Add 2 cups macaroni and cook until just tender according to the package; reserve 1/2 cup pasta water, then drain.",
+      "Meanwhile, heat a large skillet over medium heat. Brown 1 lb ground beef with the diced onion for 6–8 minutes, breaking it up as it cooks; drain excess fat if needed.",
+      "Add the 3 minced garlic cloves and 2 tbsp tomato paste to the beef and cook for 1 minute.",
+      "Stir in 1 can tomato sauce and 1 cup prepared beef bouillon. Simmer for 8–10 minutes, until savory and slightly thickened.",
+      "Fold in the cooked macaroni and 1 cup shredded cheddar. Add reserved pasta water a splash at a time if the sauce needs loosening, then serve hot."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior homemade beef-a-roni chat."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the core recipe with the handwritten Beefaroni original and completed its unfinished method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "beet-juice",
+    "title": "Beet Juice",
+    "summary": "A vivid beet, orange, carrot, and ginger juice.",
+    "image": null,
+    "imageAlt": "Glass of fresh beet juice",
+    "tags": [
+      "breakfast",
+      "drink",
+      "juice",
+      "vegetarian",
+      "no cook"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The notebook listed ingredients only; Archie supplied the juicing method."
+    ],
+    "servings": "8 glasses",
+    "prepMinutes": 20,
+    "cookMinutes": 0,
+    "ingredients": [
+      {
+        "amount": "9 medium",
+        "item": "beets"
+      },
+      {
+        "amount": "6",
+        "item": "navel oranges",
+        "note": "peeled"
+      },
+      {
+        "amount": "6",
+        "item": "carrots"
+      },
+      {
+        "amount": "1 1/2-inch piece",
+        "item": "ginger"
+      }
+    ],
+    "steps": [
+      "Scrub 9 medium beets and 6 carrots well; trim their ends. Peel 6 navel oranges and cut all the produce into pieces that fit the juicer.",
+      "Run the beets, oranges, carrots, and 1 1/2-inch piece ginger through a juicer, alternating the ingredients.",
+      "Stir thoroughly and serve immediately, or refrigerate in a sealed container and shake before serving."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook; Archie supplied the missing method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "birria",
+    "title": "Birria",
+    "summary": "The family notebook birria: chuck, a formidable quantity of dried chiles, warm spices, and a long juicy braise.",
+    "image": null,
+    "imageAlt": "Bowl of beef birria with consommé",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "beef",
+      "oven",
+      "slow cooked"
+    ],
+    "rating": 4,
+    "ratingNote": "8/10 — sometimes dry; keep the beef submerged and serve with consommé.",
+    "notes": [
+      "Only the first method step was written in the notebook; Archie completed the braise from the grouped ingredients.",
+      "Keep the beef submerged and return the shredded meat to its consommé so it stays juicy."
+    ],
+    "servings": "8",
+    "prepMinutes": 40,
+    "cookMinutes": 270,
+    "ingredients": [
+      {
+        "amount": "3 1/2–4 lb",
+        "item": "beef chuck",
+        "group": "Beef"
+      },
+      {
+        "amount": "12",
+        "item": "guajillo chiles",
+        "group": "Chiles"
+      },
+      {
+        "amount": "5",
+        "item": "ancho chiles",
+        "group": "Chiles"
+      },
+      {
+        "amount": "2",
+        "item": "tomatoes",
+        "group": "Aromatics & Whole Spices"
+      },
+      {
+        "amount": "1/2",
+        "item": "onion",
+        "group": "Aromatics & Whole Spices"
+      },
+      {
+        "amount": "1/2",
+        "item": "cinnamon stick",
+        "group": "Aromatics & Whole Spices"
+      },
+      {
+        "amount": "3",
+        "item": "bay leaves",
+        "group": "Aromatics & Whole Spices"
+      },
+      {
+        "amount": "1/2 tbsp",
+        "item": "peppercorns",
+        "group": "Aromatics & Whole Spices"
+      },
+      {
+        "amount": "2 cups",
+        "item": "beef broth",
+        "group": "Chile Sauce"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "distilled white vinegar",
+        "group": "Chile Sauce"
+      },
+      {
+        "amount": "5 cloves",
+        "item": "garlic",
+        "group": "Chile Sauce"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "ground cumin",
+        "group": "Chile Sauce"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "oregano",
+        "group": "Chile Sauce"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "ground cloves",
+        "group": "Chile Sauce"
+      }
+    ],
+    "steps": [
+      "Cut 3 1/2–4 lb beef chuck into 4-inch cubes. Sear the meat in batches in a heavy Dutch oven until browned on several sides, then set it aside.",
+      "Stem and seed 12 guajillo chiles and 5 ancho chiles. Toast them briefly in a dry skillet until fragrant, then cover with very hot water and soak for 20 minutes.",
+      "Char 2 tomatoes and 1/2 onion in the same skillet. Blend them with the drained chiles, 2 cups beef broth, 1/4 cup distilled white vinegar, 5 garlic cloves, 1 tsp ground cumin, 1 tsp oregano, and 1/2 tsp ground cloves until very smooth.",
+      "Return the seared beef to the Dutch oven. Pour in the chile sauce and add 1/2 cinnamon stick, 3 bay leaves, and 1/2 tbsp peppercorns. The beef should remain mostly submerged; cover tightly.",
+      "Braise at 325°F for 3 1/2–4 1/2 hours, until the beef collapses easily under a fork. Check once or twice and turn exposed pieces back beneath the sauce.",
+      "Remove the cinnamon stick and bay leaves. Shred the beef and return it to the consommé for at least 15 minutes before serving."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported; reinforced the braise and re-soak steps after the user's 8/10 dryness note."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the generated recipe with the original grouped notebook ingredients and completed the missing braise method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "buttered-chicken",
+    "title": "Buttered Chicken",
+    "summary": "Yogurt-marinated chicken in a warmly spiced tomato and cream sauce from the family notebook.",
+    "image": null,
+    "imageAlt": "Buttered chicken in a creamy tomato sauce",
+    "tags": [
+      "lunch",
+      "dinner",
+      "indian",
+      "chicken",
+      "stovetop"
+    ],
+    "rating": null,
+    "ratingNote": "Family notebook recipe — ready for a rating.",
+    "notes": [
+      "The notebook stopped after the first sauce step; Archie completed the method without changing the written ingredients."
+    ],
+    "servings": "6",
+    "prepMinutes": 40,
+    "cookMinutes": 35,
+    "ingredients": [
+      {
+        "amount": "28 oz",
+        "item": "boneless chicken breast, cut into pieces",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "plain yogurt",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 1/2 tbsp",
+        "item": "minced garlic",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "minced ginger",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "garam masala",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "turmeric",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "ground cumin",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "red chili powder",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "salt",
+        "group": "Chicken Marinade"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "olive oil",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "butter",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 large",
+        "item": "onion, diced",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/3 tbsp",
+        "item": "minced garlic",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 tbsp",
+        "item": "ginger",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/3 tsp",
+        "item": "ground cumin",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/3 tsp",
+        "item": "garam masala",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "garam masala",
+        "note": "second addition as written",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "ground coriander",
+        "group": "Sauce"
+      },
+      {
+        "amount": "7 oz",
+        "item": "crushed tomatoes",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "red chili powder",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "salt",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1 cup",
+        "item": "thickened cream",
+        "group": "Sauce"
+      },
+      {
+        "amount": "1/2 tbsp",
+        "item": "sugar",
+        "group": "Sauce"
+      }
+    ],
+    "steps": [
+      "Combine 28 oz chicken pieces with 1/2 cup plain yogurt, 1 1/2 tbsp minced garlic, 1 tbsp minced ginger, 2 tsp garam masala, 1 tsp turmeric, 1 tsp ground cumin, 1 tsp red chili powder, and 1 tsp salt. Marinate for at least 30 minutes.",
+      "Heat 1 tbsp olive oil in a large skillet over medium-high heat. When sizzling, add the chicken pieces in batches and cook until browned and just cooked through. Transfer to a plate.",
+      "Lower the heat to medium and melt 1 tbsp butter in the skillet. Add 1/2 large diced onion and cook until soft and lightly golden, about 6–8 minutes.",
+      "Add 1/3 tbsp minced garlic, 1/2 tbsp ginger, 1/3 tsp ground cumin, 1/3 tsp garam masala, the second 1/2 tsp garam masala, and 1/2 tsp ground coriander. Stir for 30 seconds.",
+      "Add 7 oz crushed tomatoes, 1/2 tsp red chili powder, and 1/2 tsp salt. Simmer for 10 minutes, stirring occasionally, until the sauce thickens.",
+      "Stir in 1 cup thickened cream and 1/2 tbsp sugar. Return the chicken and its juices to the skillet and simmer gently for 5–8 minutes, until hot and coated in sauce."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook and completed the missing sauce method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chicken-salad-cucumber-roll",
+    "title": "Chicken Salad Cucumber Roll",
+    "summary": "A long cucumber roll layered with whipped cream cheese and limey rotisserie-chicken salad.",
+    "image": null,
+    "imageAlt": "Chicken salad wrapped in thin cucumber ribbons",
+    "tags": [
+      "lunch",
+      "snack",
+      "chicken",
+      "no cook",
+      "quick"
+    ],
+    "rating": null,
+    "ratingNote": "Family notebook recipe — ready for a rating.",
+    "notes": [
+      "The notebook does not specify amounts for the cucumber, cream cheese, or cilantro; use enough to form and fill the roll."
+    ],
+    "servings": "4",
+    "prepMinutes": 25,
+    "cookMinutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 large",
+        "item": "cucumber",
+        "note": "or enough long ribbons to form a sheet",
+        "group": "Cucumber Roll"
+      },
+      {
+        "amount": "as needed",
+        "item": "whipped cream cheese",
+        "group": "Cucumber Roll"
+      },
+      {
+        "amount": "1 lb",
+        "item": "rotisserie chicken, shredded",
+        "group": "Chicken Salad"
+      },
+      {
+        "amount": "as desired",
+        "item": "cilantro",
+        "group": "Chicken Salad"
+      },
+      {
+        "amount": "1/2",
+        "item": "red onion, finely chopped",
+        "group": "Chicken Salad"
+      },
+      {
+        "amount": "1",
+        "item": "avocado, diced",
+        "group": "Chicken Salad"
+      },
+      {
+        "amount": "5 tbsp",
+        "item": "cottage cheese",
+        "group": "Dressing"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "mayonnaise",
+        "group": "Dressing"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "onion powder",
+        "group": "Dressing"
+      },
+      {
+        "amount": "3",
+        "item": "limes, juiced",
+        "group": "Dressing"
+      },
+      {
+        "amount": "to taste",
+        "item": "salt and pepper",
+        "group": "Dressing"
+      }
+    ],
+    "steps": [
+      "Shave 1 large cucumber into long, thin slices. Overlap the slices on parchment paper to form a solid rectangle, then pat dry.",
+      "Spread the cucumber sheet with whipped cream cheese as needed.",
+      "In a bowl, add 1 lb shredded rotisserie chicken, cilantro as desired, 1/2 finely chopped red onion, and 1 diced avocado.",
+      "Make the dressing with 5 tbsp cottage cheese, 3 tbsp mayonnaise, 1 tbsp onion powder, the juice of 3 limes, and salt and pepper to taste. Stir it into the chicken salad.",
+      "Spread the chicken salad evenly over the cream-cheese layer. Use the parchment to roll the cucumber sheet tightly, then slice into rounds."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook and completed the final rolling step."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cilantro-jalapeno-rice",
+    "title": "Cilantro-Jalapeño Rice",
+    "summary": "Toasted tomato rice with cilantro and jalapeño tucked into every savory grain.",
+    "image": null,
+    "imageAlt": "Bowl of cilantro-jalapeño tomato rice",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "rice",
+      "side",
+      "stovetop"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The handwritten liquid quantity was ambiguous; Archie completed the method with 1 1/3 cups boiling water so the rice can cook properly."
+    ],
+    "servings": "3",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "1/2 cup",
+        "item": "Mahatma rice"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "oil"
+      },
+      {
+        "amount": "1/12",
+        "item": "onion"
+      },
+      {
+        "amount": "1/2 clove",
+        "item": "garlic"
+      },
+      {
+        "amount": "1/2 tbsp",
+        "item": "chicken bouillon"
+      },
+      {
+        "amount": "1/4 tbsp",
+        "item": "garlic powder"
+      },
+      {
+        "amount": "1/3",
+        "item": "Roma tomato"
+      },
+      {
+        "amount": "1 1/3 cups",
+        "item": "boiling water"
+      },
+      {
+        "amount": "1 sprig",
+        "item": "cilantro"
+      },
+      {
+        "amount": "1/2",
+        "item": "jalapeño"
+      }
+    ],
+    "steps": [
+      "Heat 1 tbsp oil over medium heat in a heavy-bottomed pan. Fry 1/12 onion and 1/2 garlic clove until lightly browned.",
+      "Remove the browned garlic and set it aside. Add 1/2 cup Mahatma rice and toast for 5 minutes, stirring, until golden brown.",
+      "Stir 1/2 tbsp chicken bouillon and 1/4 tbsp garlic powder into the rice.",
+      "Blend 1/3 Roma tomato, the reserved garlic, 1 sprig cilantro, 1/2 jalapeño, and 1 1/3 cups boiling water until smooth.",
+      "Carefully pour the tomato mixture into the toasted rice. Bring to a simmer, cover, and cook over low heat for 15–18 minutes, until the liquid is absorbed.",
+      "Remove from the heat, keep covered for 5 minutes, then fluff with a fork."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook and completed after its fourth written step."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "green-juice",
+    "title": "Green Juice",
+    "summary": "A bright apple-cucumber green juice with kale, lemon, and ginger.",
+    "image": null,
+    "imageAlt": "Glass of fresh green juice",
+    "tags": [
+      "breakfast",
+      "drink",
+      "juice",
+      "vegetarian",
+      "no cook"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The notebook listed ingredients only; Archie supplied the juicing method."
+    ],
+    "servings": "4 glasses",
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      {
+        "amount": "4",
+        "item": "celery stalks"
+      },
+      {
+        "amount": "2",
+        "item": "green apples"
+      },
+      {
+        "amount": "1",
+        "item": "cucumber"
+      },
+      {
+        "amount": "6",
+        "item": "kale leaves"
+      },
+      {
+        "amount": "1/2",
+        "item": "lemon",
+        "note": "peeled"
+      },
+      {
+        "amount": "1-inch piece",
+        "item": "ginger"
+      }
+    ],
+    "steps": [
+      "Wash 4 celery stalks, 2 green apples, 1 cucumber, and 6 kale leaves. Core the apples and cut everything into pieces that fit the juicer.",
+      "Run the celery, apples, cucumber, kale, 1/2 peeled lemon, and 1-inch piece ginger through a juicer, alternating firm and leafy ingredients.",
+      "Stir the juice well and serve immediately over ice, if desired."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook; Archie supplied the missing method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "indian-rice",
+    "title": "Indian Rice",
+    "summary": "A small batch of fragrant rice with garlic, cinnamon, onion, cumin, chile, turmeric, clove, and cardamom.",
+    "image": null,
+    "imageAlt": "Fragrant Indian spiced rice",
+    "tags": [
+      "lunch",
+      "dinner",
+      "indian",
+      "rice",
+      "side",
+      "stovetop"
+    ],
+    "rating": null,
+    "ratingNote": "Family notebook recipe — ready for a rating.",
+    "notes": [
+      "The notebook names cardamom in the method but does not give an amount; use a small pinch or 1 pod."
+    ],
+    "servings": "2",
+    "prepMinutes": 25,
+    "cookMinutes": 15,
+    "ingredients": [
+      {
+        "amount": "1/2 cup",
+        "item": "rice"
+      },
+      {
+        "amount": "2 cups",
+        "item": "water"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "salt"
+      },
+      {
+        "amount": "1 clove",
+        "item": "garlic"
+      },
+      {
+        "amount": "1/2 inch",
+        "item": "cinnamon stick"
+      },
+      {
+        "amount": "3/4 tbsp",
+        "item": "vegetable oil"
+      },
+      {
+        "amount": "a sprinkle",
+        "item": "cumin"
+      },
+      {
+        "amount": "a sprinkle",
+        "item": "chili flakes"
+      },
+      {
+        "amount": "1/4",
+        "item": "onion, sliced"
+      },
+      {
+        "amount": "a sprinkle",
+        "item": "turmeric"
+      },
+      {
+        "amount": "1/2",
+        "item": "whole clove"
+      },
+      {
+        "amount": "a small pinch or 1 pod",
+        "item": "cardamom",
+        "note": "amount not written in the notebook"
+      }
+    ],
+    "steps": [
+      "Rinse 1/2 cup rice until the water is clear, then leave it soaking for 20 minutes.",
+      "Bring 2 cups water and 1/2 tsp salt to a boil. Add the drained rice, 1 garlic clove, 1/2 whole clove, cardamom, and 1/2 inch cinnamon stick. Let simmer for 8 minutes.",
+      "Drain the rice and rinse it in cold water.",
+      "Heat 3/4 tbsp vegetable oil in the pot. Add 1/4 sliced onion, a sprinkle each of cumin, chili flakes, and turmeric; cook until the onion softens. Fold the drained rice back in and heat through gently."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook; completed the final aromatics step so every written ingredient is used."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pad-thai",
+    "title": "Pad Thai",
+    "summary": "The family notebook Pad Thai with chicken, rice noodles, peanut sauce, eggs, and fresh toppings.",
+    "image": null,
+    "imageAlt": "Chicken Pad Thai with peanuts and lime",
+    "tags": [
+      "lunch",
+      "dinner",
+      "thai",
+      "asian",
+      "chicken",
+      "stovetop",
+      "quick"
+    ],
+    "rating": 3.5,
+    "ratingNote": "7/10 — the original was too sweet.",
+    "notes": [
+      "Leave the sriracha out for Maddie.",
+      "The original was too sweet; keep that feedback in mind when making it again.",
+      "Bean sprouts and shrimp are optional."
+    ],
+    "servings": "4",
+    "prepMinutes": 20,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "2 tbsp",
+        "item": "fish sauce",
+        "group": "Pad Thai Sauce"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "soy sauce",
+        "group": "Pad Thai Sauce"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "light brown sugar",
+        "group": "Pad Thai Sauce"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "rice vinegar",
+        "group": "Pad Thai Sauce"
+      },
+      {
+        "amount": "1/2 tbsp",
+        "item": "sriracha",
+        "note": "leave out for Maddie",
+        "group": "Pad Thai Sauce"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "creamy peanut butter",
+        "group": "Pad Thai Sauce"
+      },
+      {
+        "amount": "8 oz",
+        "item": "flat rice noodles",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "olive oil",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "as desired",
+        "item": "chicken, sliced",
+        "note": "amount not specified in the notebook",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic, minced",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "2",
+        "item": "eggs, beaten",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "1",
+        "item": "red bell pepper, sliced",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "optional",
+        "item": "bean sprouts",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "optional",
+        "item": "shrimp",
+        "group": "Noodles & Stir-Fry"
+      },
+      {
+        "amount": "3",
+        "item": "green onions, sliced",
+        "group": "To Finish"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "dry-roasted peanuts",
+        "group": "To Finish"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "fresh cilantro",
+        "group": "To Finish"
+      },
+      {
+        "amount": "2",
+        "item": "limes, cut into wedges",
+        "group": "To Finish"
+      }
+    ],
+    "steps": [
+      "Prepare the Pad Thai sauce by stirring together 2 tbsp fish sauce, 1 tbsp soy sauce, 3 tbsp light brown sugar, 2 tbsp rice vinegar, 1/2 tbsp sriracha if using, and 2 tbsp creamy peanut butter.",
+      "Cook 8 oz flat rice noodles, then rinse them under cold water.",
+      "Heat 1 1/2 tbsp of the olive oil over medium-high heat. Add the sliced chicken, 3 minced garlic cloves, and 1 sliced red bell pepper. Cook until just cooked through.",
+      "Push everything to the side of the pan. Add the remaining 1 1/2 tbsp olive oil and 2 beaten eggs; scramble the eggs until just set.",
+      "Add the cooked noodles, Pad Thai sauce, optional bean sprouts, optional shrimp, and most of the 1/2 cup peanuts to the pan. Toss until hot and well coated.",
+      "Top with 3 sliced green onions, the remaining peanuts, 1/2 cup cilantro, and wedges from 2 limes."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported and reduced sugar after the user's 7/10 too-sweet review."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the generated recipe with the original family notebook version while retaining the rating and sweetness feedback."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "queso-dip",
+    "title": "Queso Dip",
+    "summary": "Creamy cheddar queso with green chiles, tomato, cilantro, and warm spices.",
+    "image": null,
+    "imageAlt": "Bowl of creamy cheddar queso dip",
+    "tags": [
+      "snack",
+      "appetizer",
+      "mexican",
+      "cheese",
+      "stovetop",
+      "party"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The notebook method is preserved and lightly completed for the final seasoning and consistency."
+    ],
+    "servings": "2 1/2 cups",
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "ingredients": [
+      {
+        "amount": "2 1/2 cups",
+        "item": "cheddar cheese, shredded"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1/2 tbsp",
+        "item": "unsalted butter"
+      },
+      {
+        "amount": "1 large clove",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "1/4 small",
+        "item": "onion, finely chopped"
+      },
+      {
+        "amount": "1 can (13 oz)",
+        "item": "evaporated milk"
+      },
+      {
+        "amount": "1 small",
+        "item": "tomato, diced"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "onion powder"
+      },
+      {
+        "amount": "1/4 tbsp",
+        "item": "garlic powder"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "cumin"
+      },
+      {
+        "amount": "1 can (4 oz)",
+        "item": "green chiles"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "cilantro, chopped"
+      },
+      {
+        "amount": "2–3 tbsp",
+        "item": "milk"
+      }
+    ],
+    "steps": [
+      "Cut 1/4 small onion and mince 1 large garlic clove.",
+      "Place 2 1/2 cups shredded cheddar and 1 tbsp cornstarch in a bowl; toss until the cheese is evenly coated.",
+      "Melt 1/2 tbsp unsalted butter over medium-low heat. Add the onion and garlic and cook for 3 minutes, until softened.",
+      "Add 1 can evaporated milk and warm gently. Add the coated cheese a handful at a time, stirring until smooth before adding more.",
+      "Stir in 1 diced tomato, 1 can green chiles, 1/4 tsp onion powder, 1/4 tbsp garlic powder, and 1/4 tsp cumin. Cook gently for 2–3 minutes without boiling.",
+      "Thin with 2–3 tbsp milk as needed, fold in 1/4 cup chopped cilantro, and serve warm."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook and completed at the final seasoning step."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ramen-bowl",
+    "title": "Ramen Bowl",
+    "summary": "Creamy chili-garlic ramen with steak and a seven-minute egg.",
+    "image": null,
+    "imageAlt": "Creamy ramen bowl topped with steak and egg",
+    "tags": [
+      "lunch",
+      "dinner",
+      "japanese inspired",
+      "noodles",
+      "beef",
+      "stovetop"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The notebook assumes one ramen packet and cooked steak; Archie made those implicit ingredients explicit and clarified the raw-yolk tempering step."
+    ],
+    "servings": "1 bowl",
+    "prepMinutes": 10,
+    "cookMinutes": 10,
+    "ingredients": [
+      {
+        "amount": "2",
+        "item": "eggs"
+      },
+      {
+        "amount": "1 package",
+        "item": "instant ramen noodles",
+        "note": "seasoning packet reserved"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "minced garlic"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "chili oil"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "mayonnaise"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "hot ramen cooking water"
+      },
+      {
+        "amount": "1/2",
+        "item": "cooked steak, thinly sliced"
+      }
+    ],
+    "steps": [
+      "Boil 1 egg for 7 minutes, transfer it to cold water, then peel and halve it.",
+      "Separate the remaining egg and use only its yolk. In a small serving bowl, whisk the raw yolk with 1 tbsp minced garlic, 1 tsp chili oil, 1 tbsp mayonnaise, and the ramen seasoning packet.",
+      "Cook 1 package instant ramen noodles in boiling water for 4 minutes. Reserve 1/2 cup hot ramen cooking water, then drain the noodles.",
+      "Whisk the 1/2 cup hot ramen water into the yolk mixture a little at a time to temper it and make a creamy broth.",
+      "Add the drained noodles to the creamy broth and toss. Top with 1/2 sliced cooked steak and the seven-minute egg."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook and clarified for safe yolk tempering and assembly."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sausage-spinach-tortellini",
+    "title": "Tortellini",
+    "summary": "The family notebook tortellini with Italian pork, vegetables, spinach, and a creamy tomato broth.",
+    "image": null,
+    "imageAlt": "Creamy sausage and spinach tortellini",
+    "tags": [
+      "lunch",
+      "dinner",
+      "italian",
+      "sausage",
+      "stovetop",
+      "quick",
+      "one pot"
+    ],
+    "rating": 4,
+    "ratingNote": "8/10 — good, though it can get repetitive.",
+    "notes": [
+      "Parmesan cheese is an extra topping.",
+      "Good, though it can get repetitive."
+    ],
+    "servings": "4",
+    "prepMinutes": 15,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "item": "Italian pork sausage"
+      },
+      {
+        "amount": "1 cup",
+        "item": "carrot, finely chopped"
+      },
+      {
+        "amount": "1/2",
+        "item": "yellow onion, finely chopped"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "Italian herb seasoning"
+      },
+      {
+        "amount": "6 oz",
+        "item": "tomato paste"
+      },
+      {
+        "amount": "2 cups",
+        "item": "chicken broth"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "16 oz",
+        "item": "tortellini"
+      },
+      {
+        "amount": "3 cups",
+        "item": "spinach, chopped"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "as desired",
+        "item": "Parmesan cheese",
+        "note": "extra, for serving"
+      }
+    ],
+    "steps": [
+      "Bring a large soup pot to medium-high heat for 1 minute. Add 1 tbsp olive oil and 1 lb Italian pork sausage. Sauté until browned, about 6–7 minutes.",
+      "Add 1 cup finely chopped carrot, 1/2 finely chopped yellow onion, and 3 minced garlic cloves. Sauté for 2–3 minutes.",
+      "Add 2 tsp Italian herb seasoning and 6 oz tomato paste. Stir until all ingredients are combined.",
+      "Stir in 2 cups chicken broth and 1/2 cup heavy cream. Bring to a light boil.",
+      "Add 3 cups chopped spinach and 16 oz tortellini. Cook for 3–4 minutes, or until the tortellini is tender. Serve with Parmesan cheese if desired."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 8/10 rating and repetition note."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the generated recipe with the original family notebook version while retaining the rating and feedback."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sopita-de-letras",
+    "title": "Sopita de Letras",
+    "summary": "A simple, savory tomato broth with toasted alphabet pasta.",
+    "image": null,
+    "imageAlt": "Bowl of tomato sopita with alphabet pasta",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "soup",
+      "kid friendly",
+      "stovetop"
+    ],
+    "rating": 4,
+    "ratingNote": "4/5 — excellent without the optional cream or basil; those may take it to 5/5.",
+    "notes": [
+      "This notebook original replaces the earlier tomato-carrot adaptation. The retained 4/5 feedback came from that earlier variation."
+    ],
+    "servings": "4",
+    "prepMinutes": 5,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "1/2 cup",
+        "item": "sopa de letras"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "tomato sauce"
+      },
+      {
+        "amount": "4 cups",
+        "item": "water"
+      },
+      {
+        "amount": "1/8",
+        "item": "onion"
+      },
+      {
+        "amount": "2 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "1 1/2 tsp",
+        "item": "chicken bouillon"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "salt"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "vegetable oil"
+      }
+    ],
+    "steps": [
+      "Heat 1 tbsp vegetable oil in a saucepan over medium heat. Add 1/2 cup sopa de letras and toast, stirring often, until lightly golden, 3–5 minutes.",
+      "Blend 1/2 cup tomato sauce, 4 cups water, 1/8 onion, 2 garlic cloves, 1 1/2 tsp chicken bouillon, and 1/2 tsp salt until smooth.",
+      "Carefully pour the tomato mixture over the toasted pasta. Bring to a boil, then lower the heat and simmer for 10–12 minutes, stirring occasionally, until the letters are tender.",
+      "Taste the broth, adjust the salt if needed, and serve hot."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-23",
+        "summary": "Added after the first dual-purpose sopita and grilled-cheese dinner."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-24",
+        "summary": "Rated 4/5 as cooked without half-and-half or basil; both remain queued for the next test."
+      },
+      {
+        "version": 3,
+        "date": "2026-08-25",
+        "summary": "Replaced the recipe text with the handwritten family sopita original while retaining its prior rating and feedback."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "spanish-rice",
+    "title": "Arroz a la Mexicana",
+    "summary": "The concise family notebook version of tomato rice with onion and consomé de pollo.",
+    "image": null,
+    "imageAlt": "Arroz a la Mexicana",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "rice",
+      "side",
+      "stovetop"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — a dependable side for tacos and enchiladas.",
+    "notes": [
+      "The notebook page contained ingredients only; Archie reconstructed the cooking method without changing them.",
+      "A dependable side for tacos and enchiladas."
+    ],
+    "servings": "4",
+    "prepMinutes": 5,
+    "cookMinutes": 30,
+    "ingredients": [
+      {
+        "amount": "1 cup",
+        "item": "rice"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "water"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "oil"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "tomato sauce"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "consomé de pollo"
+      },
+      {
+        "amount": "1/4",
+        "item": "white onion"
+      }
+    ],
+    "steps": [
+      "Rinse 1 cup rice until the water runs mostly clear, then drain it very well.",
+      "Heat 2 tbsp oil in a saucepan over medium heat. Add the drained rice and 1/4 white onion; cook, stirring, until the rice is lightly golden.",
+      "Stir in 1/4 cup tomato sauce, then add 1 1/2 cups water and 1 tbsp consomé de pollo. Bring to a boil.",
+      "Cover, reduce the heat to low, and cook for 18 minutes. Remove from the heat and rest, covered, for 10 minutes before fluffing."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 9/10 rating."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the generated recipe with the original family notebook ingredients and a reconstructed method, retaining the rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sublime-sandwich-dressing",
+    "title": "Sublime Sandwich Dressing",
+    "summary": "A tangy, creamy Italian-style sandwich dressing loaded with Parmesan and pepperoncini.",
+    "image": null,
+    "imageAlt": "Creamy Italian sandwich dressing with shredded lettuce",
+    "tags": [
+      "lunch",
+      "american",
+      "sandwich",
+      "sauce",
+      "no cook",
+      "vegetarian"
+    ],
+    "rating": null,
+    "ratingNote": "Notebook original — ready for a rating.",
+    "notes": [
+      "The notebook listed ingredients only; Archie supplied the mixing method."
+    ],
+    "servings": "8 sandwiches",
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      {
+        "group": "Dressing",
+        "amount": "1/2 cup",
+        "item": "mayonnaise"
+      },
+      {
+        "group": "Dressing",
+        "amount": "2 tbsp",
+        "item": "red wine vinegar"
+      },
+      {
+        "group": "Dressing",
+        "amount": "1 tbsp",
+        "item": "dried oregano"
+      },
+      {
+        "group": "Dressing",
+        "amount": "1 tbsp",
+        "item": "Italian seasoning"
+      },
+      {
+        "group": "Dressing",
+        "amount": "1 tbsp",
+        "item": "garlic powder"
+      },
+      {
+        "group": "Dressing",
+        "amount": "1/2 tbsp",
+        "item": "red pepper flakes"
+      },
+      {
+        "group": "Dressing",
+        "amount": "to taste",
+        "item": "salt and pepper"
+      },
+      {
+        "group": "Sandwich mix",
+        "amount": "1/3 cup",
+        "item": "shredded Parmesan"
+      },
+      {
+        "group": "Sandwich mix",
+        "amount": "1/2",
+        "item": "red onion, thinly sliced"
+      },
+      {
+        "group": "Sandwich mix",
+        "amount": "8 oz",
+        "item": "lettuce, shredded"
+      },
+      {
+        "group": "Sandwich mix",
+        "amount": "1/3 cup",
+        "item": "pepperoncini, sliced"
+      }
+    ],
+    "steps": [
+      "Whisk 1/2 cup mayonnaise, 2 tbsp red wine vinegar, 1 tbsp dried oregano, 1 tbsp Italian seasoning, 1 tbsp garlic powder, 1/2 tbsp red pepper flakes, and salt and pepper until smooth.",
+      "Add 1/3 cup shredded Parmesan, 1/2 thinly sliced red onion, 8 oz shredded lettuce, and 1/3 cup sliced pepperoncini.",
+      "Toss until evenly dressed, then pile the mixture onto sandwiches immediately so the lettuce stays crisp."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-25",
+        "summary": "Transcribed from the family notebook; Archie supplied the missing mixing method."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tostadas",
+    "title": "Tostadas",
+    "summary": "The family notebook tostadas with shredded beef, mashed beans, quick-pickled onion, and fresh toppings.",
+    "image": null,
+    "imageAlt": "Beef tostadas with beans and fresh toppings",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "beef",
+      "stovetop"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — delicious; the meat needed more seasoning.",
+    "notes": [
+      "Makes about 7 tostadas for 2 people.",
+      "Keep the finished items all lined up near each other for assembly.",
+      "The meat needed more seasoning when we made it."
+    ],
+    "servings": "2 people · about 7 tostadas",
+    "prepMinutes": 25,
+    "cookMinutes": 100,
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "item": "beef stew meat",
+        "group": "Beef"
+      },
+      {
+        "amount": "1/4",
+        "item": "white onion",
+        "group": "Beef"
+      },
+      {
+        "amount": "4 cloves",
+        "item": "garlic",
+        "group": "Beef"
+      },
+      {
+        "amount": "1 cup",
+        "item": "brown beans",
+        "group": "Beans"
+      },
+      {
+        "amount": "4 cups",
+        "item": "water",
+        "group": "Beans"
+      },
+      {
+        "amount": "1",
+        "item": "purple onion",
+        "group": "Pickled Onion"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "boiling water",
+        "group": "Pickled Onion"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "salt",
+        "group": "Pickled Onion"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "pepper",
+        "group": "Pickled Onion"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "red vinegar",
+        "group": "Pickled Onion"
+      },
+      {
+        "amount": "1",
+        "item": "lime",
+        "group": "Pickled Onion"
+      },
+      {
+        "amount": "as needed",
+        "item": "tostadas",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "as needed",
+        "item": "queso Cotija",
+        "note": "Mexican-style cheese",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "as needed",
+        "item": "crema casera",
+        "note": "table cream",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "as needed",
+        "item": "salsa molcajete",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "1",
+        "item": "carrot",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "1/2",
+        "item": "cucumber",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "1/2",
+        "item": "avocado",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "1/2 head",
+        "item": "lettuce",
+        "group": "For Assembly"
+      },
+      {
+        "amount": "2",
+        "item": "limes",
+        "group": "For Assembly"
+      }
+    ],
+    "steps": [
+      "In a small or medium pot filled three-quarters with water, throw in 1 lb beef stew meat and turn the heat up high. Cover and leave for 10 minutes.",
+      "In a separate pot, add 4 cups water and 1 cup brown beans. Turn the heat to medium and leave for 1 1/2 hours.",
+      "Return to the beef pot and add 1/4 white onion and 4 garlic cloves. Lower to medium heat and leave for 1 1/2 hours.",
+      "Prepare the pickled onion: cut 1 purple onion into thin half-circles and place it in a small bowl with 1 1/2 cups boiling water, 1 tbsp salt, 1 tsp pepper, 2 tsp red vinegar, and the juice of 1 lime. Let sit for 1 1/2 hours.",
+      "Shred 1/2 cucumber and 1 carrot. Cut 1/2 avocado into squares and cut 1/2 head lettuce into small pieces.",
+      "After 1 1/2 hours, shred the meat and mash the beans.",
+      "Set everything near each other and assemble in this order: tostada, mashed beans, shredded meat, lettuce, carrot, cucumber, avocado, crema casera, queso Cotija, salsa molcajete, and lime wedges from 2 limes."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported and increased the beef seasoning after the 9/10 review."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-25",
+        "summary": "Replaced the generated recipe with the original family notebook version while retaining the rating and feedback."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "quick-pepperoni-onion-pizza",
+    "title": "Quick Pepperoni & Onion Pizza",
+    "summary": "fast homemade pizza is fun for the kids",
+    "image": "/recipe-images/quick-pepperoni-onion-pizza.jpeg",
+    "imageAlt": "Homemade pepperoni and onion pizza",
+    "tags": [
+      "dinner",
+      "italian",
+      "pizza",
+      "kid friendly",
+      "oven",
+      "quick prep"
+    ],
+    "rating": 4,
+    "ratingNote": "Solid for what it is, but the shortcuts certainly don’t leave you feeling like you’re at an Italian street restaurant in NYC.",
+    "notes": [
+      "Prepared dough and jarred pizza sauce keep the active work to about 10 minutes.",
+      "Keep part of the pizza plain cheese when catering to cautious junior diners."
+    ],
+    "servings": "1 large pizza",
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "item": "prepared pizza dough"
+      },
+      {
+        "amount": "as needed",
+        "item": "all-purpose flour",
+        "note": "for stretching"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "olive oil",
+        "note": "for the sheet pan"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "prepared pizza sauce"
+      },
+      {
+        "amount": "8 oz",
+        "item": "low-moisture mozzarella, shredded"
+      },
+      {
+        "amount": "1/4",
+        "item": "onion, very thinly sliced"
+      },
+      {
+        "amount": "3–4 oz",
+        "item": "pepperoni"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 450°F with a rack in the middle.",
+      "Set 1 lb prepared pizza dough on the counter for about 20–30 minutes if it is refrigerator-cold. Use as much all-purpose flour as needed to keep it from sticking while you stretch it into a sheet-pan-sized shape.",
+      "Lightly coat a sheet pan with 1 tsp olive oil, then transfer the stretched dough to the pan.",
+      "Spread 1/2 cup prepared pizza sauce over the dough, leaving a narrow crust. Add 8 oz shredded low-moisture mozzarella, 1/4 very thinly sliced onion, and 3–4 oz pepperoni. Leave a plain-cheese section if required by the children.",
+      "Bake at 450°F for 15 minutes, until the cheese is bubbling and browned and the crust is golden. Rest the pizza for 3 minutes before slicing."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-24",
+        "summary": "Added after a successful family pizza night with pepperoni and onions."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-24",
+        "summary": "Matched the tested 450°F sheet-pan method and added Brian’s 4/5 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "garlic-herb-roasted-chicken-thighs",
+    "title": "Garlic-Herb Roasted Chicken Thighs",
+    "summary": "Juicy, deeply seasoned oven-roasted chicken thighs that work equally well hot or in a later salad.",
+    "image": null,
+    "imageAlt": "Garlic-herb roasted boneless chicken thighs",
+    "tags": [
+      "lunch",
+      "dinner",
+      "chicken",
+      "oven",
+      "meal prep",
+      "kid friendly"
+    ],
+    "rating": 5,
+    "ratingNote": "5/5 — a smash hit.",
+    "notes": [
+      "The seasoning is assertive enough for dinner but neutral enough for salads, rice bowls, and sandwiches.",
+      "Store leftover thighs whole with a spoonful of pan juices; slice them only when serving."
+    ],
+    "servings": "4–6",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "1 1/2–2 lb",
+        "item": "boneless, skinless chicken thighs"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "garlic powder"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "dried oregano"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "onion powder"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "dried thyme"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "smoked paprika"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "black pepper"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "lemon or lime juice",
+        "note": "optional"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Pat 1 1/2–2 lb boneless, skinless chicken thighs dry and place them in a baking dish or on a foil-lined sheet pan.",
+      "Coat the thighs on both sides with 2 tbsp olive oil, 1 tsp kosher salt, 1 tsp garlic powder, 1 tsp dried oregano, 1/2 tsp onion powder, 1/2 tsp dried thyme, 1/2 tsp smoked paprika, 1/2 tsp black pepper, and 1 tbsp lemon or lime juice if using.",
+      "Arrange the thighs unfolded with a little room between them. Roast at 425°F for 20–25 minutes, until browned and the thickest pieces reach at least 165°F; thighs are juicier and more tender around 175°F.",
+      "For deeper color, broil the chicken for about 2 minutes, watching closely. Rest for 8–10 minutes before cutting.",
+      "Slice only the chicken needed immediately. Refrigerate future portions whole in a shallow sealed container with a spoonful of the pan juices so they remain moist for salads or rice bowls."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-23",
+        "summary": "Added as a versatile roast-chicken dinner and meal-prep recipe."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-24",
+        "summary": "First family test was a smash hit; rated 5/5."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "strawberry-jam",
+    "title": "Less-Sweet Strawberry Jam",
+    "summary": "Bright small-batch strawberry jam with enough sugar to set without burying the fruit.",
+    "image": null,
+    "imageAlt": "Jar of strawberry jam",
+    "tags": [
+      "breakfast",
+      "dessert",
+      "american",
+      "fruit",
+      "stovetop",
+      "preserves"
+    ],
+    "rating": 3,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "This is a refrigerator jam, not a shelf-stable canning formula."
+    ],
+    "servings": "2 cups",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "1 1/2 lb",
+        "item": "strawberries, hulled"
+      },
+      {
+        "amount": "1 1/4 cups",
+        "item": "sugar"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "pinch",
+        "item": "kosher salt"
+      }
+    ],
+    "steps": [
+      "Crush 1 1/2 lb strawberries with 1 1/4 cups sugar in a wide saucepan.",
+      "Add 2 tbsp lemon juice and a pinch of salt; bring to a lively simmer.",
+      "Cook 18–25 minutes, stirring often, until a cold-plate test wrinkles slightly.",
+      "Cool and refrigerate in clean jars for up to 3 weeks."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from the user's less-sugar strawberry-jam request."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 3.5 stars."
+      },
+      {
+        "version": 3,
+        "date": "2026-08-17",
+        "summary": "Changed rating from 3.5 to 3 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "kladdkaka",
+    "title": "Swedish Kladdkaka",
+    "summary": "A thin-crusted Swedish chocolate cake with an intentionally sticky, fudgy center.",
+    "image": null,
+    "imageAlt": "Swedish kladdkaka chocolate cake",
+    "tags": [
+      "dessert",
+      "swedish",
+      "chocolate",
+      "oven",
+      "baking",
+      "quick"
+    ],
+    "rating": 3,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Underbaking is the technique, not a mistake."
+    ],
+    "servings": "8",
+    "prepMinutes": 10,
+    "cookMinutes": 18,
+    "ingredients": [
+      {
+        "amount": "1/2 cup",
+        "item": "butter, melted"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "sugar"
+      },
+      {
+        "amount": "2",
+        "item": "large eggs"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "cocoa powder"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "vanilla"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "kosher salt"
+      }
+    ],
+    "steps": [
+      "Whisk 1/2 cup melted butter with 1 1/2 cups sugar, 2 eggs, and 1 tsp vanilla just until smooth.",
+      "Fold in 3/4 cup flour, 1/2 cup cocoa, and 1/4 tsp salt.",
+      "Spread in a greased 9-inch pan and bake at 350°F for 16–20 minutes.",
+      "Cool until sliceable; the center should remain dense and sticky."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior Swedish kladdkaka chat."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 2.5 stars."
+      },
+      {
+        "version": 3,
+        "date": "2026-08-17",
+        "summary": "Changed rating from 2.5 to 3 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pumpkin-oatmeal-cookies",
+    "title": "Pumpkin Oatmeal Walnut Butterscotch Cookies",
+    "summary": "Soft pumpkin-oat cookies loaded with walnuts and a full bag of butterscotch chips.",
+    "image": null,
+    "imageAlt": "Pumpkin oatmeal butterscotch cookies",
+    "tags": [
+      "dessert",
+      "american",
+      "cookies",
+      "pumpkin",
+      "oven",
+      "baking"
+    ],
+    "rating": 3,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "This keeps the remembered 15 oz pumpkin and 11 oz butterscotch-chip amounts."
+    ],
+    "servings": "30 cookies",
+    "prepMinutes": 20,
+    "cookMinutes": 14,
+    "ingredients": [
+      {
+        "amount": "15 oz",
+        "item": "pumpkin purée"
+      },
+      {
+        "amount": "1 cup",
+        "item": "butter, softened"
+      },
+      {
+        "amount": "1 cup",
+        "item": "brown sugar"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "white sugar"
+      },
+      {
+        "amount": "2",
+        "item": "large eggs"
+      },
+      {
+        "amount": "2 1/2 cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2 cups",
+        "item": "rolled oats"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "pumpkin-pie spice"
+      },
+      {
+        "amount": "11 oz",
+        "item": "butterscotch chips"
+      },
+      {
+        "amount": "1 cup",
+        "item": "chopped walnuts"
+      }
+    ],
+    "steps": [
+      "Beat 1 cup butter, 1 cup brown sugar, and 1/2 cup white sugar until fluffy. Beat in 2 eggs and 15 oz pumpkin.",
+      "Whisk 2 1/2 cups flour, 2 cups oats, 2 tsp pumpkin-pie spice, 1 tsp baking soda, and 1/2 tsp salt.",
+      "Fold dry into wet, then stir in 11 oz butterscotch chips and 1 cup walnuts.",
+      "Scoop onto lined pans and bake at 350°F for 12–14 minutes. Cool on the pan for 5 minutes."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the remembered 15 oz pumpkin and 11 oz chip quantities."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 3 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "apple-pie",
+    "title": "Classic Deep-Dish Apple Pie",
+    "summary": "A flaky double crust packed with cinnamon apples and enough thickened juice to slice cleanly.",
+    "image": null,
+    "imageAlt": "Deep-dish apple pie",
+    "tags": [
+      "dessert",
+      "american",
+      "apple",
+      "fruit",
+      "oven",
+      "baking"
+    ],
+    "rating": 3,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Cool for at least 3 hours. Warm pie is delicious but not structurally honest."
+    ],
+    "servings": "8",
+    "prepMinutes": 45,
+    "cookMinutes": 65,
+    "ingredients": [
+      {
+        "amount": "2",
+        "item": "9-inch pie crusts"
+      },
+      {
+        "amount": "3 lb",
+        "item": "mixed baking apples, sliced"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "brown sugar"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "cinnamon"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "lemon juice"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "butter"
+      },
+      {
+        "amount": "1",
+        "item": "egg for wash"
+      }
+    ],
+    "steps": [
+      "Toss 3 lb apples with 3/4 cup brown sugar, 1/4 cup flour, 2 tsp cinnamon, and 1 tbsp lemon juice.",
+      "Line a deep pie plate with 1 crust, add the apples, and dot with 2 tbsp butter.",
+      "Top with the second crust, crimp, vent, and brush with 1 beaten egg.",
+      "Bake at 425°F for 20 minutes, then 375°F for 40–50 minutes. Cool at least 3 hours."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior apple-pie chats."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 3 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pear-strawberry-crisp",
+    "title": "Pear & Strawberry Crisp",
+    "summary": "Jammy pears and strawberries under a buttery oat-walnut crumble.",
+    "image": null,
+    "imageAlt": "Pear strawberry crisp",
+    "tags": [
+      "dessert",
+      "american",
+      "fruit",
+      "oven",
+      "baking"
+    ],
+    "rating": 4,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Let it rest long enough for the fruit juices to thicken."
+    ],
+    "servings": "8",
+    "prepMinutes": 20,
+    "cookMinutes": 45,
+    "ingredients": [
+      {
+        "amount": "5",
+        "item": "ripe pears, sliced"
+      },
+      {
+        "amount": "2 cups",
+        "item": "strawberries, halved"
+      },
+      {
+        "amount": "1/3 cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1 cup",
+        "item": "rolled oats"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2/3 cup",
+        "item": "brown sugar"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "butter, melted"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "chopped walnuts"
+      }
+    ],
+    "steps": [
+      "Toss 5 sliced pears and 2 cups strawberries with 1/3 cup sugar and 2 tbsp cornstarch in a baking dish.",
+      "Mix 1 cup oats, 3/4 cup flour, 2/3 cup brown sugar, 1/2 cup melted butter, and 1/2 cup walnuts.",
+      "Scatter the crumble over the fruit and bake at 375°F for 40–45 minutes.",
+      "Rest at least 20 minutes before serving."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior pear-and-strawberry crisp chats."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 4 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "smoked-honey-roasted-peaches",
+    "title": "Honey-Roasted Peaches with Vanilla Yogurt-Mascarpone Cream",
+    "summary": "Warm smoke-kissed peaches, caramelized over high heat and served with cold vanilla yogurt-mascarpone cream, toasted walnuts, mint, and honey.",
+    "image": null,
+    "imageAlt": "Smoked honey-roasted peaches with vanilla yogurt-mascarpone cream and walnuts",
+    "tags": [
+      "dessert",
+      "fruit",
+      "peach",
+      "smoker",
+      "grill",
+      "summer",
+      "make ahead"
+    ],
+    "rating": 4,
+    "ratingNote": "Recovered from Archie’s Cooking Channel; ready for Mick’s rating.",
+    "notes": [
+      "The contrast is the point: serve the peaches warm and the cream cold.",
+      "Warm the honey for 10–15 seconds if it needs help brushing cleanly.",
+      "Tear the mint instead of chopping it, and finish the peaches with a little flaky salt."
+    ],
+    "servings": "6",
+    "prepMinutes": 20,
+    "cookMinutes": 40,
+    "ingredients": [
+      {
+        "amount": "6",
+        "item": "ripe peaches",
+        "note": "halved and pitted"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "honey",
+        "note": "for the peach glaze"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "butter, melted",
+        "note": "divided"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "vanilla extract",
+        "note": "for the peach glaze"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "ground cinnamon"
+      },
+      {
+        "amount": "1 pinch",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1 cup (225 g)",
+        "item": "Greek yogurt"
+      },
+      {
+        "amount": "1/2 cup (115 g)",
+        "item": "mascarpone",
+        "note": "softened slightly"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "honey",
+        "note": "for the cream"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "vanilla extract",
+        "note": "for the cream"
+      },
+      {
+        "amount": "zest of 1/2",
+        "item": "lemon"
+      },
+      {
+        "amount": "1 tiny pinch",
+        "item": "salt",
+        "note": "for the cream"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "walnuts"
+      },
+      {
+        "amount": "as needed",
+        "item": "fresh mint",
+        "note": "torn, for serving"
+      },
+      {
+        "amount": "as needed",
+        "item": "flaky sea salt",
+        "note": "for serving"
+      },
+      {
+        "amount": "as needed",
+        "item": "extra honey",
+        "note": "for serving"
+      }
+    ],
+    "steps": [
+      "Toast 1/2 cup walnuts at 350°F for 8–10 minutes, then cool and roughly chop.",
+      "Let 1/2 cup mascarpone soften slightly. Fold in 1 cup Greek yogurt in three additions, then stir in 2 tbsp honey, 1 tsp vanilla, the lemon zest, and a tiny pinch of salt. Chill until serving.",
+      "Heat the smoker to 180–225°F. Brush the peach halves with 1 tbsp melted butter and arrange cut-side up.",
+      "Smoke the peaches for 20–30 minutes, until lightly smoky and just beginning to soften.",
+      "Stir together 2 tbsp honey, the remaining 1 tbsp melted butter, 1 tsp vanilla, 1/2 tsp cinnamon, and a pinch of kosher salt. Brush the smoked peaches with the glaze.",
+      "Finish on a 450–500°F grill for 2–3 minutes cut-side down, then flip for 1–2 minutes. Alternatively, broil cut-side up for 2–4 minutes, watching constantly.",
+      "Spoon the cold yogurt-mascarpone cream onto plates. Add the warm peaches and their juices, then finish with toasted walnuts, torn mint, extra honey, and flaky sea salt."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-07-10",
+        "summary": "Archived the original honey-roasted peach dessert from Archie’s Cooking Channel."
+      },
+      {
+        "version": 2,
+        "date": "2026-07-10",
+        "summary": "Revised for the smoker: smoke the butter-brushed peaches first, glaze afterward, then finish over very high heat or under the broiler."
+      },
+      {
+        "version": 3,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 4 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "quesabirria-tacos",
+    "title": "Quesabirria Tacos",
+    "summary": "Crisp chile-stained tortillas packed with soft birria and molten Oaxaca cheese.",
+    "image": null,
+    "imageAlt": "Crispy quesabirria tacos with consommé",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "beef",
+      "stovetop",
+      "slow cooked"
+    ],
+    "rating": 5,
+    "ratingNote": "9/10 — make the meat softer next time.",
+    "notes": [
+      "Braise until the chuck yields with almost no pressure, not merely until sliceable."
+    ],
+    "servings": "6",
+    "prepMinutes": 35,
+    "cookMinutes": 210,
+    "ingredients": [
+      {
+        "amount": "3 lb",
+        "item": "beef chuck roast, large chunks"
+      },
+      {
+        "amount": "4",
+        "item": "dried guajillo chiles"
+      },
+      {
+        "amount": "2",
+        "item": "dried ancho chiles"
+      },
+      {
+        "amount": "1",
+        "item": "chipotle in adobo"
+      },
+      {
+        "amount": "1",
+        "item": "white onion, divided"
+      },
+      {
+        "amount": "5 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "3 cups",
+        "item": "beef stock"
+      },
+      {
+        "amount": "1 tsp each",
+        "item": "cumin, oregano, and cinnamon"
+      },
+      {
+        "amount": "16",
+        "item": "corn tortillas"
+      },
+      {
+        "amount": "12 oz",
+        "item": "Oaxaca cheese, shredded"
+      }
+    ],
+    "steps": [
+      "Toast 4 guajillos and 2 anchos briefly, then soak in hot water for 15 minutes.",
+      "Blend the softened chiles with 1 chipotle, half the onion, 5 garlic cloves, 1 tsp each cumin, oregano, and cinnamon, and 1 cup beef stock.",
+      "Salt and sear 3 lb chuck. Add the chile sauce and remaining 2 cups beef stock; cover and braise at 325°F for 3–4 hours, until the beef collapses under a fork.",
+      "Shred the beef and skim the red fat from the consommé. Dip 16 tortillas lightly in that fat.",
+      "Griddle each tortilla with shredded beef, 12 oz Oaxaca cheese divided among them, and chopped onion. Fold and crisp both sides; serve with consommé."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported; extended braise target to address the user's softer-meat note."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from 4.5 to 5 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "breakfast-sandwich",
+    "title": "The 10/10 Breakfast Sandwich",
+    "summary": "Sausage, egg, melty cheese, and a crisp hash brown on a toasted English muffin.",
+    "image": null,
+    "imageAlt": "Sausage egg and hash brown breakfast sandwich",
+    "tags": [
+      "breakfast",
+      "american",
+      "stovetop",
+      "quick",
+      "sausage",
+      "family favorite"
+    ],
+    "rating": 6,
+    "ratingNote": "10/10. No notes. This one works.",
+    "notes": [
+      "Press the sausage patty wider than the muffin; it shrinks as it cooks."
+    ],
+    "servings": "4 sandwiches",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "4",
+        "item": "English muffins, split"
+      },
+      {
+        "amount": "12 oz",
+        "item": "breakfast sausage"
+      },
+      {
+        "amount": "4",
+        "item": "frozen hash brown patties"
+      },
+      {
+        "amount": "4",
+        "item": "large eggs"
+      },
+      {
+        "amount": "4 slices",
+        "item": "American or cheddar cheese"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "butter"
+      },
+      {
+        "amount": "to taste",
+        "item": "salt, pepper, and hot sauce"
+      }
+    ],
+    "steps": [
+      "Bake or air-fry 4 hash brown patties until deeply crisp according to the package directions.",
+      "Shape 12 oz breakfast sausage into 4 wide, thin patties. Brown in a skillet over medium-high heat for 3–4 minutes per side.",
+      "Melt 1 tbsp butter in the skillet and fry 4 eggs, breaking the yolks so each egg fits the sandwich. Season with salt and pepper.",
+      "Toast 4 split English muffins with the remaining 1 tbsp butter.",
+      "Stack each muffin with sausage, 1 cheese slice, 1 egg, and 1 hash brown. Add hot sauce and close."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior chat; rated 10/10."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from 5 to 6 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "korean-fried-chicken",
+    "title": "Korean Sesame Fried Chicken",
+    "summary": "Shatter-crisp chicken tossed in a sticky, spicy-sweet sesame glaze.",
+    "image": null,
+    "imageAlt": "Crispy Korean sesame fried chicken",
+    "tags": [
+      "lunch",
+      "dinner",
+      "korean",
+      "asian",
+      "chicken",
+      "fried",
+      "family favorite"
+    ],
+    "rating": 5,
+    "ratingNote": "10/10 — fried chicken remains undefeated.",
+    "notes": [
+      "Sauce only at the last second so the crust stays crisp."
+    ],
+    "servings": "4",
+    "prepMinutes": 25,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "2 lb",
+        "item": "boneless chicken thighs, 1-inch pieces"
+      },
+      {
+        "amount": "1 cup",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "1 cup",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1/3 cup",
+        "item": "gochujang"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "honey"
+      },
+      {
+        "amount": "2 tbsp each",
+        "item": "soy sauce and rice vinegar"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "toasted sesame oil"
+      },
+      {
+        "amount": "for frying",
+        "item": "neutral oil"
+      }
+    ],
+    "steps": [
+      "Marinate chicken thighs in buttermilk and 1 tsp salt for at least 20 minutes.",
+      "Whisk 1 cup cornstarch, 1/2 cup flour, and 1 tsp salt. Dredge the chicken firmly, pressing on shaggy bits of coating.",
+      "Fry in 350°F neutral oil in batches for 4–5 minutes, then drain on a rack. Fry a second time at 375°F for 90 seconds.",
+      "Simmer 1/3 cup gochujang, 1/4 cup honey, 2 tbsp soy sauce, 2 tbsp rice vinegar, and 1 tbsp sesame oil for 2 minutes.",
+      "Toss the double-fried chicken lightly with the glaze and finish with sesame seeds and scallions."
+    ],
+    "revisions": []
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cranberry-walnut-muffins",
+    "title": "Cranberry Walnut Muffins",
+    "summary": "Tender breakfast muffins with tart cranberries, toasted walnuts, and orange.",
+    "image": null,
+    "imageAlt": "Cranberry walnut muffins",
+    "tags": [
+      "breakfast",
+      "dessert",
+      "american",
+      "baking",
+      "oven",
+      "fruit"
+    ],
+    "rating": 3,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Coarsely chop the cranberries so they distribute without turning the batter pink."
+    ],
+    "servings": "12 muffins",
+    "prepMinutes": 15,
+    "cookMinutes": 22,
+    "ingredients": [
+      {
+        "amount": "2 cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1 cup",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "1",
+        "item": "large egg"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "melted butter"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "fresh cranberries, chopped"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "toasted walnuts"
+      },
+      {
+        "amount": "1",
+        "item": "orange, zested"
+      }
+    ],
+    "steps": [
+      "Whisk 2 cups flour, 3/4 cup sugar, 2 tsp baking powder, and 1/2 tsp salt.",
+      "Whisk 1 cup buttermilk, 1 egg, 1/2 cup melted butter, and the zest of 1 orange.",
+      "Fold wet into dry, then fold in 1 1/2 cups cranberries and 3/4 cup walnuts.",
+      "Divide among 12 muffin cups and bake at 375°F for 19–22 minutes."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior baking chats; official rating still needed."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 3 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "english-muffins",
+    "title": "Thomas-Style English Muffins",
+    "summary": "Griddled English muffins with a moist crumb and the craggy interior needed for butter pockets.",
+    "image": null,
+    "imageAlt": "Fork-split English muffins",
+    "tags": [
+      "breakfast",
+      "american",
+      "bread",
+      "stovetop",
+      "baking",
+      "make ahead"
+    ],
+    "rating": 0.5,
+    "ratingNote": "A recurring project from prior chats — ready for the definitive rating.",
+    "notes": [
+      "Fork-split; never knife-slice. The ragged interior is the point."
+    ],
+    "servings": "10 muffins",
+    "prepMinutes": 30,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "3 1/2 cups (420 g)",
+        "item": "bread flour"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "instant yeast"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1 1/2 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1 1/3 cups",
+        "item": "warm milk"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "soft butter"
+      },
+      {
+        "amount": "for dusting",
+        "item": "cornmeal"
+      }
+    ],
+    "steps": [
+      "Mix 3 1/2 cups bread flour, 2 tsp yeast, 1 tbsp sugar, and 1 1/2 tsp salt. Add 1 1/3 cups milk and 2 tbsp butter; knead until elastic and tacky.",
+      "Rise until doubled, 60–90 minutes. Divide into 10 balls, flatten to 3/4 inch, and coat both sides with cornmeal.",
+      "Proof 35–45 minutes, then griddle covered over low heat for 7–9 minutes per side.",
+      "Cool completely and fork-split around the edge."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from the recurring Thomas-style English muffin project."
+      },
+      {
+        "version": 2,
+        "date": "2026-08-17",
+        "summary": "Changed rating from unrated to 0.5 stars."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "alfredo",
+    "title": "Silky Weeknight Alfredo",
+    "summary": "Glossy Parmesan cream sauce that clings to pasta without turning into paste.",
+    "image": null,
+    "imageAlt": "Fettuccine Alfredo",
+    "tags": [
+      "lunch",
+      "dinner",
+      "italian american",
+      "pasta",
+      "stovetop",
+      "quick"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Reserve pasta water before draining. It is the adjustment knob."
+    ],
+    "servings": "4",
+    "prepMinutes": 5,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "12 oz",
+        "item": "fettuccine"
+      },
+      {
+        "amount": "4 tbsp",
+        "item": "butter"
+      },
+      {
+        "amount": "1 cup",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "Parmigiano-Reggiano, finely grated"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "black pepper"
+      },
+      {
+        "amount": "to taste",
+        "item": "kosher salt"
+      }
+    ],
+    "steps": [
+      "Boil 12 oz fettuccine in well-salted water until just shy of al dente; reserve 1 cup pasta water.",
+      "Melt 4 tbsp butter with 1 cup cream and 1/2 tsp black pepper; simmer gently for 2 minutes.",
+      "Add the pasta and 1 1/2 cups Parmesan in handfuls, tossing constantly off the heat.",
+      "Loosen with reserved pasta water until glossy and flowing. Serve immediately."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior cooking chats; official rating still needed."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "apple-carrot-pancakes",
+    "title": "Apple Carrot Pancakes",
+    "summary": "Soft cinnamon pancakes with grated apple and carrot tucked into the batter.",
+    "image": null,
+    "imageAlt": "Apple carrot pancakes",
+    "tags": [
+      "breakfast",
+      "american",
+      "stovetop",
+      "kid friendly",
+      "fruit",
+      "vegetables"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — nearly as good as the original pancakes.",
+    "notes": [
+      "Squeeze only the carrot if it is especially wet; keep the apple juice in the batter."
+    ],
+    "servings": "4",
+    "prepMinutes": 15,
+    "cookMinutes": 15,
+    "ingredients": [
+      {
+        "amount": "1 1/2 cups",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "brown sugar"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "cinnamon"
+      },
+      {
+        "amount": "1 1/4 cups",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "1",
+        "item": "large egg"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "melted butter"
+      },
+      {
+        "amount": "1/2 cup each",
+        "item": "finely grated apple and carrot"
+      }
+    ],
+    "steps": [
+      "Whisk 1 1/2 cups flour, 2 tbsp brown sugar, 2 tsp baking powder, 1 tsp cinnamon, and a pinch of salt.",
+      "Whisk 1 1/4 cups buttermilk, 1 egg, and 3 tbsp melted butter separately.",
+      "Fold the wet mixture, 1/2 cup grated apple, and 1/2 cup grated carrot into the dry ingredients just until combined.",
+      "Cook 1/3-cup portions on a buttered griddle over medium-low heat for 2–3 minutes per side.",
+      "Serve warm with maple syrup or apple butter."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 9/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "battered-fries",
+    "title": "Shatter-Crisp Battered Fries",
+    "summary": "Extra-crunchy battered fries: fussy, undeniably great, and worth it.",
+    "image": null,
+    "imageAlt": "Basket of crispy battered french fries",
+    "tags": [
+      "lunch",
+      "dinner",
+      "american",
+      "potatoes",
+      "side",
+      "fried",
+      "project"
+    ],
+    "rating": 5,
+    "ratingNote": "10/10 — hard, but spectacular.",
+    "notes": [
+      "These are a project recipe. Do not crowd the oil."
+    ],
+    "servings": "4",
+    "prepMinutes": 40,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "2 lb",
+        "item": "russet potatoes"
+      },
+      {
+        "amount": "1 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "baking powder"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "kosher salt",
+        "note": "plus more to finish"
+      },
+      {
+        "amount": "1 cup",
+        "item": "ice-cold lager or sparkling water"
+      },
+      {
+        "amount": "for frying",
+        "item": "peanut or neutral oil"
+      }
+    ],
+    "steps": [
+      "Cut 2 lb russet potatoes into 3/8-inch fries, rinse until the water runs clear, and dry completely.",
+      "Par-fry the potatoes in 325°F oil for 4–5 minutes. Drain on a rack and cool for at least 15 minutes.",
+      "Whisk 1 cup flour, 1/2 cup cornstarch, 1 tsp baking powder, and 1 tsp salt. Whisk in 1 cup ice-cold lager just before frying.",
+      "Dip the cooled fries in batter, let excess drip away, and fry in small batches at 375°F until craggy and golden.",
+      "Drain on a rack, salt immediately, and serve before the crunch has time to fade."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 10/10 rating and difficulty note."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "carne-asada-tacos",
+    "title": "Carne Asada Tacos",
+    "summary": "Charred citrus-garlic steak, warm corn tortillas, onion, cilantro, and salsa.",
+    "image": null,
+    "imageAlt": "Carne asada tacos",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "steak",
+      "beef",
+      "grill",
+      "stovetop"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — pair with a healthy side next time.",
+    "notes": [
+      "A crisp cabbage or cucumber side keeps the meal balanced without slowing it down."
+    ],
+    "servings": "4",
+    "prepMinutes": 25,
+    "cookMinutes": 12,
+    "ingredients": [
+      {
+        "amount": "1 1/2 lb",
+        "item": "skirt or flap steak"
+      },
+      {
+        "amount": "2",
+        "item": "limes, juiced"
+      },
+      {
+        "amount": "1",
+        "item": "orange, juiced"
+      },
+      {
+        "amount": "4 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "soy sauce"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "ground cumin"
+      },
+      {
+        "amount": "12",
+        "item": "corn tortillas"
+      },
+      {
+        "amount": "for serving",
+        "item": "onion, cilantro, salsa, and lime"
+      }
+    ],
+    "steps": [
+      "Marinate 1 1/2 lb steak with the juice of 2 limes and 1 orange, 4 garlic cloves, 2 tbsp soy sauce, and 1 tsp cumin for 30 minutes to 4 hours.",
+      "Pat the steak lightly dry and grill or sear over very high heat for 3–5 minutes per side.",
+      "Rest 8 minutes, then slice against the grain and chop into bite-size pieces.",
+      "Serve in 12 warm tortillas with onion, cilantro, salsa, and lime."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 9/10 rating and healthy-side note."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chicken-cacciatore",
+    "title": "Rustic Chicken Cacciatore",
+    "summary": "Chicken thighs braised with tomatoes, peppers, mushrooms, wine, and herbs.",
+    "image": null,
+    "imageAlt": "Chicken cacciatore",
+    "tags": [
+      "dinner",
+      "italian",
+      "chicken",
+      "stovetop",
+      "braise",
+      "one pan"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Bone-in thighs stay juicy through the braise."
+    ],
+    "servings": "6",
+    "prepMinutes": 20,
+    "cookMinutes": 55,
+    "ingredients": [
+      {
+        "amount": "3 lb",
+        "item": "bone-in chicken thighs"
+      },
+      {
+        "amount": "1",
+        "item": "onion, sliced"
+      },
+      {
+        "amount": "1",
+        "item": "red bell pepper, sliced"
+      },
+      {
+        "amount": "8 oz",
+        "item": "mushrooms, sliced"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "dry red wine"
+      },
+      {
+        "amount": "1 can (28 oz)",
+        "item": "crushed tomatoes"
+      },
+      {
+        "amount": "1 tsp each",
+        "item": "oregano and thyme"
+      }
+    ],
+    "steps": [
+      "Season and deeply brown 3 lb chicken thighs in a large skillet; remove.",
+      "Cook 1 onion, 1 bell pepper, and 8 oz mushrooms for 8 minutes. Add 3 garlic cloves for 30 seconds.",
+      "Deglaze with 1/2 cup red wine, then add 1 can tomatoes and 1 tsp each oregano and thyme.",
+      "Return the chicken skin-side up, cover partially, and simmer 35–45 minutes until tender."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior cooking chats; official rating still needed."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chicken-parmesan",
+    "title": "Crispy Chicken Parmesan",
+    "summary": "Thin crisp chicken cutlets, bright marinara, mozzarella, and Parmesan without a soggy crust.",
+    "image": null,
+    "imageAlt": "Chicken Parmesan",
+    "tags": [
+      "dinner",
+      "italian american",
+      "chicken",
+      "fried",
+      "oven",
+      "comfort food"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Sauce around and under the chicken; keep most of the top crust exposed."
+    ],
+    "servings": "4",
+    "prepMinutes": 25,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "2",
+        "item": "chicken breasts, split into 4 cutlets"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2",
+        "item": "eggs"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "panko"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "Parmesan, grated"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "marinara"
+      },
+      {
+        "amount": "8 oz",
+        "item": "low-moisture mozzarella"
+      }
+    ],
+    "steps": [
+      "Pound 4 chicken cutlets thin and season. Dredge in 1/2 cup flour, 2 beaten eggs, then 1 1/2 cups panko mixed with 1/2 cup Parmesan.",
+      "Shallow-fry until golden, 3–4 minutes per side, and drain on a rack.",
+      "Spoon 1 1/2 cups marinara into a baking dish, set chicken on top, and add 8 oz mozzarella mostly down the center.",
+      "Broil until the cheese bubbles while the edges remain crisp."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior chicken Parmesan chat."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chicken-shawarma",
+    "title": "Fast Chicken Shawarma Pitas",
+    "summary": "A 10-minute rotisserie-chicken shawarma with lemony yogurt and crunchy vegetables.",
+    "image": null,
+    "imageAlt": "Chicken shawarma pita",
+    "tags": [
+      "lunch",
+      "dinner",
+      "lebanese",
+      "middle eastern",
+      "chicken",
+      "stovetop",
+      "quick"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — a high-return weeknight dinner.",
+    "notes": [
+      "Rotisserie chicken keeps this genuinely fast."
+    ],
+    "servings": "4",
+    "prepMinutes": 10,
+    "cookMinutes": 8,
+    "ingredients": [
+      {
+        "amount": "3 cups",
+        "item": "shredded rotisserie chicken"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "ground cumin"
+      },
+      {
+        "amount": "1 tsp each",
+        "item": "paprika, coriander, and garlic powder"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "cinnamon"
+      },
+      {
+        "amount": "1",
+        "item": "lemon"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "Greek yogurt"
+      },
+      {
+        "amount": "4",
+        "item": "pitas"
+      },
+      {
+        "amount": "for serving",
+        "item": "cucumber, tomato, red onion, and parsley"
+      }
+    ],
+    "steps": [
+      "Warm 1 tbsp olive oil in a skillet. Add 2 tsp cumin, 1 tsp each paprika, coriander, and garlic powder, and 1/4 tsp cinnamon for 30 seconds.",
+      "Add 3 cups rotisserie chicken, the juice of half a lemon, and 2 tbsp water. Toss over medium-high heat until browned at the edges.",
+      "Stir 3/4 cup Greek yogurt with the remaining half-lemon juice and a pinch of salt.",
+      "Warm 4 pitas, then fill with shawarma chicken, cucumber, tomato, red onion, and parsley.",
+      "Spoon in the lemon yogurt and serve while the chicken is hot."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from the 10-minute shawarma workflow with the user's 9/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chicken-tikka-masala",
+    "title": "Weeknight Chicken Tikka Masala",
+    "summary": "Charred yogurt-spiced chicken in a tomato cream sauce built for a weeknight.",
+    "image": null,
+    "imageAlt": "Chicken tikka masala",
+    "tags": [
+      "lunch",
+      "dinner",
+      "indian",
+      "chicken",
+      "stovetop",
+      "oven"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Use tikka paste, not a jar of finished tikka sauce, when following this version."
+    ],
+    "servings": "6",
+    "prepMinutes": 25,
+    "cookMinutes": 35,
+    "ingredients": [
+      {
+        "amount": "2 lb",
+        "item": "boneless chicken thighs"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "Greek yogurt"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "tikka masala paste"
+      },
+      {
+        "amount": "1",
+        "item": "onion, diced"
+      },
+      {
+        "amount": "1 can (28 oz)",
+        "item": "crushed tomatoes"
+      },
+      {
+        "amount": "1 cup",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "garam masala"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "butter"
+      }
+    ],
+    "steps": [
+      "Coat 2 lb chicken in 3/4 cup yogurt and 2 tbsp tikka paste. Broil on a rack until charred and nearly cooked, 10–14 minutes.",
+      "Cook 1 diced onion in 2 tbsp butter for 8 minutes. Stir in the remaining 1 tbsp tikka paste and 1 tbsp garam masala.",
+      "Add 1 can crushed tomatoes and simmer 15 minutes; blend smooth if desired.",
+      "Stir in 1 cup cream and the broiled chicken. Simmer 5–8 minutes and serve with rice."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior cooking chats with the paste-versus-sauce distinction preserved."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chimichurri",
+    "title": "Bright Green Chimichurri",
+    "summary": "Parsley, oregano, garlic, vinegar, and chile—the 10/10 sauce for steak.",
+    "image": null,
+    "imageAlt": "Bowl of green chimichurri sauce",
+    "tags": [
+      "lunch",
+      "dinner",
+      "argentinian",
+      "sauce",
+      "steak",
+      "quick",
+      "no cook"
+    ],
+    "rating": 5,
+    "ratingNote": "10/10 — keep this close to the steak.",
+    "notes": [
+      "Hand-chop the herbs; a blender can turn this muddy and bitter."
+    ],
+    "servings": "1 cup",
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "ingredients": [
+      {
+        "amount": "1 packed cup",
+        "item": "flat-leaf parsley, finely chopped"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "fresh oregano, finely chopped"
+      },
+      {
+        "amount": "4 cloves",
+        "item": "garlic, minced"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "red-wine vinegar"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "red-pepper flakes"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "extra-virgin olive oil"
+      },
+      {
+        "amount": "3/4 tsp",
+        "item": "kosher salt"
+      }
+    ],
+    "steps": [
+      "Combine 1 packed cup chopped parsley, 2 tbsp chopped oregano, 4 minced garlic cloves, 2 tbsp red-wine vinegar, 1/2 tsp red-pepper flakes, and 3/4 tsp kosher salt.",
+      "Stir in 1/2 cup olive oil; do not blend.",
+      "Rest for at least 15 minutes, then taste for vinegar and salt.",
+      "Spoon over sliced steak or roasted vegetables. Refrigerate leftovers for up to 4 days."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 10/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "creamy-poblano-enchiladas",
+    "title": "Creamy Poblano Chicken Enchiladas",
+    "summary": "Roasted poblano cream sauce, seasoned chicken, and bubbling cheese.",
+    "image": null,
+    "imageAlt": "Creamy poblano chicken enchiladas",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "chicken",
+      "oven",
+      "comfort food"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — delicious; the spice mix could be more flavorful.",
+    "notes": [
+      "The current seasoning is intentionally stronger than the first version."
+    ],
+    "servings": "6",
+    "prepMinutes": 30,
+    "cookMinutes": 30,
+    "ingredients": [
+      {
+        "amount": "3",
+        "item": "poblano peppers"
+      },
+      {
+        "amount": "2 cups",
+        "item": "shredded cooked chicken"
+      },
+      {
+        "amount": "12",
+        "item": "corn tortillas"
+      },
+      {
+        "amount": "2 cups",
+        "item": "Monterey Jack, shredded"
+      },
+      {
+        "amount": "1 cup",
+        "item": "Mexican crema or sour cream"
+      },
+      {
+        "amount": "1 cup",
+        "item": "chicken stock"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "ground cumin"
+      },
+      {
+        "amount": "1 tsp each",
+        "item": "Mexican oregano and coriander"
+      },
+      {
+        "amount": "1",
+        "item": "lime"
+      }
+    ],
+    "steps": [
+      "Broil 3 poblanos until blackened all over. Steam 10 minutes, peel, seed, and roughly chop.",
+      "Blend the 3 roasted poblanos with 1 cup crema, 1 cup chicken stock, 3 garlic cloves, 2 tsp cumin, 1 tsp oregano, 1 tsp coriander, the juice of 1 lime, and salt.",
+      "Toss 2 cups shredded chicken with 1/2 cup poblano sauce and 1 cup Monterey Jack.",
+      "Soften 12 tortillas, divide in the chicken filling, roll, and arrange seam-side down over a thin layer of sauce in a 9x13-inch dish.",
+      "Cover with the remaining sauce and 1 cup Monterey Jack. Bake at 400°F for 20–25 minutes until bubbling and browned."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported; strengthened seasoning in response to the 9/10 tasting note."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dutch-baby",
+    "title": "Cast-Iron Dutch Baby",
+    "summary": "A dramatic, custardy oven pancake with crisp, towering edges.",
+    "image": null,
+    "imageAlt": "Puffed Dutch baby pancake in a cast iron pan",
+    "tags": [
+      "breakfast",
+      "dessert",
+      "german",
+      "oven",
+      "one pan",
+      "sweet"
+    ],
+    "rating": 3.5,
+    "ratingNote": "7/10 — fun and impressive, but regular pancakes still win.",
+    "notes": [
+      "The pan and butter both need to be genuinely hot for the dramatic puff."
+    ],
+    "servings": "4",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "3",
+        "item": "large eggs"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "whole milk"
+      },
+      {
+        "amount": "3/4 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "sugar"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "vanilla"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "salt"
+      },
+      {
+        "amount": "4 tbsp",
+        "item": "butter"
+      },
+      {
+        "amount": "for serving",
+        "item": "lemon and powdered sugar"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F with a 10-inch cast-iron skillet inside.",
+      "Blend 3 eggs, 3/4 cup milk, 3/4 cup flour, 2 tbsp sugar, 1 tsp vanilla, and 1/4 tsp salt until smooth.",
+      "Carefully add 4 tbsp butter to the hot skillet, swirling until melted and foamy.",
+      "Pour in the batter and bake without opening the oven for 18–20 minutes.",
+      "Finish with lemon juice and powdered sugar; serve before the puff falls."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 7/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "garlic-soy-green-beans",
+    "title": "Garlic-Soy Green Beans",
+    "summary": "Blistered green beans with garlic, soy, sesame, and a bright splash of rice vinegar.",
+    "image": null,
+    "imageAlt": "Garlic soy green beans",
+    "tags": [
+      "lunch",
+      "dinner",
+      "asian",
+      "vegetables",
+      "side",
+      "stovetop",
+      "quick"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Use a large hot pan so the beans blister instead of steam."
+    ],
+    "servings": "4",
+    "prepMinutes": 8,
+    "cookMinutes": 10,
+    "ingredients": [
+      {
+        "amount": "1 lb",
+        "item": "green beans, trimmed"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "neutral oil"
+      },
+      {
+        "amount": "4 cloves",
+        "item": "garlic, sliced"
+      },
+      {
+        "amount": "1 1/2 tbsp",
+        "item": "soy sauce"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "rice vinegar"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "sesame oil"
+      }
+    ],
+    "steps": [
+      "Blister 1 lb green beans in 1 tbsp neutral oil over high heat for 6–8 minutes.",
+      "Add 4 sliced garlic cloves and cook 30 seconds.",
+      "Toss with 1 1/2 tbsp soy sauce, 1 tsp rice vinegar, and 1 tsp sesame oil for 30 seconds; serve hot."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior garlic-soy green bean chat."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "honey-dijon-salmon",
+    "title": "Air-Fryer Honey Dijon Salmon",
+    "summary": "A fast salmon dinner with a tangy honey-Dijon glaze and caramelized edges.",
+    "image": null,
+    "imageAlt": "Honey Dijon salmon",
+    "tags": [
+      "lunch",
+      "dinner",
+      "american",
+      "salmon",
+      "seafood",
+      "air fryer",
+      "quick"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Pull at 125–130°F for a moist center; carryover heat finishes the rest."
+    ],
+    "servings": "4",
+    "prepMinutes": 8,
+    "cookMinutes": 10,
+    "ingredients": [
+      {
+        "amount": "4",
+        "item": "salmon fillets, 5–6 oz each"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "Dijon mustard"
+      },
+      {
+        "amount": "1 1/2 tbsp",
+        "item": "honey"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "soy sauce"
+      },
+      {
+        "amount": "1",
+        "item": "garlic clove, grated"
+      }
+    ],
+    "steps": [
+      "Heat the air fryer to 400°F and pat 4 salmon fillets dry.",
+      "Mix 2 tbsp Dijon, 1 1/2 tbsp honey, 1 tbsp olive oil, 1 tsp soy sauce, and 1 grated garlic clove.",
+      "Season the salmon and brush generously with glaze.",
+      "Air-fry skin-side down for 7–10 minutes, until the thickest part reaches 125–130°F."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior air-fryer honey-Dijon salmon chat."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "jalapeno-poppers",
+    "title": "Crispy Jalapeño Poppers",
+    "summary": "Roasted jalapeños stuffed with sharp cheddar cream cheese under a crunchy bacon-panko cap.",
+    "image": null,
+    "imageAlt": "Tray of jalapeño poppers",
+    "tags": [
+      "lunch",
+      "dinner",
+      "american",
+      "mexican inspired",
+      "appetizer",
+      "oven",
+      "quick"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "Removing membranes matters more than removing every seed."
+    ],
+    "servings": "16 halves",
+    "prepMinutes": 20,
+    "cookMinutes": 18,
+    "ingredients": [
+      {
+        "amount": "8",
+        "item": "jalapeños, halved and seeded"
+      },
+      {
+        "amount": "8 oz",
+        "item": "cream cheese, softened"
+      },
+      {
+        "amount": "1 cup",
+        "item": "sharp cheddar, shredded"
+      },
+      {
+        "amount": "3 slices",
+        "item": "bacon, cooked and crumbled"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "panko"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "melted butter"
+      }
+    ],
+    "steps": [
+      "Mix 8 oz cream cheese, 1 cup cheddar, and 3 crumbled bacon slices.",
+      "Fill 16 jalapeño halves with the cheese mixture.",
+      "Mix 1/2 cup panko with 1 tbsp melted butter and press over the filling.",
+      "Bake at 425°F for 15–18 minutes, until browned and tender-crisp."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior jalapeño popper chat."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "jambalaya",
+    "title": "Chicken & Andouille Jambalaya",
+    "summary": "Smoky one-pot rice with chicken, andouille, peppers, celery, tomato, and Cajun spice.",
+    "image": null,
+    "imageAlt": "Chicken and andouille jambalaya",
+    "tags": [
+      "lunch",
+      "dinner",
+      "cajun",
+      "american",
+      "chicken",
+      "sausage",
+      "rice",
+      "one pot"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from the shrimp-to-andouille version — ready for a rating.",
+    "notes": [
+      "This is the andouille version, not the shrimp version."
+    ],
+    "servings": "6",
+    "prepMinutes": 20,
+    "cookMinutes": 45,
+    "ingredients": [
+      {
+        "amount": "12 oz",
+        "item": "andouille sausage, sliced"
+      },
+      {
+        "amount": "1 lb",
+        "item": "chicken thighs, diced"
+      },
+      {
+        "amount": "1 each",
+        "item": "onion, bell pepper, and 2 celery stalks, diced"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "1 1/2 cups",
+        "item": "long-grain rice"
+      },
+      {
+        "amount": "1 can (14 oz)",
+        "item": "diced tomatoes"
+      },
+      {
+        "amount": "3 cups",
+        "item": "chicken stock"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "Cajun seasoning"
+      }
+    ],
+    "steps": [
+      "Brown 12 oz andouille and 1 lb chicken in a Dutch oven; remove.",
+      "Cook the diced onion, pepper, and 2 celery stalks for 7 minutes. Add 3 garlic cloves and 2 tbsp Cajun seasoning.",
+      "Stir in 1 1/2 cups rice, 1 can tomatoes, 3 cups stock, chicken, and sausage.",
+      "Cover and simmer on low for 22–25 minutes. Rest 10 minutes before fluffing."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with andouille in place of shrimp."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lava-cakes",
+    "title": "Ganache-Center Lava Cakes",
+    "summary": "Dark chocolate cakes with a foolproof molten ganache center.",
+    "image": null,
+    "imageAlt": "Chocolate lava cake with molten center",
+    "tags": [
+      "dessert",
+      "french",
+      "chocolate",
+      "oven",
+      "date night",
+      "family favorite"
+    ],
+    "rating": 5,
+    "ratingNote": "10/10 — ganache makes the center reliably molten.",
+    "notes": [
+      "Freeze the ganache centers so timing is much less fragile."
+    ],
+    "servings": "4",
+    "prepMinutes": 25,
+    "cookMinutes": 12,
+    "ingredients": [
+      {
+        "amount": "4 oz",
+        "item": "dark chocolate, chopped"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "butter"
+      },
+      {
+        "amount": "2",
+        "item": "large eggs"
+      },
+      {
+        "amount": "2",
+        "item": "egg yolks"
+      },
+      {
+        "amount": "1/3 cup",
+        "item": "sugar"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2 oz",
+        "item": "dark chocolate for ganache"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "heavy cream"
+      }
+    ],
+    "steps": [
+      "Pour 1/4 cup hot cream over 2 oz chocolate; stir smooth, divide into 4 nuggets, and freeze until firm.",
+      "Butter and cocoa four 6-oz ramekins. Heat the oven to 425°F.",
+      "Melt 4 oz dark chocolate with 1/2 cup butter. Whisk 2 eggs, 2 yolks, and 1/3 cup sugar until slightly thickened, then whisk in the chocolate.",
+      "Fold in 1/4 cup flour and 1/4 tsp salt. Divide half among the ramekins, add one frozen ganache nugget each, and cover with remaining batter.",
+      "Bake 10–12 minutes until the edges are set but centers jiggle. Rest 1 minute, invert, and serve."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 10/10 ganache-center rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lentil-soup",
+    "title": "Sopita de Lentejas",
+    "summary": "Tomato-rich Mexican lentil soup with carrots, cumin, and just enough spinach.",
+    "image": null,
+    "imageAlt": "Mexican lentil soup",
+    "tags": [
+      "lunch",
+      "dinner",
+      "mexican",
+      "soup",
+      "vegetarian",
+      "stovetop",
+      "one pot"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9/10 — use less spinach than the original version.",
+    "notes": [
+      "The spinach has been reduced to two loose cups."
+    ],
+    "servings": "6",
+    "prepMinutes": 15,
+    "cookMinutes": 40,
+    "ingredients": [
+      {
+        "amount": "1 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "1",
+        "item": "yellow onion, diced"
+      },
+      {
+        "amount": "2",
+        "item": "carrots, diced"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "ground cumin"
+      },
+      {
+        "amount": "1 cup",
+        "item": "brown lentils"
+      },
+      {
+        "amount": "1 can (14 oz)",
+        "item": "fire-roasted tomatoes"
+      },
+      {
+        "amount": "5 cups",
+        "item": "vegetable or chicken stock"
+      },
+      {
+        "amount": "2 cups",
+        "item": "baby spinach"
+      },
+      {
+        "amount": "1",
+        "item": "lime"
+      }
+    ],
+    "steps": [
+      "Heat 1 tbsp olive oil and cook 1 diced onion and 2 diced carrots with a pinch of salt for 7 minutes.",
+      "Add 3 minced garlic cloves and 1 tsp cumin; stir for 30 seconds.",
+      "Add 1 cup lentils, 1 can fire-roasted tomatoes, and 5 cups stock. Simmer partly covered for 30–35 minutes.",
+      "Stir in only 2 cups baby spinach and cook just until wilted.",
+      "Season with salt and the juice of 1 lime."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported and reduced spinach in response to the 9/10 tasting note."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "maple-balsamic-brussels-sprouts",
+    "title": "Maple-Balsamic Brussels Sprouts",
+    "summary": "Dark-edged roasted sprouts finished with maple, balsamic, and salty Parmesan.",
+    "image": null,
+    "imageAlt": "Maple balsamic roasted Brussels sprouts",
+    "tags": [
+      "lunch",
+      "dinner",
+      "american",
+      "vegetables",
+      "side",
+      "oven",
+      "quick"
+    ],
+    "rating": 4.5,
+    "ratingNote": "9–10/10 — the vegetable side that keeps winning.",
+    "notes": [
+      "Cut-side-down contact is the whole game."
+    ],
+    "servings": "4",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "1 1/2 lb",
+        "item": "Brussels sprouts, halved"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "maple syrup"
+      },
+      {
+        "amount": "1 1/2 tbsp",
+        "item": "balsamic vinegar"
+      },
+      {
+        "amount": "1/3 cup",
+        "item": "Parmesan, finely grated"
+      },
+      {
+        "amount": "1/4 tsp",
+        "item": "red-pepper flakes"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 450°F with a sheet pan inside.",
+      "Toss 1 1/2 lb halved Brussels sprouts with 2 tbsp olive oil and 1 tsp kosher salt.",
+      "Arrange the sprouts cut-side down on the hot pan and roast for 18–22 minutes without moving them.",
+      "Whisk 2 tbsp maple syrup with 1 1/2 tbsp balsamic and 1/4 tsp red-pepper flakes.",
+      "Toss the hot sprouts with the glaze and 1/3 cup Parmesan; roast 2 minutes more."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 9–10/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "marinara",
+    "title": "Fast Garlic Marinara",
+    "summary": "Bright tomato sauce with garlic, olive oil, and a short simmer.",
+    "image": null,
+    "imageAlt": "Pot of marinara sauce",
+    "tags": [
+      "lunch",
+      "dinner",
+      "italian",
+      "sauce",
+      "stovetop",
+      "quick",
+      "vegetarian"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "A short simmer keeps the tomato flavor alive."
+    ],
+    "servings": "3 cups",
+    "prepMinutes": 5,
+    "cookMinutes": 25,
+    "ingredients": [
+      {
+        "amount": "3 tbsp",
+        "item": "olive oil"
+      },
+      {
+        "amount": "5 cloves",
+        "item": "garlic, thinly sliced"
+      },
+      {
+        "amount": "1 can (28 oz)",
+        "item": "whole peeled tomatoes"
+      },
+      {
+        "amount": "1/2 tsp",
+        "item": "red-pepper flakes"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1 handful",
+        "item": "fresh basil"
+      }
+    ],
+    "steps": [
+      "Warm 3 tbsp olive oil and gently cook 5 sliced garlic cloves and 1/2 tsp red-pepper flakes until fragrant, not brown.",
+      "Crush in 1 can tomatoes by hand and add 1 tsp salt.",
+      "Simmer uncovered for 20–25 minutes, stirring occasionally.",
+      "Tear in 1 handful basil, taste, and stop cooking while the sauce is still bright."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior cooking chats; official rating still needed."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "micks-cheeseburgers",
+    "title": "Mick's Cheeseburgers",
+    "summary": "Thin, deeply browned burgers with melted American cheese and sharp burger sauce.",
+    "image": null,
+    "imageAlt": "Double cheeseburger",
+    "tags": [
+      "lunch",
+      "dinner",
+      "american",
+      "beef",
+      "grill",
+      "stovetop",
+      "quick"
+    ],
+    "rating": 4,
+    "ratingNote": "8/10 — a very solid burger with room to evolve.",
+    "notes": [
+      "Do not work seasoning into the meat; season the outside right before cooking."
+    ],
+    "servings": "4",
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "ingredients": [
+      {
+        "amount": "1 1/2 lb",
+        "item": "80/20 ground beef"
+      },
+      {
+        "amount": "8 slices",
+        "item": "American cheese"
+      },
+      {
+        "amount": "4",
+        "item": "potato buns"
+      },
+      {
+        "amount": "1/3 cup",
+        "item": "mayonnaise"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "ketchup"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "yellow mustard"
+      },
+      {
+        "amount": "2 tbsp",
+        "item": "minced pickles"
+      },
+      {
+        "amount": "for serving",
+        "item": "onion, lettuce, and pickles"
+      }
+    ],
+    "steps": [
+      "Divide 1 1/2 lb ground beef into 8 loose 3-oz balls. Mix 1/3 cup mayo, 2 tbsp ketchup, 1 tbsp mustard, and 2 tbsp minced pickles.",
+      "Toast 4 potato buns cut-side down on a hot griddle.",
+      "Place beef balls on the very hot griddle, season generously, and smash thin. Cook untouched for about 90 seconds.",
+      "Scrape and flip, top each patty with 1 of the 8 cheese slices, and cook 45–60 seconds more.",
+      "Stack two patties per bun with burger sauce, onion, lettuce, and pickles."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 8/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "potatoes-au-gratin",
+    "title": "Golden Potatoes au Gratin",
+    "summary": "Thin potatoes layered with garlic cream and Gruyère until bubbling and deeply bronzed.",
+    "image": null,
+    "imageAlt": "Potatoes au gratin",
+    "tags": [
+      "dinner",
+      "french",
+      "potatoes",
+      "starch",
+      "side",
+      "oven",
+      "comfort food"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for a rating.",
+    "notes": [
+      "A pinch of ancho chile is the optional Mexican hint, not a full flavor detour."
+    ],
+    "servings": "8",
+    "prepMinutes": 25,
+    "cookMinutes": 70,
+    "ingredients": [
+      {
+        "amount": "3 lb",
+        "item": "Yukon Gold potatoes, thinly sliced"
+      },
+      {
+        "amount": "2 cups",
+        "item": "heavy cream"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "2 cups",
+        "item": "Gruyère, shredded"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "Parmesan, grated"
+      },
+      {
+        "amount": "optional pinch",
+        "item": "ancho chile powder"
+      }
+    ],
+    "steps": [
+      "Simmer 2 cups cream with 3 garlic cloves, 1 tsp salt, and an optional pinch of ancho for 5 minutes.",
+      "Layer 3 lb sliced potatoes in a buttered dish with the cream and 2 cups Gruyère.",
+      "Cover and bake at 375°F for 45 minutes.",
+      "Uncover, add 1/2 cup Parmesan, and bake 20–25 minutes until browned. Rest 15 minutes."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the optional subtle Mexican hint preserved."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sous-vide-steak",
+    "title": "10/10 Sous-Vide Steak",
+    "summary": "Edge-to-edge rosy steak with a hard cast-iron crust and garlic-thyme butter.",
+    "image": null,
+    "imageAlt": "Sliced medium-rare sous vide steak",
+    "tags": [
+      "dinner",
+      "american",
+      "steak",
+      "beef",
+      "sous vide",
+      "stovetop",
+      "family favorite"
+    ],
+    "rating": 5,
+    "ratingNote": "10/10 — the reliable steak method.",
+    "notes": [
+      "Drying the surface matters more than adding more sear time."
+    ],
+    "servings": "2",
+    "prepMinutes": 10,
+    "cookMinutes": 120,
+    "ingredients": [
+      {
+        "amount": "2",
+        "item": "1 1/2-inch ribeyes or New York strips"
+      },
+      {
+        "amount": "2 tsp",
+        "item": "kosher salt"
+      },
+      {
+        "amount": "1 tsp",
+        "item": "black pepper"
+      },
+      {
+        "amount": "1 tbsp",
+        "item": "neutral oil"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "butter"
+      },
+      {
+        "amount": "3 cloves",
+        "item": "garlic, crushed"
+      },
+      {
+        "amount": "4 sprigs",
+        "item": "thyme"
+      }
+    ],
+    "steps": [
+      "Season 2 steaks with 2 tsp kosher salt and 1 tsp black pepper, bag, and sous-vide at 129°F for 1 1/2–2 1/2 hours.",
+      "Remove the steaks and dry them extremely thoroughly with paper towels.",
+      "Heat a cast-iron skillet until barely smoking, add 1 tbsp neutral oil, and sear the steaks for 45–60 seconds per side.",
+      "Add 3 tbsp butter, 3 crushed garlic cloves, and 4 thyme sprigs. Baste each steak for 30 seconds.",
+      "Rest only 3–5 minutes, slice, and spoon the browned butter over the top."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported with the user's 10/10 rating."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "spicy-sesame-chicken-sandwich",
+    "title": "Spicy Sesame Fried Chicken Sandwich",
+    "summary": "Craggy fried chicken, spicy sesame glaze, cool slaw, and pickles on a soft bun.",
+    "image": null,
+    "imageAlt": "Spicy sesame fried chicken sandwich",
+    "tags": [
+      "lunch",
+      "dinner",
+      "asian",
+      "american",
+      "chicken",
+      "fried",
+      "sandwich"
+    ],
+    "rating": null,
+    "ratingNote": "Imported from prior chat — ready for the official Mick rating.",
+    "notes": [
+      "This is the canonical example of a recipe with overlapping chicken + Asian tags."
+    ],
+    "servings": "4 sandwiches",
+    "prepMinutes": 30,
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "amount": "4",
+        "item": "boneless chicken thighs"
+      },
+      {
+        "amount": "1 cup",
+        "item": "buttermilk"
+      },
+      {
+        "amount": "1 cup",
+        "item": "all-purpose flour"
+      },
+      {
+        "amount": "1/2 cup",
+        "item": "cornstarch"
+      },
+      {
+        "amount": "1/4 cup",
+        "item": "gochujang"
+      },
+      {
+        "amount": "3 tbsp",
+        "item": "honey"
+      },
+      {
+        "amount": "1 tbsp each",
+        "item": "soy sauce and sesame oil"
+      },
+      {
+        "amount": "2 cups",
+        "item": "shredded cabbage"
+      },
+      {
+        "amount": "4",
+        "item": "brioche buns"
+      },
+      {
+        "amount": "for serving",
+        "item": "mayo and pickles"
+      }
+    ],
+    "steps": [
+      "Marinate 4 chicken thighs in 1 cup buttermilk with 1 tsp salt for 30 minutes.",
+      "Combine 1 cup flour and 1/2 cup cornstarch. Dredge each thigh, pressing the coating on firmly.",
+      "Fry the chicken at 350°F for 6–8 minutes, until crisp and 175°F inside.",
+      "Simmer 1/4 cup gochujang, 3 tbsp honey, 1 tbsp soy sauce, and 1 tbsp sesame oil. Brush over the hot chicken.",
+      "Pile the chicken onto 4 toasted brioche buns with mayo, pickles, and 2 cups shredded cabbage divided among them."
+    ],
+    "revisions": [
+      {
+        "version": 1,
+        "date": "2026-08-16",
+        "summary": "Imported from prior chat; official rating still needed."
+      }
+    ]
+  }
+]
