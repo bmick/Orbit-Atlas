@@ -7,6 +7,14 @@ async function seed(db){
  await db.query('CREATE TABLE IF NOT EXISTS breakfast_photos(id TEXT PRIMARY KEY,mime TEXT,bytes BYTEA)');
  const rows=JSON.parse(file('./recipes.json'));
  await db.query('INSERT INTO breakfast_recipes(id,data) SELECT * FROM unnest($1::text[],$2::text[]) ON CONFLICT(id) DO NOTHING',[rows.map(r=>r.id),rows.map(r=>JSON.stringify(r))]);
+ // Attach the supplied photos only if a recipe does not already have an image.
+ // The database remains authoritative for later owner edits.
+ for(const [id,image,alt] of [
+  ['micks-pancakes','/recipe-photos/micks-pancakes.webp','Stack of buttermilk pancakes with butter and maple syrup'],
+  ['apple-carrot-pancakes','/recipe-photos/apple-carrot-pancakes.webp','Golden apple carrot pancake on a cast-iron griddle']
+ ]){
+  await db.query("UPDATE breakfast_recipes SET data=jsonb_set(jsonb_set(data::jsonb,'{image}',to_jsonb($2::text)),'{imageAlt}',to_jsonb($3::text))::text WHERE id=$1 AND NOT archived AND COALESCE(data::jsonb->>'image','')=''",[id,image,alt]);
+ }
  // Archive poor performers once they have been imported. Null and missing ratings are retained.
  await db.query("UPDATE breakfast_recipes SET archived=TRUE WHERE NOT archived AND jsonb_typeof(data::jsonb->'rating')='number' AND (data::jsonb->>'rating')::numeric<=3");
 }

@@ -243,7 +243,7 @@ export default function RecipeLibrary({ initialSpanish, initialRecipes, canEdit,
   };
   const label = (s:string)=>es?mx(s):s;
   const [recipes, setRecipes] = useState(initialRecipes); const [activeTab, setActiveTab] = useState<Tab>("home"); const [query, setQuery] = useState("");
-  const [mealPlan, setMealPlan] = useState(() => buildMealPlan(initialRecipes, false)); const [selected, setSelected] = useState<Recipe | null>(null); const [editing, setEditing] = useState<Recipe | null>(null); const [pendingSave, setPendingSave] = useState<{ recipe: Recipe; suggestion: string } | null>(null); const [toast, setToast] = useState(""); const [homeSearchFocused, setHomeSearchFocused] = useState(false);
+  const [mealPlan, setMealPlan] = useState(() => buildMealPlan(initialRecipes, false)); const [selected, setSelected] = useState<Recipe | null>(null); const [editing, setEditing] = useState<Recipe | null>(null); const [pendingSave, setPendingSave] = useState<{ recipe: Recipe; suggestion: string } | null>(null); const [toast, setToast] = useState("");
   useEffect(() => {
     const syncRecipeFromUrl = () => {
       const recipeId = new URL(window.location.href).searchParams.get("recipe");
@@ -255,8 +255,8 @@ export default function RecipeLibrary({ initialSpanish, initialRecipes, canEdit,
     return () => window.removeEventListener("popstate", syncRecipeFromUrl);
   }, [recipes]);
   const index = useMemo(()=>new Map(recipes.map(r=>[r.id,normalize(searchable(r)+" "+searchable(localRecipe(r)))])),[recipes]);
-  const visible = useMemo(() => { const normalized = normalize(query.trim()); return recipes.filter((recipe) => (activeTab === "home" || recipe.tags.includes(activeTab)) && (!normalized || index.get(recipe.id)?.includes(normalized))).sort((left, right) => Number(Boolean(right.image)) - Number(Boolean(left.image)) || (es ? localRecipe(left).title : left.title).localeCompare(es ? localRecipe(right).title : right.title,es?"es":"en")); }, [recipes, activeTab, query, index, es]);
-  const selectTab = (tab: Tab) => { setActiveTab(tab); setQuery(""); setHomeSearchFocused(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const visible = useMemo(() => { const normalized = normalize(query.trim()); return recipes.filter((recipe) => (normalized ? index.get(recipe.id)?.includes(normalized) : activeTab === "home" || recipe.tags.includes(activeTab))).sort((left, right) => Number(Boolean(right.image)) - Number(Boolean(left.image)) || (es ? localRecipe(left).title : left.title).localeCompare(es ? localRecipe(right).title : right.title,es?"es":"en")); }, [recipes, activeTab, query, index, es]);
+  const selectTab = (tab: Tab) => { setActiveTab(tab); setQuery(""); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const updateRecipeEverywhere = (saved: Recipe) => { setRecipes((current) => current.some((recipe) => recipe.id === saved.id) ? current.map((recipe) => recipe.id === saved.id ? saved : recipe) : [...current, saved]); setSelected((current) => current?.id === saved.id ? saved : current); setMealPlan((current) => current.map((item) => item.recipe.id === saved.id ? { ...item, recipe: saved } : item)); };
   const persistRecipe = async (saved: Recipe) => { const response = await fetch("/api/recipes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(saved) }); const result = await response.json() as { recipe?: Recipe; error?: string }; if (!response.ok) throw new Error(result.error || "Save failed"); updateRecipeEverywhere(saved); };
   const completeSave = async (note: string) => {
@@ -268,7 +268,7 @@ export default function RecipeLibrary({ initialSpanish, initialRecipes, canEdit,
     catch (error) { setToast(es?"No se pudieron guardar los cambios":error instanceof Error ? error.message : "Could not save recipe"); window.setTimeout(() => setToast(""), 4200); }
   };
   const recipeLink = (recipe: Recipe) => { const url = new URL(window.location.href); url.searchParams.set("recipe", recipe.id); return url; };
-  const openRecipe = (recipe: Recipe) => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); setHomeSearchFocused(false); window.history.pushState({ ...window.history.state, micksRecipe: true }, "", recipeLink(recipe)); setSelected(recipe); };
+  const openRecipe = (recipe: Recipe) => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); window.history.pushState({ ...window.history.state, micksRecipe: true }, "", recipeLink(recipe)); setSelected(recipe); };
   const closeRecipe = () => { setSelected(null); const url = new URL(window.location.href); url.searchParams.delete("recipe"); window.history.replaceState({ ...window.history.state, micksRecipe: false }, "", url); };
   const shareRecipe = async (recipe: Recipe) => {
     const url = recipeLink(recipe).toString();
@@ -281,13 +281,27 @@ export default function RecipeLibrary({ initialSpanish, initialRecipes, canEdit,
     window.setTimeout(() => setToast(""), 2600);
   };
   const card = (recipe: Recipe, meal?: Meal) => <RecipeCard key={`${meal ?? "library"}-${recipe.id}`} recipe={es ? localRecipe(recipe) : recipe} meal={meal} canEdit={canEdit} onOpen={() => openRecipe(recipe)} onEdit={() => canEdit && setEditing(recipe)}  />;
-  const compactHomeSearch = homeSearchFocused || Boolean(query.trim());
-  const mobileSearchActive = homeSearchFocused || Boolean(query.trim());
-  const mobileSearchHasQuery = Boolean(query.trim());
+  const searching = Boolean(query.trim());
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+  };
   return (
-    <Language.Provider value={{es,toggle}}><main lang={es?"es-MX":"en-US"} className={`${mobileSearchActive ? "mobile-search-active" : ""} ${mobileSearchHasQuery ? "mobile-search-has-query" : ""}`}>
-      <header className="site-header"><button className="brand" onClick={() => selectTab("home")}><span className="brand-mark">M</span><span><b>Mick’s</b><small>Breakfast Spot</small></span></button><nav aria-label={es?"Categorías de recetas":"Recipe categories"}>{TABS.map((tab) => <button className={activeTab === tab ? "active" : ""} onClick={() => selectTab(tab)} key={tab}>{label(tab)}</button>)}</nav><div className="owner-actions"><LanguageSwitch />{canEdit && <button className="add-button" onClick={() => setEditing({ schemaVersion: 1, image: null, imageAlt: "", servings: "", prepMinutes: 0, cookMinutes: 0, id: `recipe-${Date.now()}`, title: es?"Nueva receta":"New recipe", summary: "", notes: [], tags: [activeTab === "home" ? "dinner" : activeTab], ingredients: [], steps: [], revisions: [] })}>{es?"+ Agregar receta":"+ Add recipe"}</button>}</div></header>
-      {activeTab === "home" ? <><section className={`hero ${compactHomeSearch ? "hero-searching" : ""}`}><div className="hero-pattern"><span className="hero-arch arch-one" /><span className="hero-arch arch-two" /><span className="hero-tile tile-one" /><span className="hero-tile tile-two" /><span className="hero-vase"><i /><b /><em /></span></div><div className="hero-content"><h1>Mick’s Breakfast Spot</h1><p>{es?"De la cocina de Bri y Brian a la tuya":"From Bri & Brian’s kitchen to yours"}</p><SearchBar value={query} onChange={setQuery} onFocusChange={setHomeSearchFocused} large /></div></section><section className={`page-section featured-section ${compactHomeSearch ? "search-results-section" : ""}`}><div className="section-heading"><div>{!query && <h2>{es?"Menú del día":"Meal Planner"}</h2>}</div>{!query && <button className="text-button" onClick={() => setMealPlan(buildMealPlan(recipes))}>{es?"Planear un día ↻":"Plan a day ↻"}</button>}</div><div className={query ? "recipe-grid" : "meal-plan-grid"}>{query ? visible.map((recipe) => card(recipe)) : [...mealPlan].sort((a,b) => Number(Boolean(b.recipe.image)) - Number(Boolean(a.recipe.image))).map((item) => card(item.recipe, item.meal))}</div>{query && visible.length === 0 && <div className="empty-state"><b>{es?"No se encontró ninguna receta.":"No recipe found."}</b></div>}</section></> : <section className="page-section library-page"><div className="library-heading"><div><h1>{label(activeTab)}</h1></div><SearchBar value={query} onChange={setQuery} onFocusChange={setHomeSearchFocused} /></div><div className="recipe-grid">{visible.map((recipe) => card(recipe))}</div>{visible.length === 0 && <div className="empty-state"><b>{es?"No hay coincidencias.":"No recipes match."}</b></div>}</section>}
+    <Language.Provider value={{es,toggle}}><main lang={es?"es-MX":"en-US"}>
+      <header className="site-header"><button className="brand" onClick={() => selectTab("home")}><span className="brand-mark">M</span><span><b>Mick’s</b><small>Breakfast Spot</small></span></button><nav aria-label={es?"Categorías de recetas":"Recipe categories"}>{TABS.map((tab) => <button className={activeTab === tab ? "active" : ""} onClick={() => selectTab(tab)} key={tab}>{label(tab)}</button>)}</nav><SearchBar value={query} onChange={changeQuery} /><div className="owner-actions"><LanguageSwitch />{canEdit && <button className="add-button" onClick={() => setEditing({ schemaVersion: 1, image: null, imageAlt: "", servings: "", prepMinutes: 0, cookMinutes: 0, id: `recipe-${Date.now()}`, title: es?"Nueva receta":"New recipe", summary: "", notes: [], tags: [activeTab === "home" ? "dinner" : activeTab], ingredients: [], steps: [], revisions: [] })}>{es?"+ Agregar receta":"+ Add recipe"}</button>}</div></header>
+      {searching ? <section className="page-section library-page global-results">
+        <div className="recipe-grid">{visible.map((recipe) => card(recipe))}</div>
+        {visible.length === 0 && <div className="empty-state"><b>{es?"No se encontró ninguna receta.":"No recipe found."}</b></div>}
+      </section> : activeTab === "home" ? <>
+        <section className="hero"><div className="hero-pattern"><span className="hero-arch arch-one" /><span className="hero-arch arch-two" /><span className="hero-tile tile-one" /><span className="hero-tile tile-two" /><span className="hero-vase"><i /><b /><em /></span></div><div className="hero-content"><h1>Mick’s Breakfast Spot</h1><p>{es?"De la cocina de Bri y Brian a la tuya":"From Bri & Brian’s kitchen to yours"}</p></div></section>
+        <section className="page-section featured-section"><div className="section-heading"><h2>{es?"Menú del día":"Meal Planner"}</h2><button className="text-button" onClick={() => setMealPlan(buildMealPlan(recipes))}>{es?"Planear un día ↻":"Plan a day ↻"}</button></div>
+          <div className="meal-plan-grid">{[...mealPlan].sort((a,b) => Number(Boolean(b.recipe.image)) - Number(Boolean(a.recipe.image))).map((item) => card(item.recipe, item.meal))}</div>
+        </section>
+      </> : <section className="page-section library-page">
+        <div className="library-heading"><h1>{label(activeTab)}</h1></div>
+        <div className="recipe-grid">{visible.map((recipe) => card(recipe))}</div>
+        {visible.length === 0 && <div className="empty-state"><b>{es?"No hay coincidencias.":"No recipes match."}</b></div>}
+      </section>}
       <footer><span className="brand-mark">M</span><p><b>Mick’s Breakfast Spot</b></p><a className={`owner-access footer-owner-access ${canEdit ? "owner-active" : ""}`} href={authHref}>{canEdit ? (es ? "Cerrar sesión" : "Sign out") : label(authLabel)}</a></footer>
       {selected && !editing && <RecipeDetail recipe={selected} canEdit={canEdit} onClose={closeRecipe} onEdit={() => canEdit && setEditing(selected)}  onShare={() => void shareRecipe(es ? localRecipe(selected) : selected)} />}{canEdit && editing && <RecipeEditor recipe={editing} onClose={() => setEditing(null)} onProposeSave={(recipe, suggestion) => setPendingSave({ recipe, suggestion })} />}{canEdit && pendingSave && <RevisionPrompt suggestion={pendingSave.suggestion} onCancel={() => setPendingSave(null)} onSave={(note) => void completeSave(note)} />}{toast && <div className="save-toast" role="status">{toast}</div>}
     </main></Language.Provider>
