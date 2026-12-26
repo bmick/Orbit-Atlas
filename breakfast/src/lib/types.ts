@@ -21,7 +21,6 @@ export type MethodSection = {
 export type Recipe = {
   schemaVersion: 1;
   seedVersion?: number;
-  ratingVersion?: number;
   verbatimMethod?: boolean;
   revisionOrder?: "ascending" | "descending";
   equipment?: string[];
@@ -32,8 +31,6 @@ export type Recipe = {
   image: string | null;
   imageAlt: string;
   tags: string[];
-  rating: number | null;
-  ratingNote?: string;
   notes: string[];
   makeAheadNote?: string;
   servings: string;

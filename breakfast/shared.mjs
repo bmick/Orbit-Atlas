@@ -1,10 +1,14 @@
 import {readFileSync} from 'node:fs';
+import {publicRecipe} from './recipe-display.mjs';
 const file=path=>readFileSync(new URL(path,import.meta.url));
 async function seed(db){
  await db.query('CREATE TABLE IF NOT EXISTS breakfast_recipes(id TEXT PRIMARY KEY,data TEXT NOT NULL,position BIGSERIAL)');
+ await db.query('ALTER TABLE breakfast_recipes ADD COLUMN IF NOT EXISTS archived BOOLEAN NOT NULL DEFAULT FALSE');
  await db.query('CREATE TABLE IF NOT EXISTS breakfast_photos(id TEXT PRIMARY KEY,mime TEXT,bytes BYTEA)');
  const rows=JSON.parse(file('./recipes.json'));
  await db.query('INSERT INTO breakfast_recipes(id,data) SELECT * FROM unnest($1::text[],$2::text[]) ON CONFLICT(id) DO NOTHING',[rows.map(r=>r.id),rows.map(r=>JSON.stringify(r))]);
+ // Archive poor performers once they have been imported. Null and missing ratings are retained.
+ await db.query("UPDATE breakfast_recipes SET archived=TRUE WHERE NOT archived AND jsonb_typeof(data::jsonb->'rating')='number' AND (data::jsonb->>'rating')::numeric<=3");
 }
 let ready;
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
@@ -38,7 +42,7 @@ export async function breakfast(req,res,db){
  if(req.method==='GET'||req.method==='HEAD'){
  if(path==='/health')return send(200,{ok:true});
  if(path==='/')return page('<main id="root"></main><script src="/site.js" defer></script>');
- if(path==='/api/recipes')return send(200,{spanish,owner,recipes:(await db.query('SELECT data FROM breakfast_recipes ORDER BY position')).rows.map(r=>JSON.parse(r.data))});
+ if(path==='/api/recipes')return send(200,{spanish,owner,recipes:(await db.query('SELECT data FROM breakfast_recipes WHERE NOT archived ORDER BY position')).rows.map(r=>publicRecipe(JSON.parse(r.data)))});
  if(path==='/login'||path==='/logout'){
  const logout=path==='/logout';
  const title=logout?(spanish?'Cerrar sesión':'Sign out'):(spanish?'Acceso del propietario':'Owner sign in');
@@ -49,8 +53,8 @@ export async function breakfast(req,res,db){
  return photo?send(200,Buffer.from(photo.bytes),photo.mime):error(404,'Photo missing');
  }
  if(/^\/api\/recipes\/[a-zA-Z0-9_-]+$/.test(path)){
- const r=(await db.query('SELECT data FROM breakfast_recipes WHERE id=$1',[path.split('/').pop()])).rows[0];
- return r?send(200,JSON.parse(r.data)):error(404,'Recipe missing');
+ const r=(await db.query('SELECT data FROM breakfast_recipes WHERE id=$1 AND NOT archived',[path.split('/').pop()])).rows[0];
+ return r?send(200,publicRecipe(JSON.parse(r.data))):error(404,'Recipe missing');
  }
  if(/^\/(?:site\.js|site\.css|favicon\.svg|recipe-(?:images|photos)\/[a-zA-Z0-9_-]+\.(?:jpe?g|webp|png))$/.test(path)){
  res.setHeader('Cache-Control','public, max-age=0, must-revalidate');
@@ -76,8 +80,13 @@ export async function breakfast(req,res,db){
  if(path==='/api/recipes'){
  const r=JSON.parse((await body(req,524288)).toString());
  if(r.schemaVersion!==1||typeof r.id!=='string'||!/^[a-zA-Z0-9_-]{1,120}$/.test(r.id)||!r.title?.trim()||!['tags','steps','notes','ingredients','revisions'].every(k=>Array.isArray(r[k]))||r.image&&!/^\/(recipe-(images|photos)|api\/photos)\/[\w.-]+$/.test(r.image))return error(400,'Invalid recipe');
- await db.query('INSERT INTO breakfast_recipes(id,data) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET data=excluded.data',[r.id,JSON.stringify(r)]);
- return send(200,{recipe:r});
+ const previous=(await db.query('SELECT data,archived FROM breakfast_recipes WHERE id=$1',[r.id])).rows[0];
+ if(previous?.archived)return error(404,'Recipe missing');
+ // Retain legacy rating metadata privately; new recipes have no rating.
+ const saved=publicRecipe(r);
+ if(previous){const old=JSON.parse(previous.data);for(const k of ['rating','ratingNote','ratingVersion'])if(k in old)saved[k]=old[k];}
+ await db.query('INSERT INTO breakfast_recipes(id,data) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET data=excluded.data',[r.id,JSON.stringify(saved)]);
+ return send(200,{recipe:publicRecipe(saved)});
  }
  if(/^\/api\/recipes\/[\w-]+\/photo$/.test(path)){
  const form=await new Request('http://localhost/',{method:'POST',headers:{'content-type':req.headers['content-type']},body:await body(req,8454144)}).formData();

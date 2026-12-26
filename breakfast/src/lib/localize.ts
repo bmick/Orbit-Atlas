@@ -3,7 +3,7 @@ import strings from "./es-MX.json";
 const entries: Record<string,string> = strings;
 export function mx(value: string) {
   if (Object.hasOwn(entries,value)) return entries[value];
-  return value.replace(/^Changed rating from (unrated|[\d.]+) to ([\d.]+) stars\.$/, (_,a,b) => "Calificación de " + (a === "unrated" ? "sin calificar" : a) + " a " + b + " estrellas.");
+  return value;
 }
 export function amount(value: string) {
   if (Object.hasOwn(entries,value)) return entries[value];
@@ -12,7 +12,7 @@ export function amount(value: string) {
 }
 export function translate(r: Recipe): Recipe {
   return { ...r, title: mx(r.title), summary: mx(r.summary), imageAlt: mx(r.title),
-    tags:r.tags.map(mx), servings:mx(r.servings), ratingNote:mx(r.ratingNote || ""), notes:r.notes.map(mx),
+    tags:r.tags.map(mx), servings:mx(r.servings), notes:r.notes.map(mx),
     equipment:r.equipment?.map(mx), makeAheadNote:mx(r.makeAheadNote || ""),
     methodSections:r.methodSections?.map(s => ({...s,title:mx(s.title)})),
     ingredients:r.ingredients.map(i=>({...i,item:mx(i.item),amount:amount(i.amount),group:i.group && mx(i.group),note:i.note && mx(i.note)})),
