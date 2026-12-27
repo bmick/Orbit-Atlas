@@ -15,10 +15,6 @@ if(!production)env.RECON_SYNC??='off'
 if(!env.DATABASE_URL)await mkdir('data',{recursive:true,mode:0o700})
 const db=env.DATABASE_URL?new (await import('pg')).Pool({connectionString:env.DATABASE_URL,max:4}):new (await import('@electric-sql/pglite')).PGlite('data/db')
 await init(db)
-if(env.RENDER_SERVICE_ID==='srv-dckscprl550s73fee7v0' && Date.now()<Date.parse('2026-12-27T02:00:00Z')){
- const {runMaintenance}=await import('./maintenance.mjs')
- await runMaintenance(db,users)
-}
 const app=express()
 app.disable('x-powered-by')
 app.use((req,res,next)=>{
