@@ -1,0 +1,217 @@
+{
+  "newRecipes": [
+    {
+      "schemaVersion": 1,
+      "id": "banana-bread",
+      "title": "Mick’s Dark Chocolate Banana Bread",
+      "summary": "Six properly ripe bananas, dark chocolate, and a moist, genuinely banana-forward crumb.",
+      "image": "/recipe-photos/banana-bread.webp",
+      "imageAlt": "Golden banana bread loaves and sliced dark chocolate banana bread beside ripe bananas",
+      "tags": [
+        "breakfast",
+        "dessert",
+        "baking",
+        "bread",
+        "fruit",
+        "make ahead"
+      ],
+      "servings": "2 small loaves",
+      "prepMinutes": 15,
+      "cookMinutes": 55,
+      "verbatimMethod": true,
+      "equipment": [
+        "Two 8 1/2 × 4 1/2-inch loaf pans"
+      ],
+      "ingredients": [
+        {
+          "amount": "6",
+          "item": "very ripe bananas (about 650 g peeled)"
+        },
+        {
+          "amount": "1/2 cup (1 stick)",
+          "item": "unsalted butter, melted and cooled"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "packed brown sugar"
+        },
+        {
+          "amount": "3",
+          "item": "large eggs"
+        },
+        {
+          "amount": "2 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "300 g",
+          "item": "all-purpose flour (about 2 1/2 cups)"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "baking soda"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "baking powder"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "1 cup (170 g)",
+          "item": "dark chocolate chips or chopped dark chocolate"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F (175°C). Grease and line two 8 1/2 × 4 1/2-inch loaf pans with parchment.",
+        "Mash all 6 very ripe bananas (about 650 g peeled) in a large bowl. Leave a few small lumps for pockets of banana.",
+        "Whisk in 1 melted stick of butter (1/2 cup), 3/4 cup packed brown sugar, 3 eggs and 2 tsp vanilla until the mixture is glossy and combined.",
+        "In a separate bowl, whisk 300 g flour, 1 tsp baking soda, 1 tsp baking powder and 1/2 tsp fine salt. Fold into the wet ingredients just until no dry streaks remain. The batter should be thick and spoonable, not runny.",
+        "Fold in 1 cup (170 g) dark chocolate. Divide the batter evenly between the prepared pans, filling each no more than two-thirds full.",
+        "Bake for 45–60 minutes, checking from 45 minutes. The tops should be deep golden and a skewer inserted near the center should come out with a few moist crumbs, not wet batter. Avoid testing through melted chocolate. If the tops brown too fast, tent loosely with foil.",
+        "Cool in the pans for 15 minutes, then transfer to a rack. Let the loaves cool before slicing so the extra-moist crumb can set."
+      ],
+      "notes": [
+        "The Mick Doctrine: six bananas, not a decorative suggestion of banana. Use very ripe fruit and weigh the flour to support the extra moisture.",
+        "If the bananas are unusually large, aim for about 650 g of peeled fruit so the bread sets properly."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Created from the family’s six-banana, dark-chocolate approach; baking proportions adapted for the extra fruit."
+        }
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "id": "carne-asada-tacos",
+      "previousSummary": "Charred citrus-garlic steak, warm corn tortillas, onion, cilantro, and salsa.",
+      "patch": {
+        "summary": "Seared carne asada on warm corn tortillas with salsa verde, crumbled Cotija, cilantro, radishes and lime.",
+        "image": "/recipe-photos/carne-asada-tacos.webp",
+        "imageAlt": "Carne asada tacos topped with salsa verde, Cotija cheese, cilantro and sliced radishes",
+        "servings": "4",
+        "prepMinutes": 15,
+        "cookMinutes": 12,
+        "verbatimMethod": true,
+        "ingredients": [
+          {
+            "amount": "1 1/2 lb",
+            "item": "thin skirt or flap steak"
+          },
+          {
+            "amount": "2 tbsp",
+            "item": "carne asada seasoning mix",
+            "note": "or according to the package"
+          },
+          {
+            "amount": "1 tbsp",
+            "item": "neutral cooking oil"
+          },
+          {
+            "amount": "12",
+            "item": "corn tortillas"
+          },
+          {
+            "amount": "1 cup",
+            "item": "salsa verde"
+          },
+          {
+            "amount": "1/2 cup",
+            "item": "crumbled Cotija cheese"
+          },
+          {
+            "amount": "1/2 cup",
+            "item": "chopped cilantro"
+          },
+          {
+            "amount": "4–6",
+            "item": "radishes, thinly sliced"
+          },
+          {
+            "amount": "2",
+            "item": "limes, cut into wedges"
+          },
+          {
+            "amount": "1/4 cup",
+            "item": "finely chopped white onion",
+            "note": "optional"
+          }
+        ],
+        "steps": [
+          "Pat 1 1/2 lb thin skirt or flap steak dry. Coat both sides with 1 tbsp oil and about 2 tbsp carne asada seasoning, adjusting to the package directions.",
+          "Heat a grill or cast-iron skillet until very hot. Sear the steak in batches if necessary, about 2–4 minutes per side depending on thickness, until deeply browned and the thickest part reaches 145°F (63°C). Rest at least 3 minutes.",
+          "Slice across the grain, then chop into bite-size pieces. Warm all 12 corn tortillas on a dry comal or skillet until soft and lightly toasted.",
+          "Fill the tortillas generously with steak. Divide 1 cup salsa verde, 1/2 cup crumbled Cotija, 1/2 cup cilantro and 4–6 sliced radishes among the tacos. Add chopped onion if desired and finish with a squeeze of lime."
+        ],
+        "notes": [
+          "The exact cut from the family meal is unconfirmed; skirt or flap steak is a good match for the wide, thin cut.",
+          "Seasoning mixes vary in saltiness; use the package guidance and taste before adding any salt."
+        ]
+      },
+      "revision": {
+        "version": 2,
+        "date": "2026-12-27",
+        "summary": "Updated to the family’s seasoning-mix version with salsa verde, Cotija, cilantro, lime, radish and the family photo."
+      }
+    },
+    {
+      "id": "green-juice",
+      "previousSummary": "A bright apple-cucumber green juice with kale, lemon, and ginger.",
+      "patch": {
+        "summary": "Fresh green juice with kale, celery, cucumber, green apple, pineapple, lemon and ginger.",
+        "image": "/recipe-photos/green-juice.webp",
+        "imageAlt": "Juicer with kale, celery, cucumber, green apples and fresh pineapple on the kitchen counter",
+        "verbatimMethod": true,
+        "ingredients": [
+          {
+            "amount": "4",
+            "item": "celery stalks"
+          },
+          {
+            "amount": "2",
+            "item": "green apples"
+          },
+          {
+            "amount": "1",
+            "item": "cucumber"
+          },
+          {
+            "amount": "6",
+            "item": "kale leaves"
+          },
+          {
+            "amount": "2 cups",
+            "item": "fresh pineapple, peeled and cut into spears"
+          },
+          {
+            "amount": "1/2",
+            "item": "lemon",
+            "note": "peeled"
+          },
+          {
+            "amount": "1-inch piece",
+            "item": "ginger"
+          }
+        ],
+        "steps": [
+          "Wash 4 celery stalks, 2 green apples, 1 cucumber and 6 kale leaves. Core the apples and cut the produce to fit the juicer. Peel the pineapple and prepare about 2 cups of spears.",
+          "Juice the celery, apples, cucumber, kale, pineapple, 1/2 peeled lemon and a 1-inch piece of ginger. Alternate the leafy greens with firmer, juicier pieces to help them feed through.",
+          "Stir well, taste and adjust the pineapple or ginger to your liking. Serve immediately, over ice if desired."
+        ],
+        "notes": [
+          "Pineapple gives the greens a tropical sweetness; start with about 2 cups and adjust to taste."
+        ]
+      },
+      "revision": {
+        "version": 2,
+        "date": "2026-12-27",
+        "summary": "Added fresh pineapple and the family juicing photo; retained ginger and the original ingredients."
+      }
+    }
+  ]
+}

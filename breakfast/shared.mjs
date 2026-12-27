@@ -7,6 +7,18 @@ async function seed(db){
  await db.query('CREATE TABLE IF NOT EXISTS breakfast_photos(id TEXT PRIMARY KEY,mime TEXT,bytes BYTEA)');
  const rows=JSON.parse(file('./recipes.json'));
  await db.query('INSERT INTO breakfast_recipes(id,data) SELECT * FROM unnest($1::text[],$2::text[]) ON CONFLICT(id) DO NOTHING',[rows.map(r=>r.id),rows.map(r=>JSON.stringify(r))]);
+ // Versioned additions to the family cookbook. Keep the database authoritative
+ // and apply a revision only to its expected predecessor, never to later edits.
+ const additions=JSON.parse(file('./recipe-additions.json'));
+ for(const r of additions.newRecipes){
+  await db.query('INSERT INTO breakfast_recipes(id,data) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',[r.id,JSON.stringify(r)]);
+ }
+ for(const {id,previousSummary,patch,revision} of additions.updates){
+  await db.query(`UPDATE breakfast_recipes SET data=((data::jsonb || $2::jsonb) || jsonb_build_object('revisions',COALESCE(data::jsonb->'revisions','[]'::jsonb) || $3::jsonb))::text
+   WHERE id=$1 AND NOT archived AND data::jsonb->>'summary'=$4
+   AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(COALESCE(data::jsonb->'revisions','[]'::jsonb)) AS r WHERE (r->>'version')::int >= $5)`,
+   [id,JSON.stringify(patch),JSON.stringify([revision]),previousSummary,revision.version]);
+ }
  // Attach the supplied photos only if a recipe does not already have an image.
  // The database remains authoritative for later owner edits.
  for(const [id,image,alt] of [
