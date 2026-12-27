@@ -3,7 +3,7 @@
     {
       "schemaVersion": 1,
       "id": "banana-bread",
-      "title": "Mick’s Dark Chocolate Banana Bread",
+      "title": "Dark Chocolate Banana Bread",
       "summary": "Six properly ripe bananas, dark chocolate, and a moist, genuinely banana-forward crumb.",
       "image": "/recipe-photos/banana-bread.webp",
       "imageAlt": "Golden banana bread loaves and sliced dark chocolate banana bread beside ripe bananas",
@@ -74,7 +74,7 @@
         "Cool in the pans for 15 minutes, then transfer to a rack. Let the loaves cool before slicing so the extra-moist crumb can set."
       ],
       "notes": [
-        "The Mick Doctrine: six bananas, not a decorative suggestion of banana. Use very ripe fruit and weigh the flour to support the extra moisture.",
+        "Six bananas, not a decorative suggestion of banana. Use very ripe fruit and weigh the flour to support the extra moisture.",
         "If the bananas are unusually large, aim for about 650 g of peeled fruit so the bread sets properly."
       ],
       "revisions": [
@@ -211,6 +211,22 @@
         "version": 2,
         "date": "2026-12-27",
         "summary": "Added fresh pineapple and the family juicing photo; retained ginger and the original ingredients."
+      }
+    },
+    {
+      "id": "banana-bread",
+      "previousSummary": "Six properly ripe bananas, dark chocolate, and a moist, genuinely banana-forward crumb.",
+      "patch": {
+        "title": "Dark Chocolate Banana Bread",
+        "notes": [
+          "Six bananas, not a decorative suggestion of banana. Use very ripe fruit and weigh the flour to support the extra moisture.",
+          "If the bananas are unusually large, aim for about 650 g of peeled fruit so the bread sets properly."
+        ]
+      },
+      "revision": {
+        "version": 2,
+        "date": "2026-12-27",
+        "summary": "Simplified the recipe title."
       }
     }
   ]

@@ -22,6 +22,7 @@ async function seed(db){
  // Attach the supplied photos only if a recipe does not already have an image.
  // The database remains authoritative for later owner edits.
  for(const [id,image,alt] of [
+  ['breakfast-sandwich','/recipe-photos/breakfast-sandwich.webp','Breakfast sandwich on a seeded bagel with egg, cheese, sausage and hash brown, cut in half'],
   ['micks-pancakes','/recipe-photos/micks-pancakes.webp','Stack of buttermilk pancakes with butter and maple syrup'],
   ['apple-carrot-pancakes','/recipe-photos/apple-carrot-pancakes.webp','Golden apple carrot pancake on a cast-iron griddle']
  ]){

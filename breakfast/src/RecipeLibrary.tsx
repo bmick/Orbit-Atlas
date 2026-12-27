@@ -4,6 +4,7 @@
 import { mx, translate, normalize, spanishSteps } from "./lib/localize";
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { renderMethod } from "./lib/method-quantities";
+import { scaledRecipe, type Multiplier } from "./lib/scaling";
 import type { Recipe } from "./lib/types";
 
 const Language = createContext({es:false, toggle:()=>{}});
@@ -197,8 +198,10 @@ function localRecipe(r:Recipe) {
 }
 function RecipeDetail({ recipe: original, canEdit, onClose, onEdit, onShare }: { recipe: Recipe; canEdit: boolean; onClose: () => void; onEdit: () => void; onShare: () => void }) {
   const {es} = useContext(Language);
-  const recipe = es ? localRecipe(original) : original;
-  const renderedSteps = es ? spanishSteps(recipe.steps) : renderMethod(recipe);
+  const [multiplier,setMultiplier] = useState<Multiplier>(1);
+  const localized = es ? localRecipe(original) : original;
+  const recipe = scaledRecipe(localized,multiplier,es);
+  const renderedSteps = es || multiplier!==1 ? spanishSteps(recipe.steps) : renderMethod(recipe);
   const methodSections = new Map(recipe.methodSections?.map((section) => [section.beforeStep, section.title]) ?? []);
   const backdropRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -217,7 +220,8 @@ function RecipeDetail({ recipe: original, canEdit, onClose, onEdit, onShare }: {
         </aside>
         <div className="detail-main">
           <div className="detail-toolbar"><LanguageSwitch />{canEdit && <button className="button-primary" onClick={onEdit}>{es ? "Editar receta" : "Edit recipe"}</button>}<button className="button-secondary share-button" onClick={onShare}>{es ? "Compartir" : "Share"}</button><button className="icon-button" onClick={onClose} aria-label={es ? "Cerrar receta" : "Close recipe"}>×</button></div>
-          <header className="detail-title"><div className="card-tags">{recipe.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><h2>{recipe.title}</h2><p>{recipe.summary}</p><div className="detail-meta-row"><div className="detail-facts"><span><b>{recipe.prepMinutes} min</b> {es ? "preparación" : "prep"}</span><span><b>{recipe.cookMinutes} min</b> {es ? "cocción" : "cook"}</span><span><b>{recipe.servings}</b> {es ? "rendimiento" : "makes"}</span></div></div></header>
+          <header className="detail-title"><div className="card-tags">{recipe.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><h2>{recipe.title}</h2><p>{recipe.summary}</p><div className="detail-meta-row"><div className="detail-facts"><span><b>{recipe.prepMinutes} min</b> {es ? "preparación" : "prep"}</span><span><b>{recipe.cookMinutes} min</b> {es ? "cocción" : "cook"}</span><span aria-live="polite"><b>{recipe.servings}</b> {es ? "rendimiento" : "makes"}</span><label className="recipe-multiplier"><select aria-label={es?"Multiplicar receta":"Multiply recipe"} value={multiplier} onChange={event=>setMultiplier(Number(event.target.value) as Multiplier)}>{[0.5,1,2,4].map(value=><option key={value} value={value}>{value===0.5?"½":value}×</option>)}</select><small>{es?"Multiplicar":"Multiply"}</small></label></div></div></header>
+          {multiplier!==1 && <p className="batch-note">{es?"Ajusta las cantidades; usa moldes del mismo tamaño y cocina por tandas si hace falta. La temperatura no cambia.":"Use the scaled amounts; keep pan and portion sizes the same and cook in batches if needed. Temperature stays the same."}</p>}
           <div className="recipe-content"><section><h3>{es ? "Ingredientes" : "Ingredients"}</h3><IngredientsList recipe={recipe} />{recipe.equipment?.length ? <EquipmentList equipment={recipe.equipment} /> : null}</section><section><h3>{es ? "Preparación" : "Method"}</h3><ol className="steps-list">{renderedSteps.flatMap((step, index) => { const stepNumber = index + 1; const heading = methodSections.get(stepNumber); return [heading ? <li className="method-section" key={`section-${stepNumber}`}>{heading}</li> : null, <li key={stepNumber}><span>{stepNumber}</span><p>{step.map((part, partIndex) => part.quantity ? <strong className="method-amount" key={partIndex}>{part.text}</strong> : part.text)}</p></li>].filter(Boolean); })}</ol></section></div>
           {recipe.revisions.length > 0 && <section className="history"><h3>{es ? "Historial de cambios" : "Revision history"}</h3>{(recipe.revisionOrder === "ascending" ? recipe.revisions : [...recipe.revisions].reverse()).map((revision) => <div key={revision.version}><b>{revision.label ?? `v${revision.version}`}</b><span>{revision.date}</span>{revision.notes ? <ul>{revision.notes.map((note) => <li key={note}>{note}</li>)}</ul> : <p>{revision.summary}</p>}</div>)}</section>}
           {recipe.makeAheadNote && <section className="make-ahead-note"><h3>{es?"Preparación anticipada":"Make-ahead note"}</h3><p>{recipe.makeAheadNote}</p></section>}
@@ -303,7 +307,7 @@ export default function RecipeLibrary({ initialSpanish, initialRecipes, canEdit,
         {visible.length === 0 && <div className="empty-state"><b>{es?"No hay coincidencias.":"No recipes match."}</b></div>}
       </section>}
       <footer><span className="brand-mark">M</span><p><b>Mick’s Breakfast Spot</b></p><a className={`owner-access footer-owner-access ${canEdit ? "owner-active" : ""}`} href={authHref}>{canEdit ? (es ? "Cerrar sesión" : "Sign out") : label(authLabel)}</a></footer>
-      {selected && !editing && <RecipeDetail recipe={selected} canEdit={canEdit} onClose={closeRecipe} onEdit={() => canEdit && setEditing(selected)}  onShare={() => void shareRecipe(es ? localRecipe(selected) : selected)} />}{canEdit && editing && <RecipeEditor recipe={editing} onClose={() => setEditing(null)} onProposeSave={(recipe, suggestion) => setPendingSave({ recipe, suggestion })} />}{canEdit && pendingSave && <RevisionPrompt suggestion={pendingSave.suggestion} onCancel={() => setPendingSave(null)} onSave={(note) => void completeSave(note)} />}{toast && <div className="save-toast" role="status">{toast}</div>}
+      {selected && !editing && <RecipeDetail key={selected.id} recipe={selected} canEdit={canEdit} onClose={closeRecipe} onEdit={() => canEdit && setEditing(selected)}  onShare={() => void shareRecipe(es ? localRecipe(selected) : selected)} />}{canEdit && editing && <RecipeEditor recipe={editing} onClose={() => setEditing(null)} onProposeSave={(recipe, suggestion) => setPendingSave({ recipe, suggestion })} />}{canEdit && pendingSave && <RevisionPrompt suggestion={pendingSave.suggestion} onCancel={() => setPendingSave(null)} onSave={(note) => void completeSave(note)} />}{toast && <div className="save-toast" role="status">{toast}</div>}
     </main></Language.Provider>
   );
 }

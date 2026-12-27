@@ -75,7 +75,7 @@ function parseNumber(value: string) {
 }
 
 function parseAmount(value: string): ParsedAmount | null {
-  const match = value.trim().toLowerCase().match(new RegExp(`^(${NUMBER_SOURCE})(?:\\s*(${UNIT_SOURCE}))?`, "i"));
+  const match = value.trim().toLowerCase().match(new RegExp(`^(${NUMBER_SOURCE})(?:\\s+(${UNIT_SOURCE})\\b)?`, "i"));
   if (!match) return null;
   const quantity = parseNumber(match[1]);
   if (!Number.isFinite(quantity)) return null;
@@ -101,7 +101,7 @@ function formatAmount(parsed: ParsedAmount, baseValue: number) {
   const quantity = Math.max(0, baseValue) / parsed.factor;
   const number = formatNumber(quantity);
   if (!parsed.unit) return number;
-  const unit = Math.abs(quantity - 1) < 0.001 ? parsed.unit.singular : parsed.unit.plural;
+  const unit = quantity <= 1 ? parsed.unit.singular : parsed.unit.plural;
   return `${number} ${unit}`;
 }
 
@@ -133,10 +133,10 @@ function quantityParts(step: string, ingredients: Ingredient[]): RenderedMethodP
     const aliases = ingredientAliases(ingredient);
     if (!aliases.length) return;
     const aliasSource = aliases.map(escapeRegExp).join("|");
-    const reference = new RegExp(`(${NUMBER_SOURCE})(?:\\s*(${UNIT_SOURCE}))?(?:\\s*\\([^)]*\\))?\\s+(?:of\\s+)?(?:the\\s+)?(?:[a-z-]+\\s+){0,3}(?:${aliasSource})\\b`, "gi");
+    const reference = new RegExp(`(${NUMBER_SOURCE})(?:\\s+(${UNIT_SOURCE})\\b)?(?:\\s*\\([^)]*\\))?\\s+(?:of\\s+)?(?:the\\s+)?(?:[a-z-]+\\s+){0,3}(?:${aliasSource})\\b`, "gi");
     for (const match of step.matchAll(reference)) {
       if (match.index === undefined) continue;
-      const prefix = match[0].match(new RegExp(`^${NUMBER_SOURCE}(?:\\s*${UNIT_SOURCE})?`, "i"));
+      const prefix = match[0].match(new RegExp(`^${NUMBER_SOURCE}(?:\\s+${UNIT_SOURCE}\\b)?`, "i"));
       if (!prefix) continue;
       const range = { start: match.index, end: match.index + prefix[0].length };
       if (!ranges.some((candidate) => range.start < candidate.end && range.end > candidate.start)) ranges.push(range);
@@ -170,7 +170,7 @@ export function renderMethod(recipe: Recipe) {
       if (!total || !aliases.length || (aliasCounts.get(aliasKeys[ingredientIndex]) ?? 0) > 1) return;
       const aliasSource = aliases.map(escapeRegExp).join("|");
 
-      const explicit = new RegExp(`(${NUMBER_SOURCE})\\s*(${UNIT_SOURCE})?\\s+(?:of\\s+)?(?:the\\s+)?(?:[a-z-]+\\s+){0,3}(?:${aliasSource})\\b`, "gi");
+      const explicit = new RegExp(`(${NUMBER_SOURCE})(?:\\s+(${UNIT_SOURCE})\\b)?(?:\\s*\\([^)]*\\))?\\s+(?:of\\s+)?(?:the\\s+)?(?:[a-z-]+\\s+){0,3}(?:${aliasSource})\\b`, "gi");
       for (const match of step.matchAll(explicit)) {
         const amount = parseAmount(`${match[1]}${match[2] ? ` ${match[2]}` : ""}`);
         if (amount?.kind === total.kind) used.set(ingredientIndex, (used.get(ingredientIndex) ?? 0) + amount.baseValue);

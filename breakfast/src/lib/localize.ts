@@ -20,6 +20,6 @@ export function translate(r: Recipe): Recipe {
 }
 export const normalize = (s:string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 export function spanishSteps(steps:string[]) {
-  return steps.map(s=>s.split(/(\d+(?: \d+\/\d+|\/\d+|\.\d+)?(?:–\d+)?(?: (?:de )?(?:tazas?|cucharaditas?|cucharadas?|oz|lb|ml|g|minutos?|segundos?|horas?|pulgadas?)\b|°F)?)/g)
+  return steps.map(s=>s.split(/(\d+(?: \d+\/\d+|\/\d+|\.\d+)?(?:–\d+)?(?: (?:de )?(?:tazas?|cucharaditas?|cucharadas?|oz|lb|ml|g|minutos?|segundos?|horas?|pulgadas?)\b|°[FC])?)/g)
     .map((text,i)=>({text,quantity:i%2===1})));
 }
