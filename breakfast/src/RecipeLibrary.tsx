@@ -16,7 +16,7 @@ function LanguageSwitch() {
     <svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#006847" d="M0 0h10v20H0z"/><path fill="white" d="M10 0h10v20H10z"/><path fill="#ce1126" d="M20 0h10v20H20z"/><path stroke="#487348" fill="none" d="M11.5 10a3.5 3.5 0 0 0 7 0"/><path fill="#93652c" d="M12 8l2-1 1 1 2-1 1 5-3-2-1 2-1-1 1-2z"/></svg>
   </button>;
 }
-const TABS = ["home", "breakfast", "lunch", "dinner", "dessert"] as const;
+const TABS = ["home", "breakfast", "lunch", "dinner", "dessert", "drinks"] as const;
 const MEALS = ["breakfast", "lunch", "dinner", "dessert"] as const;
 type Tab = (typeof TABS)[number];
 type Meal = (typeof MEALS)[number];
@@ -132,7 +132,7 @@ function RecipeEditor({ recipe, onClose, onProposeSave }: { recipe: Recipe; onCl
   const [ingredientsText, setIngredientsText] = useState(() => formatIngredients(recipe));
   const [stepsText, setStepsText] = useState(() => recipe.steps.join("\n"));
   const patch = <K extends keyof Recipe>(key: K, value: Recipe[K]) => setDraft((current) => ({ ...current, [key]: value }));
-  const reviewSave = () => { const nextDraft = { ...draft, tags:tagText.split(",").map(t=>t.trim().toLowerCase()).filter(Boolean).map(t=>MEALS.find(m=>mx(m)===t)??t), ingredients: parseIngredients(ingredientsText), steps: parseLines(stepsText) }; onProposeSave(nextDraft, describeChanges(recipe, nextDraft, es)); };
+  const reviewSave = () => { const nextDraft = { ...draft, tags:tagText.split(",").map(t=>t.trim().toLowerCase()).filter(Boolean).map(t=>TABS.find(m=>m!=="home" && mx(m)===t)??t), ingredients: parseIngredients(ingredientsText), steps: parseLines(stepsText) }; onProposeSave(nextDraft, describeChanges(recipe, nextDraft, es)); };
   const uploadPhoto = async (file?: File) => {
     if (!file) return;
     setPhotoState(es?"Subiendo foto…":"Uploading photo…");

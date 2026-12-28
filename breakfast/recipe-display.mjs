@@ -35,7 +35,9 @@ export function publicRecipe(value){
 
 const meals = ['breakfast', 'dinner', 'lunch', 'dessert'];
 function mealTags({id, tags}) {
- const other = tags.filter(tag => !meals.includes(tag));
+ const other = tags.filter(tag => !meals.includes(tag) && tag !== 'drinks');
+ // The original Paloma was seeded as dinner in existing databases.
+ if (id === 'grapefruit-paloma' || tags.includes('drinks')) return ['drinks', ...other];
  let meal = meals.find(tag => tags.includes(tag)) ?? 'dinner';
  if (tags.includes('juice') || /-quiches?$/.test(id)) meal = 'breakfast';
  else if (id.endsWith('-bread') || (tags.includes('bread') && tags.includes('baking'))) meal = 'dessert';
