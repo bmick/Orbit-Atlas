@@ -2,6 +2,357 @@
   "newRecipes": [
     {
       "schemaVersion": 1,
+      "id": "steak-paella",
+      "title": "Steak Paella",
+      "summary": "Seared steak over smoky tomato rice with a crisp golden layer on the bottom of the skillet.",
+      "image": "/recipe-photos/steak-paella.webp",
+      "imageAlt": "Sliced steak and two eggs over rice in a cast-iron skillet",
+      "tags": [
+        "dinner",
+        "spanish",
+        "beef",
+        "rice",
+        "stovetop"
+      ],
+      "servings": "4",
+      "prepMinutes": 10,
+      "cookMinutes": 45,
+      "verbatimMethod": true,
+      "equipment": [
+        "12-inch cast-iron skillet"
+      ],
+      "ingredients": [
+        {
+          "amount": "1 1/2–2 lb",
+          "item": "strip steak, ribeye or sirloin"
+        },
+        {
+          "amount": "to taste",
+          "item": "salt and black pepper"
+        },
+        {
+          "amount": "a generous drizzle",
+          "item": "olive oil"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "butter"
+        },
+        {
+          "amount": "1",
+          "item": "large yellow onion, diced"
+        },
+        {
+          "amount": "1",
+          "item": "red bell pepper, diced"
+        },
+        {
+          "amount": "6 cloves",
+          "item": "garlic, minced"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "smoked paprika"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "tomato sauce"
+        },
+        {
+          "amount": "1 1/2 cups",
+          "item": "Mahatma extra-long-grain white rice"
+        },
+        {
+          "amount": "3 cups",
+          "item": "hot beef broth, plus more if needed"
+        },
+        {
+          "amount": "1 pinch",
+          "item": "saffron threads (optional)"
+        },
+        {
+          "amount": "1 handful",
+          "item": "frozen peas (optional)"
+        },
+        {
+          "amount": "1 handful",
+          "item": "fresh parsley, chopped"
+        },
+        {
+          "amount": "1",
+          "item": "lemon, cut into wedges"
+        }
+      ],
+      "steps": [
+        "If using saffron, steep it in a splash of the hot broth for 10 minutes. Pat the steaks dry and season with salt and pepper.",
+        "Heat olive oil over medium-high heat. Sear the steaks for about 3–5 minutes per side, depending on thickness. Baste with 2 tbsp butter toward the end. Transfer to a plate and tent loosely with foil.",
+        "Lower the heat to medium. Soften the onion and pepper in the drippings for 4–5 minutes. Stir in the garlic and smoked paprika for 30 seconds. Add 1/2 cup tomato sauce and scrape up the browned bits for 2 minutes.",
+        "Toast 1 1/2 cups rice in the sauce for 1–2 minutes. Pour in 3 cups hot broth including the saffron infusion. Stir once to level the rice.",
+        "Simmer uncovered on medium-low for 18–22 minutes without stirring. Rotate the skillet if needed. If the rice dries out while still firm, pour a little hot broth around the edges. Scatter peas on top for the last 5 minutes.",
+        "Once tender, raise the heat to medium for 1–2 minutes. Listen for a gentle crackle as the crust forms. Take the pan off the heat before the rice scorches.",
+        "Slice the steak against the grain and lay it over the rice with its juices. Cover loosely and rest for 5 minutes. Finish with parsley, pepper and lemon. Scoop up the crisp rice from the bottom with each serving."
+      ],
+      "notes": [
+        "For Calrose rice, use 3 1/2 cups broth per 1 1/2 cups rice and simmer for 20–25 minutes.",
+        "The eggs in the photo were an addition to this batch."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Added the family recipe and photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "apple-crisp",
+      "title": "Apple Crisp with Blueberries",
+      "summary": "A six-inch pie with jammy apples and blueberries under a mountain of buttery oat and walnut crumbs.",
+      "image": "/recipe-photos/apple-crisp.webp",
+      "imageAlt": "Small apple crisp with a wedge removed and a thick toasted oat topping",
+      "tags": [
+        "dessert",
+        "apple",
+        "fruit",
+        "baking"
+      ],
+      "servings": "1 six-inch mini pie",
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "verbatimMethod": true,
+      "equipment": [
+        "6-inch pie dish",
+        "Small saucepan"
+      ],
+      "ingredients": [
+        {
+          "amount": "1",
+          "item": "piece of pie dough to fit the dish",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1",
+          "item": "apple, peeled and diced",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "2 spoonfuls",
+          "item": "brown sugar",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1 generous handful",
+          "item": "blueberries",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1 squeeze",
+          "item": "lemon juice",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1 splash",
+          "item": "vanilla extract",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1 pinch",
+          "item": "salt",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1 generous pinch",
+          "item": "cinnamon",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1 spoonful",
+          "item": "cornstarch",
+          "group": "Crust and filling"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "rolled oats",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "all-purpose flour",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "chopped walnuts",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "shredded coconut (optional)",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "brown sugar",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "cinnamon",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "1/4 tsp",
+          "item": "kosher salt",
+          "group": "Oat streusel"
+        },
+        {
+          "amount": "4 tbsp",
+          "item": "cold butter, cubed",
+          "group": "Oat streusel"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 375°F. Roll out the dough, line the pie dish and prick the base with a fork. Bake for about 15 minutes until just beginning to color.",
+        "While the crust bakes, cook the diced apple with the brown sugar over medium heat for 1–2 minutes. Stir in the blueberries, lemon, vanilla, salt, cinnamon and cornstarch.",
+        "Cook until the apple just softens and the berries burst, about 5–8 minutes total. Spoon the glossy, thickened filling into the warm crust.",
+        "Mix the oats, flour, walnuts, coconut, brown sugar, cinnamon and salt. Rub in 4 tbsp cold butter with your fingertips. Leave a mix of loose crumbs and pea-sized clumps.",
+        "Mound the crumbs over the fruit without pressing them down. Bake at 375°F for 25–30 minutes until the fruit bubbles and the oats turn golden. Tent loosely with foil if the top browns early.",
+        "Rest for 20 minutes before slicing. Serve warm with vanilla ice cream if you like."
+      ],
+      "notes": [
+        "The extra tablespoon of butter is already included in the topping."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Added the family recipe and photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "carrot-cake",
+      "title": "Carrot Cake with Walnut Sides",
+      "summary": "Two layers packed with grated carrots, cream cheese frosting and a coat of chopped walnuts around the sides.",
+      "image": "/recipe-photos/carrot-cake.webp",
+      "imageAlt": "Two-layer carrot cake with cream cheese frosting and chopped walnuts pressed into the sides",
+      "tags": [
+        "dessert",
+        "baking",
+        "carrot",
+        "walnuts"
+      ],
+      "servings": "8",
+      "prepMinutes": 30,
+      "cookMinutes": 35,
+      "verbatimMethod": true,
+      "equipment": [
+        "Two 9-inch round cake pans"
+      ],
+      "ingredients": [
+        {
+          "amount": "4",
+          "item": "eggs",
+          "group": "Cake"
+        },
+        {
+          "amount": "1 1/2 cups",
+          "item": "sugar",
+          "group": "Cake"
+        },
+        {
+          "amount": "1 cup",
+          "item": "neutral oil",
+          "group": "Cake"
+        },
+        {
+          "amount": "1–2 tsp",
+          "item": "vanilla extract",
+          "group": "Cake"
+        },
+        {
+          "amount": "2 cups",
+          "item": "all-purpose flour",
+          "group": "Cake"
+        },
+        {
+          "amount": "2 tsp",
+          "item": "baking soda",
+          "group": "Cake"
+        },
+        {
+          "amount": "1 1/2 tsp",
+          "item": "ground cinnamon",
+          "group": "Cake"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "ground nutmeg",
+          "group": "Cake"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "salt",
+          "group": "Cake"
+        },
+        {
+          "amount": "4–5 cups",
+          "item": "finely grated carrots",
+          "group": "Cake"
+        },
+        {
+          "amount": "1/2–1 cup",
+          "item": "chopped walnuts (optional)",
+          "group": "Cake"
+        },
+        {
+          "amount": "16 oz",
+          "item": "cream cheese, softened",
+          "group": "Frosting and finish"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "butter, softened",
+          "group": "Frosting and finish"
+        },
+        {
+          "amount": "3–4 cups",
+          "item": "powdered sugar",
+          "group": "Frosting and finish"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "vanilla extract",
+          "group": "Frosting and finish"
+        },
+        {
+          "amount": "1 1/2–2 cups",
+          "item": "chopped walnuts for the sides",
+          "group": "Frosting and finish"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F and grease both pans. Whisk 4 eggs with 1 1/2 cups sugar until slightly thickened. Slowly whisk in 1 cup oil and 1–2 tsp vanilla.",
+        "Mix the flour, baking soda, cinnamon, nutmeg and salt. Stir into the wet mixture. Fold in 4–5 cups grated carrots and the optional walnuts. The batter will be thick.",
+        "Divide between the pans. Bake for 30–40 minutes until the centers are set and a toothpick comes out with a few moist crumbs. Cool completely before frosting.",
+        "Beat 16 oz cream cheese with 1/2 cup softened butter until smooth. Gradually beat in 3–4 cups powdered sugar and 1 tsp vanilla until thick and spreadable.",
+        "Spread frosting between the layers, then cover the top and sides. Press the chopped walnuts into the sides a handful at a time, leaving the top smooth."
+      ],
+      "notes": [
+        "Mick’s extra-carroty version uses two pounds of shredded carrots for the full two-layer cake. Allow extra cooling time before assembly."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Added the family recipe and photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "banana-bread",
       "title": "Dark Chocolate Banana Bread",
       "summary": "Six properly ripe bananas, dark chocolate, and a moist, genuinely banana-forward crumb.",
