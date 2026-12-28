@@ -2,6 +2,104 @@
   "newRecipes": [
     {
       "schemaVersion": 1,
+      "id": "rainbow-fruit-skewers",
+      "title": "Rainbow Fruit Skewers",
+      "summary": "Strawberries, pineapple and kiwi in repeating stripes on a platter of twelve skewers.",
+      "image": "/recipe-photos/rainbow-fruit-skewers.webp",
+      "imageAlt": "Rows of strawberry, pineapple and kiwi skewers on a metal tray",
+      "tags": [
+        "breakfast",
+        "fruit"
+      ],
+      "servings": "6",
+      "prepMinutes": 20,
+      "cookMinutes": 0,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "12",
+          "item": "strawberries, hulled"
+        },
+        {
+          "amount": "2 cups",
+          "item": "fresh pineapple chunks"
+        },
+        {
+          "amount": "4",
+          "item": "firm ripe kiwis, peeled"
+        },
+        {
+          "amount": "12",
+          "item": "wooden skewers"
+        }
+      ],
+      "steps": [
+        "Rinse the fruit before peeling or cutting. Halve the strawberries lengthwise. Cut the pineapple into 24 pieces and each kiwi into thick wedges.",
+        "Thread strawberry, pineapple and kiwi onto each skewer. Repeat the pattern, leaving room for a handle.",
+        "Lay the skewers side by side with the fruit lined up in stripes. Cover and refrigerate until serving."
+      ],
+      "notes": [
+        "Choose kiwi that yields just slightly so the wedges hold their shape."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "watermelon-fruit-bowls",
+      "title": "Watermelon Fruit Bowls",
+      "summary": "Two scalloped watermelon bowls filled with cold melon, strawberries and mandarin oranges.",
+      "image": "/recipe-photos/watermelon-fruit-bowls.webp",
+      "imageAlt": "Two carved watermelon halves filled with strawberries, green melon and mandarin segments",
+      "tags": [
+        "breakfast",
+        "fruit"
+      ],
+      "servings": "8",
+      "prepMinutes": 25,
+      "cookMinutes": 0,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1",
+          "item": "small seedless watermelon"
+        },
+        {
+          "amount": "2 cups",
+          "item": "cubed honeydew melon"
+        },
+        {
+          "amount": "2 cups",
+          "item": "strawberries, hulled and halved"
+        },
+        {
+          "amount": "3",
+          "item": "mandarins, peeled and separated"
+        }
+      ],
+      "steps": [
+        "Scrub the watermelon under running water and dry it. Halve it lengthwise. Scoop out the pink flesh, leaving a sturdy wall around each half.",
+        "Set the shells on a stable board. Cut shallow V-shaped notches around the rims. Pat the insides dry.",
+        "Cube the watermelon and toss gently with honeydew, strawberries and mandarin segments. Spoon into the shells and refrigerate until serving."
+      ],
+      "notes": [
+        "Serve any extra fruit alongside for refills."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "steak-paella",
       "title": "Steak Paella",
       "summary": "Seared steak over smoky tomato rice with a crisp golden layer on the bottom of the skillet.",
