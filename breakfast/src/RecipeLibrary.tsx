@@ -260,7 +260,7 @@ export default function RecipeLibrary({ initialSpanish, initialRecipes, canEdit,
   }, [recipes]);
   const index = useMemo(()=>new Map(recipes.map(r=>[r.id,normalize(searchable(r)+" "+searchable(localRecipe(r)))])),[recipes]);
   const visible = useMemo(() => { const normalized = normalize(query.trim()); return recipes.filter((recipe) => (normalized ? index.get(recipe.id)?.includes(normalized) : activeTab === "home" || recipe.tags.includes(activeTab))).sort((left, right) => Number(Boolean(right.image)) - Number(Boolean(left.image)) || (es ? localRecipe(left).title : left.title).localeCompare(es ? localRecipe(right).title : right.title,es?"es":"en")); }, [recipes, activeTab, query, index, es]);
-  const selectTab = (tab: Tab) => { setActiveTab(tab); setQuery(""); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const selectTab = (tab: Tab) => { setActiveTab(tab); setQuery(""); window.scrollTo({ top: 0, behavior: "instant" }); };
   const updateRecipeEverywhere = (saved: Recipe) => { setRecipes((current) => current.some((recipe) => recipe.id === saved.id) ? current.map((recipe) => recipe.id === saved.id ? saved : recipe) : [...current, saved]); setSelected((current) => current?.id === saved.id ? saved : current); setMealPlan((current) => current.map((item) => item.recipe.id === saved.id ? { ...item, recipe: saved } : item)); };
   const persistRecipe = async (saved: Recipe) => { const response = await fetch("/api/recipes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(saved) }); const result = await response.json() as { recipe?: Recipe; error?: string }; if (!response.ok) throw new Error(result.error || "Save failed"); updateRecipeEverywhere(saved); };
   const completeSave = async (note: string) => {
