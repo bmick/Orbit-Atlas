@@ -2,6 +2,112 @@
   "newRecipes": [
     {
       "schemaVersion": 1,
+      "id": "tomato-avocado-pasta-salad",
+      "title": "Tomato & Avocado Pasta Salad",
+      "summary": "Twists of pasta catch a garlicky lime dressing with sweet tomato juices. Crisp peppers, quick-pickled onion and creamy avocado finish the bowl.",
+      "image": "/recipe-photos/tomato-avocado-pasta-salad.webp",
+      "imageAlt": "Gemelli with cherry tomatoes, avocado, red onion, diced peppers and fresh herbs in a glass bowl",
+      "tags": [
+        "lunch",
+        "pasta",
+        "salad",
+        "avocado",
+        "vegetarian"
+      ],
+      "servings": "6",
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "12 oz",
+          "item": "gemelli or short fusilli"
+        },
+        {
+          "amount": "2 cups",
+          "item": "ripe cherry tomatoes, halved"
+        },
+        {
+          "amount": "3/4 tsp",
+          "item": "fine salt, divided, plus more for pasta water"
+        },
+        {
+          "amount": "1/3 cup",
+          "item": "finely diced red onion"
+        },
+        {
+          "amount": "3 tbsp",
+          "item": "fresh lime juice, divided"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "red wine vinegar"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "finely grated lime zest"
+        },
+        {
+          "amount": "1 clove",
+          "item": "garlic, finely grated"
+        },
+        {
+          "amount": "2 tsp",
+          "item": "Dijon mustard"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "honey"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "dried oregano"
+        },
+        {
+          "amount": "1/4 tsp",
+          "item": "freshly ground black pepper"
+        },
+        {
+          "amount": "1/3 cup",
+          "item": "extra virgin olive oil"
+        },
+        {
+          "amount": "1",
+          "item": "red bell pepper, finely diced"
+        },
+        {
+          "amount": "1/2",
+          "item": "green bell pepper, finely diced"
+        },
+        {
+          "amount": "1/3 cup",
+          "item": "chopped fresh cilantro"
+        },
+        {
+          "amount": "2",
+          "item": "ripe but firm avocados"
+        }
+      ],
+      "steps": [
+        "Bring a large pot of salted water to a boil. Toss the tomatoes with 1/4 tsp salt in the serving bowl and let them release their juices while the pasta cooks.",
+        "In a small bowl, stir the red onion with 2 tbsp lime juice, the vinegar and the remaining 1/2 tsp salt. Let stand for 10 minutes to soften the bite. Save the liquid for the dressing.",
+        "Cook the gemelli until tender with a little bite, following the package timing. Meanwhile, whisk the lime zest, garlic, Dijon, honey, oregano and black pepper into the onion mixture. Slowly whisk in the olive oil.",
+        "Drain the pasta without rinsing. Toss it while warm with half the dressing and all the tomatoes and their juices. Spread it out in the bowl and let cool for 10 minutes, tossing once.",
+        "Toss in the peppers, cilantro and remaining dressing. Just before serving, cut the avocados into bite-size chunks and coat with the last 1 tbsp lime juice. Fold them in gently so the pieces stay intact. Taste and adjust the salt."
+      ],
+      "notes": [
+        "For a picnic, chill the pasta and vegetables with half the dressing. Pack the remaining dressing separately and add it with the cilantro and avocado just before serving."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "mozzarella-arancini",
       "title": "Mozzarella Arancini",
       "summary": "A ring of crisp risotto balls around warm marinara, each with a melted mozzarella center.",
