@@ -2,6 +2,1126 @@
   "newRecipes": [
     {
       "schemaVersion": 1,
+      "id": "mozzarella-arancini",
+      "title": "Mozzarella Arancini",
+      "summary": "A ring of crisp risotto balls around warm marinara, each with a melted mozzarella center.",
+      "image": "/recipe-photos/mozzarella-arancini.webp",
+      "imageAlt": "Golden breaded rice balls surrounding a glass bowl of marinara",
+      "tags": [
+        "dinner",
+        "rice",
+        "italian"
+      ],
+      "servings": "4",
+      "prepMinutes": 25,
+      "cookMinutes": 15,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "3 cups",
+          "item": "cold cooked Parmesan risotto"
+        },
+        {
+          "amount": "4 oz",
+          "item": "low-moisture mozzarella"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "2",
+          "item": "eggs, beaten"
+        },
+        {
+          "amount": "1 1/2 cups",
+          "item": "panko breadcrumbs"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "as needed",
+          "item": "neutral oil for frying"
+        },
+        {
+          "amount": "1 cup",
+          "item": "marinara sauce"
+        }
+      ],
+      "steps": [
+        "Cut the mozzarella into 12 cubes. Divide the cold, firm risotto into 12 portions. With damp hands flatten each portion, tuck a cube in the center and close the rice around it.",
+        "Set out separate bowls of flour, beaten eggs and panko mixed with salt. Roll the balls in flour, dip in egg and press into panko. Refrigerate for 20 minutes.",
+        "Heat 2 inches of oil in a heavy pot to 350°F. Keep the pot less than half full. Lower in small batches and fry for 4–6 minutes, turning until golden and the center reaches 165°F.",
+        "Drain on a rack. Warm the marinara and serve it in the middle of the platter."
+      ],
+      "notes": [
+        "Start with chilled risotto. Allow 20 minutes of chilling after breading."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "holiday-roasted-vegetables",
+      "title": "Holiday Roasted Vegetable Platter",
+      "summary": "Roasted squash, potatoes and brassicas with pomegranate seeds and a creamy honey Dijon dip.",
+      "image": "/recipe-photos/holiday-roasted-vegetables.webp",
+      "imageAlt": "Roasted vegetables scattered with pomegranate seeds around a ramekin of golden dip",
+      "tags": [
+        "dinner",
+        "vegetables",
+        "side"
+      ],
+      "servings": "8",
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1 lb",
+          "item": "small gold potatoes, quartered"
+        },
+        {
+          "amount": "1",
+          "item": "acorn squash, seeded and cut into wedges"
+        },
+        {
+          "amount": "1",
+          "item": "red onion, cut into wedges"
+        },
+        {
+          "amount": "3 cups",
+          "item": "broccoli florets"
+        },
+        {
+          "amount": "3 cups",
+          "item": "cauliflower florets"
+        },
+        {
+          "amount": "4 tbsp",
+          "item": "olive oil, divided"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "black pepper"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "plain Greek yogurt"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "Dijon mustard"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "honey"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "lemon juice"
+        },
+        {
+          "amount": "1 cup",
+          "item": "pomegranate seeds"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 425°F. Toss the potatoes, squash and onion with half the oil, salt and pepper. Spread across a sheet pan and roast for 15 minutes.",
+        "Season the broccoli and cauliflower with the remaining oil, salt and pepper on a second pan. Turn the potatoes and squash. Roast both pans for 20–25 minutes, switching racks halfway, until the edges brown and the potatoes are tender.",
+        "Whisk the yogurt, Dijon, honey and lemon until smooth. Set the dip in the center of a platter.",
+        "Arrange the vegetables in clusters around the dip. Scatter the pomegranate over everything just before serving."
+      ],
+      "notes": [
+        "The honey Dijon dip is a suggested pairing inspired by the photo."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "vanilla-creme-brulee",
+      "title": "Vanilla Crème Brûlée",
+      "summary": "Silky vanilla custard under a thin sugar shell that cracks with the first tap of a spoon.",
+      "image": "/recipe-photos/vanilla-creme-brulee.webp",
+      "imageAlt": "Three individual custards with caramelized sugar tops on a wooden board",
+      "tags": [
+        "dessert",
+        "vanilla"
+      ],
+      "servings": "3",
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1 cup",
+          "item": "heavy cream"
+        },
+        {
+          "amount": "3",
+          "item": "large egg yolks"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "granulated sugar for the custard"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "1 pinch",
+          "item": "fine salt"
+        },
+        {
+          "amount": "3 tsp",
+          "item": "granulated sugar for the tops"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 300°F. Set 3 small four-ounce ramekins in a deep baking pan. Heat the cream until steaming at the edges.",
+        "Stir the yolks with the custard sugar and salt. Whisk in the hot cream in a thin stream. Add vanilla, strain into a jug and divide among the ramekins.",
+        "Add hot water to the pan halfway up the sides of the ramekins. Bake for 30–40 minutes until the center trembles gently and reaches 170°F. Lift the ramekins out of the water and cool briefly.",
+        "Refrigerate for at least 4 hours. Blot any condensation, sprinkle the remaining sugar evenly over the tops and caramelize with a moving kitchen torch. Wait 2 minutes for the crust to harden."
+      ],
+      "notes": [
+        "Allow at least 4 hours to chill. Caramelize just before serving."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "christmas-mm-cookies",
+      "title": "Christmas M&M Chocolate Chip Cookies",
+      "summary": "Chewy brown sugar cookies with chocolate chips inside and red, white and green candies pressed into the tops.",
+      "image": "/recipe-photos/christmas-mm-cookies.webp",
+      "imageAlt": "Holiday chocolate chip cookies cooling on a rack with red, green and white candies",
+      "tags": [
+        "dessert",
+        "cookies",
+        "chocolate"
+      ],
+      "servings": "24",
+      "prepMinutes": 20,
+      "cookMinutes": 12,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1/2 cup",
+          "item": "unsalted butter, softened"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "packed brown sugar"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "granulated sugar"
+        },
+        {
+          "amount": "1",
+          "item": "large egg"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "1 1/2 cups",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "baking soda"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "semisweet chocolate chips"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "holiday M&M candies"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F. Line baking sheets with parchment. Beat the butter with both sugars until fluffy, about 3 minutes. Beat in the egg and vanilla.",
+        "Whisk the flour, baking soda and salt separately. Mix into the butter just until the flour disappears. Fold in the chocolate chips.",
+        "Divide into 24 balls. Set them 2 inches apart and press the candies into the tops, keeping the bright colors visible.",
+        "Bake each tray for 10–12 minutes until the edges brown lightly and the centers look set. Cool on the tray for 5 minutes, then transfer to a rack."
+      ],
+      "notes": [
+        "Bake time is per tray."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "crispy-fish-tacos",
+      "title": "Crispy Fish Tacos",
+      "summary": "Golden fish strips in warm tortillas with cabbage, pico de gallo, lime crema and quick pickled onions.",
+      "image": "/recipe-photos/crispy-fish-tacos.webp",
+      "imageAlt": "Crispy fish taco topped with cabbage and pink pickled onions beside a lime half",
+      "tags": [
+        "dinner",
+        "fish",
+        "mexican"
+      ],
+      "servings": "4",
+      "prepMinutes": 20,
+      "cookMinutes": 12,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1/2",
+          "item": "red onion, thinly sliced"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "lime juice, divided"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "fine salt, divided"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "Mexican crema"
+        },
+        {
+          "amount": "1 lb",
+          "item": "skinless cod fillets"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "smoked paprika"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "1",
+          "item": "egg, beaten"
+        },
+        {
+          "amount": "1 cup",
+          "item": "panko breadcrumbs"
+        },
+        {
+          "amount": "1/3 cup",
+          "item": "neutral oil"
+        },
+        {
+          "amount": "8",
+          "item": "small corn tortillas"
+        },
+        {
+          "amount": "2 cups",
+          "item": "finely shredded cabbage"
+        },
+        {
+          "amount": "1 cup",
+          "item": "pico de gallo"
+        }
+      ],
+      "steps": [
+        "Toss the onion with 3 tbsp lime juice and half the salt. Let stand for 15 minutes, stirring occasionally. Mix the remaining juice into the crema.",
+        "Pat the fish dry and cut into 8 strips. Season with paprika and the remaining salt. Coat lightly with flour, dip in egg and press into panko.",
+        "Heat the oil in a wide skillet over medium heat. Fry in batches for 2–3 minutes per side until crisp and the thickest part reaches 145°F. Drain on a rack.",
+        "Warm the tortillas in a dry skillet. Add fish, cabbage, pico de gallo and lime crema. Finish with the drained onions and serve immediately."
+      ],
+      "notes": [],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "brownie-cauldrons",
+      "title": "Witches’ Cauldron Brownies",
+      "summary": "Mini brownie cups with bubbling green frosting, pretzel stirring sticks and tiny candy hats.",
+      "image": "/recipe-photos/brownie-cauldrons.webp",
+      "imageAlt": "Dark brownie cauldrons topped with green bubbles, pretzel sticks and purple-trimmed witch hats",
+      "tags": [
+        "dessert",
+        "halloween",
+        "chocolate"
+      ],
+      "servings": "24",
+      "prepMinutes": 30,
+      "cookMinutes": 14,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1/2 cup",
+          "item": "butter, melted"
+        },
+        {
+          "amount": "1 cup",
+          "item": "granulated sugar"
+        },
+        {
+          "amount": "2",
+          "item": "eggs"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "1/3 cup",
+          "item": "unsweetened cocoa powder"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "1/4 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "green vanilla frosting"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "green sugar pearls"
+        },
+        {
+          "amount": "24",
+          "item": "short pretzel sticks"
+        },
+        {
+          "amount": "24",
+          "item": "mini chocolate cookie discs"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "purple icing"
+        },
+        {
+          "amount": "24",
+          "item": "small chocolate drops"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F. Grease a mini muffin pan. Whisk melted butter and sugar, then whisk in the eggs and vanilla.",
+        "Fold in cocoa, flour and salt. Divide among 24 mini muffin wells. Bake for 12–15 minutes until a toothpick comes out with moist crumbs.",
+        "Press a shallow well into each warm brownie with the back of a measuring spoon. Cool completely and remove from the pan.",
+        "Pipe green frosting into each hollow and scatter green sugar pearls over it. Add a pretzel stirring stick at an angle.",
+        "Pipe a dot of purple icing on each cookie and press a chocolate drop into it to make a hat with a purple band. Perch a hat on each rim."
+      ],
+      "notes": [
+        "Decorate only after the brownies are cool so the bubbles hold their shape."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "orange-bundt",
+      "title": "Fresh Orange Bundt Cake",
+      "summary": "Orange zest perfumes the crumb, and a warm citrus syrup soaks into the spiral ridges.",
+      "image": "/recipe-photos/orange-bundt.webp",
+      "imageAlt": "Spiral Bundt cake dusted with powdered sugar and surrounded by orange slices",
+      "tags": [
+        "dessert",
+        "citrus",
+        "cake"
+      ],
+      "servings": "12",
+      "prepMinutes": 20,
+      "cookMinutes": 50,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "3",
+          "item": "oranges, divided"
+        },
+        {
+          "amount": "1 cup",
+          "item": "unsalted butter, softened"
+        },
+        {
+          "amount": "1 1/2 cups",
+          "item": "granulated sugar for the batter"
+        },
+        {
+          "amount": "4",
+          "item": "large eggs"
+        },
+        {
+          "amount": "2 3/4 cups",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "2 tsp",
+          "item": "baking powder"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "plain yogurt"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "sugar for the syrup"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "powdered sugar"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F. Grease and flour a ten-cup Bundt pan. Reserve an orange for decorating. Finely grate the zest from the others, then squeeze 3/4 cup juice.",
+        "Rub the zest into the batter sugar. Beat with the butter until fluffy, about 4 minutes. Beat in the eggs one at a time.",
+        "Whisk flour, baking powder and salt. Mix the yogurt with 1/2 cup juice. Add the flour mixture to the butter in stages, alternating with the yogurt mixture. Stop as soon as the batter is smooth.",
+        "Spread into the pan. Bake 45–55 minutes until a skewer comes out clean. Rest in the pan for 15 minutes, then turn out onto a rack.",
+        "Simmer the remaining juice with the syrup sugar for 2 minutes. Brush over the warm cake. Cool, dust with powdered sugar and surround with thin orange slices."
+      ],
+      "notes": [
+        "Grate just the orange surface. The white pith underneath can make the syrup bitter."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "chocolate-dipped-shortbread",
+      "title": "Chocolate-Dipped Shortbread",
+      "summary": "Buttery rounds dipped halfway in dark chocolate and edged with toasted nuts.",
+      "image": "/recipe-photos/chocolate-dipped-shortbread.webp",
+      "imageAlt": "Round cookies dipped in chocolate and finely chopped nuts on a cooling rack",
+      "tags": [
+        "dessert",
+        "cookies",
+        "chocolate"
+      ],
+      "servings": "24",
+      "prepMinutes": 25,
+      "cookMinutes": 15,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1 cup",
+          "item": "unsalted butter, softened"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "powdered sugar"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "1/4 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "2 cups",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "6 oz",
+          "item": "dark chocolate, chopped"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "toasted almonds, finely chopped"
+        }
+      ],
+      "steps": [
+        "Beat the butter, sugar, vanilla and salt until creamy. Mix in the flour just until the dough holds together when squeezed.",
+        "Roll into a log about 2 inches across. Wrap and refrigerate for 45 minutes until firm. Heat the oven to 325°F.",
+        "Slice into 24 rounds and arrange on parchment-lined trays. Bake for 14–18 minutes until the edges just turn gold. Cool completely on a rack.",
+        "Melt the chocolate in a dry bowl over barely simmering water. Dip half of each cookie into the chocolate, sprinkle with almonds and set on parchment until firm."
+      ],
+      "notes": [
+        "Allow 45 minutes for chilling plus time for the chocolate to set."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "grapefruit-paloma",
+      "title": "Fresh Grapefruit Paloma",
+      "summary": "Fresh grapefruit and lime, blanco tequila and a splash of sparkling water over ice.",
+      "image": "/recipe-photos/grapefruit-paloma.webp",
+      "imageAlt": "Pale pink grapefruit cocktail with a large ice sphere and a wedge of grapefruit",
+      "tags": [
+        "dinner",
+        "cocktail",
+        "citrus"
+      ],
+      "servings": "1",
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "2 fl oz",
+          "item": "blanco tequila"
+        },
+        {
+          "amount": "3 fl oz",
+          "item": "fresh pink grapefruit juice"
+        },
+        {
+          "amount": "1/2 fl oz",
+          "item": "fresh lime juice"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "agave syrup"
+        },
+        {
+          "amount": "1 pinch",
+          "item": "fine salt"
+        },
+        {
+          "amount": "1",
+          "item": "large ice sphere"
+        },
+        {
+          "amount": "2 fl oz",
+          "item": "sparkling water"
+        },
+        {
+          "amount": "1",
+          "item": "grapefruit wedge"
+        }
+      ],
+      "steps": [
+        "Stir the tequila, grapefruit juice, lime juice, agave and salt until the agave dissolves.",
+        "Place the ice in a roomy rocks glass and pour the citrus mixture over it.",
+        "Top with cold sparkling water. Stir gently and tuck the grapefruit wedge against the rim."
+      ],
+      "notes": [
+        "For an alcohol-free glass, replace the tequila with extra sparkling water."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "christmas-chocolate-bundt",
+      "title": "Christmas Chocolate Bundt Cake",
+      "summary": "A dark cocoa cake draped with ganache and a shower of Christmas sprinkles.",
+      "image": "/recipe-photos/christmas-chocolate-bundt.webp",
+      "imageAlt": "Chocolate Bundt cake with glossy ganache and red, green and white sprinkles",
+      "tags": [
+        "dessert",
+        "chocolate",
+        "cake"
+      ],
+      "servings": "12",
+      "prepMinutes": 20,
+      "cookMinutes": 50,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "2 cups",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "unsweetened cocoa powder"
+        },
+        {
+          "amount": "1 3/4 cups",
+          "item": "granulated sugar"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "baking powder"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "baking soda"
+        },
+        {
+          "amount": "3/4 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "3",
+          "item": "large eggs"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "neutral oil"
+        },
+        {
+          "amount": "1 cup",
+          "item": "sour cream"
+        },
+        {
+          "amount": "2 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "hot coffee"
+        },
+        {
+          "amount": "6 oz",
+          "item": "finely chopped semisweet chocolate"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "heavy cream"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "holiday sprinkles"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F. Grease every groove of a twelve-cup Bundt pan and dust lightly with cocoa. Tap out the excess.",
+        "Whisk the flour, cocoa, sugar, baking powder, baking soda and salt. In a separate bowl whisk the eggs, oil, sour cream and vanilla until smooth.",
+        "Fold the wet mixture into the dry ingredients. Gradually stir in the hot coffee until no flour streaks remain.",
+        "Pour into the prepared pan and gently tap it on the counter to release air bubbles.",
+        "Bake for 45–55 minutes, until a skewer inserted midway between the tube and the rim comes out with moist crumbs. Cool in the pan for 15 minutes, then invert onto a rack and cool completely.",
+        "Heat the cream until steaming. Pour over the chopped chocolate and wait 3 minutes. Stir from the center until glossy. Let it thicken slightly, spoon over the cake and add the sprinkles while the glaze is still tacky."
+      ],
+      "notes": [
+        "Use a separate pan for each full batch. Allow time for cooling before decorating."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "double-chocolate-bundt",
+      "title": "Double Chocolate Bundt Cake",
+      "summary": "A tender sour cream chocolate cake with pockets of melted chocolate and curls tucked into the spiral.",
+      "image": "/recipe-photos/double-chocolate-bundt.webp",
+      "imageAlt": "Dark spiral Bundt cake finished with chocolate shavings",
+      "tags": [
+        "dessert",
+        "chocolate",
+        "cake"
+      ],
+      "servings": "12",
+      "prepMinutes": 20,
+      "cookMinutes": 50,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "2 cups",
+          "item": "all-purpose flour"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "unsweetened cocoa powder"
+        },
+        {
+          "amount": "1 3/4 cups",
+          "item": "granulated sugar"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "baking powder"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "baking soda"
+        },
+        {
+          "amount": "3/4 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "3",
+          "item": "large eggs"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "neutral oil"
+        },
+        {
+          "amount": "1 cup",
+          "item": "sour cream"
+        },
+        {
+          "amount": "2 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "3/4 cup",
+          "item": "hot coffee"
+        },
+        {
+          "amount": "1 cup",
+          "item": "semisweet chocolate chips"
+        },
+        {
+          "amount": "1 oz",
+          "item": "dark chocolate shavings"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 350°F. Grease every groove of a twelve-cup Bundt pan and dust lightly with cocoa. Tap out the excess.",
+        "Whisk the flour, cocoa, sugar, baking powder, baking soda and salt. In a separate bowl whisk the eggs, oil, sour cream and vanilla until smooth.",
+        "Fold the wet mixture into the dry ingredients. Gradually stir in the hot coffee until no flour streaks remain.",
+        "Fold in the chocolate chips and spoon the batter into the prepared pan, smoothing the top.",
+        "Bake for 45–55 minutes, until a skewer inserted midway between the tube and the rim comes out with moist crumbs. Cool in the pan for 15 minutes, then invert onto a rack and cool completely.",
+        "Scatter the chocolate shavings along the ridges of the cooled cake. Slice across the spiral to serve."
+      ],
+      "notes": [
+        "Use a separate pan for each full batch. Allow time for cooling before decorating."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "chicken-quinoa-bowls",
+      "title": "Chicken and Quinoa Bowls",
+      "summary": "Warm quinoa and spiced chicken with roasted carrots, broccoli, cool cucumber and lemon yogurt.",
+      "image": "/recipe-photos/chicken-quinoa-bowls.webp",
+      "imageAlt": "Three black bowls filled with chicken, carrots, broccoli, cucumber, tomatoes and a white sauce",
+      "tags": [
+        "lunch",
+        "chicken",
+        "quinoa"
+      ],
+      "servings": "4",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1 cup",
+          "item": "quinoa, rinsed"
+        },
+        {
+          "amount": "2 cups",
+          "item": "water"
+        },
+        {
+          "amount": "1 lb",
+          "item": "boneless chicken thighs, diced"
+        },
+        {
+          "amount": "2 cups",
+          "item": "broccoli florets"
+        },
+        {
+          "amount": "2",
+          "item": "carrots, diced"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "olive oil"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "smoked paprika"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "ground cumin"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "fine salt"
+        },
+        {
+          "amount": "1 cup",
+          "item": "plain Greek yogurt"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "lemon juice"
+        },
+        {
+          "amount": "1 clove",
+          "item": "garlic, grated"
+        },
+        {
+          "amount": "1",
+          "item": "English cucumber, diced"
+        },
+        {
+          "amount": "1 cup",
+          "item": "cherry tomatoes, halved"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 425°F. Bring the quinoa and water to a boil. Cover and simmer on low for 15 minutes. Rest off the heat for 5 minutes and fluff.",
+        "Toss the chicken with half the oil, paprika, cumin and half the salt. Spread on a baking sheet. Toss the broccoli and carrots with the remaining oil and salt on a separate tray.",
+        "Roast for 18–25 minutes, stirring halfway. Remove the vegetables when browned and the chicken when the thickest piece reaches 165°F.",
+        "Stir together the yogurt, lemon and garlic. Divide the quinoa among bowls. Arrange the chicken, roasted vegetables, cucumber and tomatoes in separate piles and add a spoonful of yogurt sauce."
+      ],
+      "notes": [],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "strawberry-stuffed-french-toast",
+      "title": "Strawberry Stuffed French Toast",
+      "summary": "Golden brioche sandwiches with a soft strawberry and cream cheese filling.",
+      "image": "/recipe-photos/strawberry-stuffed-french-toast.webp",
+      "imageAlt": "Thick slices of golden French toast with pink filling showing at the edge",
+      "tags": [
+        "breakfast",
+        "strawberry"
+      ],
+      "servings": "4",
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "4 oz",
+          "item": "cream cheese, softened"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "strawberry jam"
+        },
+        {
+          "amount": "8 slices",
+          "item": "brioche"
+        },
+        {
+          "amount": "3",
+          "item": "large eggs"
+        },
+        {
+          "amount": "1/2 cup",
+          "item": "whole milk"
+        },
+        {
+          "amount": "1 tsp",
+          "item": "vanilla extract"
+        },
+        {
+          "amount": "1/2 tsp",
+          "item": "ground cinnamon"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "butter"
+        }
+      ],
+      "steps": [
+        "Swirl the strawberry jam through the cream cheese. Spread on half the brioche slices, leaving a small border. Top with the remaining bread and gently press the edges together.",
+        "Whisk eggs, milk, vanilla and cinnamon in a shallow dish. Briefly dip each sandwich on both sides and let the excess drip off.",
+        "Melt a little butter in a skillet over medium-low heat. Cook in batches for 3–4 minutes per side, until golden and the egg coating reaches 160°F. Add fresh butter between batches. Cut diagonally and serve warm."
+      ],
+      "notes": [],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "baked-brie-in-pastry",
+      "title": "Baked Brie in Puff Pastry",
+      "summary": "A golden pastry parcel with a molten Brie center and a layer of orange marmalade.",
+      "image": "/recipe-photos/baked-brie-in-pastry.webp",
+      "imageAlt": "Golden folded pastry baked in a small round dish on a sheet pan",
+      "tags": [
+        "lunch",
+        "cheese"
+      ],
+      "servings": "6",
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "1 sheet",
+          "item": "puff pastry, thawed but cold"
+        },
+        {
+          "amount": "1",
+          "item": "small round of Brie (8 oz)"
+        },
+        {
+          "amount": "2 tbsp",
+          "item": "orange marmalade"
+        },
+        {
+          "amount": "1",
+          "item": "egg, beaten"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 400°F. Set a shallow ovenproof dish on a baking sheet. Roll the pastry into a square wide enough to wrap around the cheese.",
+        "Center the Brie on the dough with the rind intact. Spread the orange marmalade in an even layer over the top of the Brie. Fold the pastry corners over the cheese, trim any thick overlaps and pinch the seams closed.",
+        "Place in the dish seam side up, brush with beaten egg and bake for 22–28 minutes until puffed and deeply golden. Rest for 10 minutes before opening."
+      ],
+      "notes": [
+        "Any jam you love works here. Try fig, mango or peach in place of the orange marmalade."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "strawberry-rhubarb-pie",
+      "title": "Strawberry Rhubarb Lattice Pie",
+      "summary": "A woven golden crust over tart rhubarb and sweet strawberries, with a little pastry cutout on top.",
+      "image": "/recipe-photos/strawberry-rhubarb-pie.webp",
+      "imageAlt": "Golden woven pie crust with red fruit visible between the strips",
+      "tags": [
+        "dessert",
+        "fruit",
+        "pie"
+      ],
+      "servings": "8",
+      "prepMinutes": 30,
+      "cookMinutes": 60,
+      "verbatimMethod": true,
+      "ingredients": [
+        {
+          "amount": "2",
+          "item": "rounds of pie dough for a 9-inch pie"
+        },
+        {
+          "amount": "3 cups",
+          "item": "rhubarb stalks, sliced"
+        },
+        {
+          "amount": "2 cups",
+          "item": "strawberries, hulled and quartered"
+        },
+        {
+          "amount": "1 cup",
+          "item": "granulated sugar"
+        },
+        {
+          "amount": "1/4 cup",
+          "item": "cornstarch"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "lemon juice"
+        },
+        {
+          "amount": "1 pinch",
+          "item": "salt"
+        },
+        {
+          "amount": "1",
+          "item": "egg, beaten"
+        },
+        {
+          "amount": "1 tbsp",
+          "item": "coarse sugar"
+        }
+      ],
+      "steps": [
+        "Heat the oven to 425°F. Line a 9-inch pie plate with the bottom crust. Chill while cutting the other round into wide, even strips. Save a scrap for the center decoration.",
+        "Mix granulated sugar, cornstarch and salt. Toss with the rhubarb, strawberries and lemon juice. Immediately mound the fruit in the bottom crust.",
+        "Lay half the strips across the pie. Fold back alternating strips, lay a cross strip and unfold. Repeat, alternating the strips you lift. Seal the rim and add the pastry decoration. Brush with egg and sprinkle with coarse sugar.",
+        "Bake on a rimmed tray for 20 minutes. Lower to 375°F and bake another 35–45 minutes until the filling bubbles thickly at the center. Shield the rim with foil if it browns early.",
+        "Cool on a rack for at least 4 hours so the filling sets before slicing."
+      ],
+      "notes": [
+        "Use only the rhubarb stalks. Allow 4 hours for cooling."
+      ],
+      "revisions": [
+        {
+          "version": 1,
+          "date": "2026-12-27",
+          "summary": "Recipe developed from the family photo."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "id": "rainbow-fruit-skewers",
       "title": "Rainbow Fruit Skewers",
       "summary": "Strawberries, pineapple and kiwi in repeating stripes on a platter of twelve skewers.",
