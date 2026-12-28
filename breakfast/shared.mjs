@@ -22,6 +22,15 @@ async function seed(db){
  // Attach the supplied photos only if a recipe does not already have an image.
  // The database remains authoritative for later owner edits.
  for(const [id,image,alt] of [
+  ['potatoes-au-gratin','/recipe-photos/potatoes-au-gratin.webp','Golden cheese crust on potatoes au gratin in round baking dishes'],
+  ['spicy-sesame-chicken-sandwich','/recipe-photos/spicy-sesame-chicken-sandwich.webp','Spicy sesame chicken sandwiches topped with sliced cucumbers'],
+  ['micks-cheeseburgers','/recipe-photos/micks-cheeseburgers.webp','Two cheeseburgers with lettuce and melted cheese on toasted buns'],
+  ['sous-vide-steak','/recipe-photos/sous-vide-steak.webp','Two bone-in ribeyes searing over flames on the grill'],
+  ['sausage-spinach-tortellini','/recipe-photos/sausage-spinach-tortellini.webp','Tortellini and spinach simmering in creamy tomato broth'],
+  ['creamy-poblano-enchiladas','/recipe-photos/creamy-poblano-enchiladas.webp','Pan of poblano chicken enchiladas with golden melted cheese'],
+  ['maple-balsamic-brussels-sprouts','/recipe-photos/maple-balsamic-brussels-sprouts.webp','Roasted Brussels sprouts with browned edges in a glass serving bowl'],
+  ['chicken-shawarma','/recipe-photos/chicken-shawarma.webp','Chicken shawarma with pita, yellow rice, cucumber and tomato salad'],
+  ['beef-a-roni','/recipe-photos/beef-a-roni.webp','Macaroni and ground beef in tomato sauce topped with melted cheddar'],
   ['breakfast-sandwich','/recipe-photos/breakfast-sandwich.webp','Breakfast sandwich on a seeded bagel with egg, cheese, sausage and hash brown, cut in half'],
   ['micks-pancakes','/recipe-photos/micks-pancakes.webp','Stack of buttermilk pancakes with butter and maple syrup'],
   ['apple-carrot-pancakes','/recipe-photos/apple-carrot-pancakes.webp','Golden apple carrot pancake on a cast-iron griddle']
