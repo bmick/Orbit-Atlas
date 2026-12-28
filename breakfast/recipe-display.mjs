@@ -29,6 +29,17 @@ function clean(text) {
 const pureRating = s => /^Changed rating from .* to .* stars\.$/i.test(s);
 export function publicRecipe(value){
  const {rating,ratingNote,ratingVersion,...recipe}=value;
- return {...recipe,title:clean(recipe.title).replace(/^the /,'The '),summary:clean(recipe.summary),notes:recipe.notes.map(clean),
+ return {...recipe,tags:mealTags(recipe),title:clean(recipe.title).replace(/^the /,'The '),summary:clean(recipe.summary),notes:recipe.notes.map(clean),
  revisions:recipe.revisions.filter(v=>!pureRating(v.summary)).map(v=>({...v,summary:clean(v.summary),...(v.notes?{notes:v.notes.map(clean)}:{})}))};
+}
+
+const meals = ['breakfast', 'dinner', 'lunch', 'dessert'];
+function mealTags({id, tags}) {
+ const other = tags.filter(tag => !meals.includes(tag));
+ let meal = meals.find(tag => tags.includes(tag)) ?? 'dinner';
+ if (tags.includes('juice') || /-quiches?$/.test(id)) meal = 'breakfast';
+ else if (id.endsWith('-bread') || (tags.includes('bread') && tags.includes('baking'))) meal = 'dessert';
+ else if (id.endsWith('-tacos')) meal = 'dinner';
+ else if (id === 'pig-mac' || (tags.includes('lunch') && (tags.includes('sandwich') || id === 'micks-cheeseburgers'))) meal = 'lunch';
+ return [meal, ...other];
 }
